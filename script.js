@@ -405,12 +405,26 @@ const profileRainItems={
  monkey:asset('소품 에셋/바나나 1.png'),
  tiger:asset('소품 에셋/젤리발바닥 1.png')
 };
+const profileGoldenItems={
+ rooster:asset('황금 소품/황금 소품/복작_금알 1.png'),
+ dog:asset('황금 소품/황금 소품/복작_뼉따구 1.png'),
+ rat:asset('황금 소품/황금 소품/복작_금치즈 1.png'),
+ ox:asset('황금 소품/황금 소품/복작_금짚 1.png'),
+ snake:asset('황금 소품/황금 소품/복작_금딸기 1.png'),
+ goat:asset('황금 소품/황금 소품/복작_금털 1.png'),
+ dragon:asset('황금 소품/황금 소품/복작_금여의주 1.png'),
+ horse:asset('황금 소품/황금 소품/복작_금사과 1.png'),
+ rabbit:asset('황금 소품/황금 소품/복작_금당근 1.png'),
+ pig:asset('황금 소품/황금 소품/복작_금버거 1.png'),
+ monkey:asset('황금 소품/황금 소품/복작_금바나나 1.png'),
+ tiger:asset('황금 소품/황금 소품/복작_금발 1.png')
+};
 const profileRain=document.querySelector('#profileItemRain');
 const profilePropSequence=new Map();
 const profileItemLayouts={
  rat:[[7,3,26,6,-8,6],[23,7,13,0,12,10],[74,5,21,4,7,70]],
  ox:[[10,4,23,5,-12,8],[24,9,12,0,8,11],[74,3,20,4,14,70]],
- tiger:[[34,4,6,0,-18,29],[43,6,6,0,12,40],[52,4,6,0,-10,51]],
+ tiger:[[12,4,6,0,-18,6],[22,6,6,0,12,16],[32,4,6,0,-10,26]],
  dragon:[[9,4,23,5,-8,8],[22,8,12,0,14,11],[74,5,20,4,-12,70]],
  snake:[[5,3,26,6,12,4],[19,10,13,0,-10,10],[74,4,22,4,8,70]],
  horse:[[11,3,25,6,-14,9],[26,7,13,0,10,12],[74,5,20,4,-8,70]],
@@ -462,9 +476,16 @@ function replayCharacterItems(){
  const characterId=homeScreen.dataset.character;
  const templates=profileRain.querySelectorAll(`.profile-falling-item[data-character="${characterId}"]:not(.is-active-prop)`);
  if(!templates.length) return;
+ const isGoldenProp=Math.random()<.05;
  const sequence=profilePropSequence.get(characterId)||0;
  const item=templates[sequence%templates.length].cloneNode(true);
  profilePropSequence.set(characterId,sequence+1);
+ if(isGoldenProp){
+  const goldenSrc=profileGoldenItems[characterId];
+  if(!goldenSrc) throw new Error(`황금 소품 정보를 찾을 수 없습니다: ${characterId}`);
+  item.src=goldenSrc;
+  item.classList.add('is-golden-prop');
+ }
  item.hidden=false;
  item.classList.remove('is-active-prop');
  item.style.removeProperty('bottom');
