@@ -1,0 +1,576 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>복작복작</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="effects.css" />
+</head>
+<body>
+  <!-- 화면 위쪽에 고정되는 브랜드 로고 -->
+  <header class="nav" aria-label="브랜드 로고">
+    <button class="brand-button" id="introHomeButton" type="button" aria-label="처음 달 장면으로 이동">
+      <img src="assets/인터랙션 에셋/img_27.png" alt="복작복작" class="logo" />
+    </button>
+  </header>
+  <main>
+    <section class="story" id="story" aria-label="복작복작 메인 장면">
+      <div class="stage" id="stage">
+        <div class="scene-camera" id="sceneCamera">
+          <!-- 배경과 달·나무는 장면의 기본 풍경을 구성합니다. -->
+          <div class="night" aria-hidden="true"></div>
+          <button class="moon layer" id="moon" type="button" aria-label="문을 열고 메인 화면 보기">
+            <img src="assets/인터랙션 에셋/img_03.png" alt="" />
+          </button>
+          <div class="tree tree-left layer"><img src="assets/인터랙션 에셋/img_17.png" alt="" /></div>
+          <div class="tree tree-right layer"><img src="assets/인터랙션 에셋/img_38.png" alt="" /></div>
+          <!-- 꽃은 script.js에서 나무 안에 배치하고, 별·구름도 동적으로 생성합니다. -->
+          <div class="flowers flowers-left" id="flowersLeft" aria-hidden="true"></div>
+          <div class="flowers flowers-right" id="flowersRight" aria-hidden="true"></div>
+          <div class="stars" id="stars" aria-hidden="true"></div>
+          <div class="clouds" id="clouds" aria-hidden="true"></div>
+        </div>
+        <section class="home-screen" id="homeScreen" data-view="home" data-theme="light" aria-label="복작복작 프렌즈">
+          <header class="home-header">
+            <button class="home-brand" id="homeLogoButton" type="button" aria-label="처음 달 장면으로 이동">
+              <img src="assets/인터랙션 에셋/img_27.png" alt="복작복작" />
+            </button>
+            <nav class="home-menu" aria-label="주요 메뉴">
+              <a class="active" href="#homeScreen" data-view-link="home">홈</a>
+              <a href="#characters" data-view-link="characters">캐릭터</a>
+              <a href="#best" data-view-link="best">베스트</a>
+              <a href="#new" data-view-link="new">NEW</a>
+              <a href="#wishlist" data-view-link="wishlist">찜</a>
+            </nav>
+            <div class="home-actions" aria-label="빠른 메뉴">
+              <button id="searchButton" type="button" aria-label="검색" aria-haspopup="dialog" aria-controls="searchDialog">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.3"></circle><path d="m15.5 15.5 4.2 4.2"></path></svg>
+              </button>
+              <button class="cart-button" id="cartButton" type="button" aria-label="장바구니">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.2 11.2a2 2 0 0 0 2 1.6h8.2a2 2 0 0 0 1.9-1.5L21 8H6"></path><circle cx="9.5" cy="20" r="1"></circle><circle cx="18" cy="20" r="1"></circle></svg>
+                <span id="cartCount" hidden>0</span>
+              </button>
+            </div>
+          </header>
+          <div class="home-hero" id="friends">
+            <div class="home-copy">
+              <p class="home-eyebrow">내 손안의 작은 동물 친구들</p>
+              <img class="friends-title" src="assets/img_46.png" alt="복작복작 프렌즈" />
+              <p class="home-description">약간 삐딱하고 세상 무해한 12가지 복작복작 캐릭터들과 친구가 되어보세요.</p>
+            </div>
+            <div class="home-fireflies" aria-hidden="true">
+              <span class="home-firefly home-firefly-1"></span>
+              <span class="home-firefly home-firefly-2"></span>
+              <span class="home-firefly home-firefly-3"></span>
+              <span class="home-firefly home-firefly-4"></span>
+              <span class="home-firefly home-firefly-5"></span>
+              <span class="home-firefly home-firefly-6"></span>
+              <span class="home-firefly home-firefly-7"></span>
+            </div>
+            <a class="scroll-cue" href="#characters" data-view-link="characters">친구들 만나러 가기 <span aria-hidden="true">↓</span></a>
+          </div>
+          <section class="characters-view" id="characters" aria-label="캐릭터 선택" hidden>
+            <div class="characters-heading">
+              <h1>별말랑 행성에서 새 친구를 기다리는<br />엉뚱발랄 복작복작 프렌즈</h1>
+              <p>먼 우주 어딘가, 매년 인간 세상에 행운을 배달하기 위해 준비 중이던 12마리의 복작 프렌즈가 지구행 우주선에 올라탔어요!<br />지구에 도달할 위도도 조금 삐딱하고 엉뚱한 모습으로 변했지만, 여전히 당신에게 행운을 배달해주려고 노력 중인 따뜻한 친구들이랍니다.</p>
+            </div>
+            <div class="friend-grid">
+              <button class="friend-card" type="button" data-character="rat" aria-label="쥐랄이 프로필 보기"><span class="friend-seal">鼠</span><span class="friend-name">쥐</span><span class="friend-years">쥐랄이</span></button>
+              <button class="friend-card" type="button" data-character="ox" aria-label="추한우 프로필 보기"><span class="friend-seal"><img src="assets/동물/추한우_이불%201.png" alt="" /></span><span class="friend-name">소</span><span class="friend-years">추한우</span></button>
+              <button class="friend-card" type="button" data-character="tiger" aria-label="호범식 프로필 보기"><span class="friend-seal">虎</span><span class="friend-name">호랑이</span><span class="friend-years">호범식</span></button>
+              <button class="friend-card" type="button" data-character="rabbit" aria-label="당근철 프로필 보기"><span class="friend-seal"><img src="assets/동물/토끼_당근%201.png" alt="" /></span><span class="friend-name">토끼</span><span class="friend-years">당근철</span></button>
+              <button class="friend-card" type="button" data-character="dragon" aria-label="광철이 프로필 보기"><span class="friend-seal">龍</span><span class="friend-name">용</span><span class="friend-years">광철이</span></button>
+              <button class="friend-card" type="button" data-character="snake" aria-label="낼름이 프로필 보기"><span class="friend-seal">蛇</span><span class="friend-name">뱀</span><span class="friend-years">낼름이</span></button>
+              <button class="friend-card" type="button" data-character="horse" aria-label="김말숙 프로필 보기"><span class="friend-seal"><img src="assets/동물/%EB%A7%90_%EA%BD%83%201.png" alt="" /></span><span class="friend-name">말</span><span class="friend-years">김말숙</span></button>
+              <button class="friend-card" type="button" data-character="goat" aria-label="뭉게 프로필 보기"><span class="friend-seal">羊</span><span class="friend-name">양</span><span class="friend-years">뭉게</span></button>
+              <button class="friend-card" type="button" data-character="monkey" aria-label="숭민이 프로필 보기"><span class="friend-seal">猴</span><span class="friend-name">원숭이</span><span class="friend-years">숭민이</span></button>
+              <button class="friend-card" type="button" data-character="rooster" aria-label="사우르스 프로필 보기"><span class="friend-seal">雞</span><span class="friend-name">닭</span><span class="friend-years">사우르스</span></button>
+              <button class="friend-card" type="button" data-character="dog" aria-label="오멍석 프로필 보기"><span class="friend-seal">狗</span><span class="friend-name">개</span><span class="friend-years">오멍석</span></button>
+              <button class="friend-card" type="button" data-character="pig" aria-label="마구머거스 프로필 보기"><span class="friend-seal">豬</span><span class="friend-name">돼지</span><span class="friend-years">마구머거스</span></button>
+            </div>
+          </section>
+          <section class="rabbit-view" id="rabbit" aria-label="캐릭터 상세" hidden>
+            <button class="profile-back" type="button" data-view-link="characters"><span aria-hidden="true">←</span> 전체 동물 보기</button>
+            <button class="profile-edge profile-edge-previous" type="button" data-character-step="-1" aria-label="이전 캐릭터">
+              <span aria-hidden="true">‹</span>
+            </button>
+            <div class="profile-art" id="profileArt" role="button" tabindex="0" aria-label="캐릭터 소품 떨어뜨리기"></div>
+            <div class="rabbit-copy">
+              <div class="rabbit-profile-heading">
+                <p class="rabbit-tag" id="profileTag">4번째 복작즈</p>
+                <button class="rabbit-share" id="rabbitShare" type="button" aria-label="캐릭터 프로필 공유" title="캐릭터 프로필 공유">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3.5 11.2 16.8-7-5.7 16.1-3.3-6.2-7.8-2.9Z"></path><path d="m11.3 14.1 5-5"></path></svg>
+                </button>
+              </div>
+              <h1 id="profileTitle"></h1>
+              <p id="profileDescription"></p>
+              <h2 id="profileYearsHeading"></h2>
+              <div class="rabbit-years" id="profileYears" aria-label="캐릭터와 함께한 연도"></div>
+              <p class="rabbit-share-status" id="rabbitShareStatus" role="status" aria-live="polite"></p>
+            </div>
+            <p class="goods-scroll-cue"><span aria-hidden="true">↓</span> 아래로 스크롤해 굿즈 보기</p>
+            <button class="profile-edge profile-edge-next" type="button" data-character-step="1" aria-label="다음 캐릭터">
+              <span aria-hidden="true">›</span>
+            </button>
+            <div class="straw-decoration" aria-hidden="true">
+              <img class="straw-piece straw-piece-1" src="assets/소품%20에셋/%EC%A7%9A%201.png" alt="" />
+              <img class="straw-piece straw-piece-2 straw-piece-burst" src="assets/소품%20에셋/%EC%A7%9A%201.png" alt="" />
+              <img class="straw-piece straw-piece-3" src="assets/소품%20에셋/%EC%A7%9A%201.png" alt="" />
+              <img class="straw-piece straw-piece-4 straw-piece-burst" src="assets/소품%20에셋/%EC%A7%9A%201.png" alt="" />
+              <img class="straw-piece straw-piece-5" src="assets/소품%20에셋/%EC%A7%9A%201.png" alt="" />
+              <img class="straw-piece straw-piece-6 straw-piece-burst" src="assets/소품%20에셋/%EC%A7%9A%201.png" alt="" />
+              <img class="straw-piece straw-piece-7 straw-piece-burst" src="assets/소품%20에셋/%EC%A7%9A%201.png" alt="" />
+              <img class="straw-piece straw-piece-8" src="assets/소품%20에셋/%EC%A7%9A%201.png" alt="" />
+              <img class="straw-piece straw-piece-9 straw-piece-burst" src="assets/소품%20에셋/%EC%A7%9A%201.png" alt="" />
+              <img class="straw-piece straw-piece-10" src="assets/소품%20에셋/%EC%A7%9A%201.png" alt="" />
+              <img class="straw-piece straw-piece-11 straw-piece-burst" src="assets/소품%20에셋/%EC%A7%9A%201.png" alt="" />
+              <img class="straw-piece straw-piece-12" src="assets/소품%20에셋/%EC%A7%9A%201.png" alt="" />
+              <img class="straw-piece straw-piece-13" src="assets/소품%20에셋/%EC%A7%9A%201.png" alt="" />
+              <img class="straw-piece straw-piece-14" src="assets/소품%20에셋/%EC%A7%9A%201.png" alt="" />
+            </div>
+            <div class="carrot-rain" id="carrotRain" aria-hidden="true">
+              <img class="carrot-drop carrot-drop-right" src="assets/소품%20에셋/당근img_1.png" alt="" />
+              <img class="carrot-drop carrot-drop-left" src="assets/소품%20에셋/당근img_1.png" alt="" />
+              <img class="carrot-drop carrot-drop-small" src="assets/소품%20에셋/당근img_1.png" alt="" />
+            </div>
+            <div class="profile-item-rain" id="profileItemRain" aria-hidden="true"></div>
+          </section>
+          <section class="goods-view" id="rabbitGoods" aria-label="근철이 굿즈 목록" hidden>
+            <div class="goods-content">
+              <h1 id="goodsTitle">당근철 굿즈 리스트</h1>
+              <div class="goods-toolbar">
+                <div class="goods-filters" role="group" aria-label="굿즈 대상 연령">
+                  <button class="goods-filter is-selected" type="button" aria-pressed="true">전체</button>
+                  <button class="goods-filter" type="button" aria-pressed="false">10대</button>
+                  <button class="goods-filter" type="button" aria-pressed="false">20대</button>
+                  <button class="goods-filter" type="button" aria-pressed="false">30대</button>
+                  <button class="goods-filter" type="button" aria-pressed="false">40대</button>
+                </div>
+                <div class="goods-controls">
+                  <label class="goods-sort-label" for="goodsSort">정렬</label>
+                  <select class="goods-sort" id="goodsSort" aria-label="굿즈 정렬 방식">
+                    <option value="newest">신상품순</option>
+                    <option value="price-ascending">낮은 가격순</option>
+                    <option value="price-descending">높은 가격순</option>
+                  </select>
+                  <button class="goods-layout-toggle" id="goodsLayoutToggle" type="button" aria-label="리스트형으로 보기" aria-pressed="false">
+                    <svg class="grid-icon" viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="2" width="6" height="6" rx="1"></rect><rect x="12" y="2" width="6" height="6" rx="1"></rect><rect x="2" y="12" width="6" height="6" rx="1"></rect><rect x="12" y="12" width="6" height="6" rx="1"></rect></svg>
+                    <svg class="list-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 4h11M7 10h11M7 16h11"></path><circle cx="3" cy="4" r="1"></circle><circle cx="3" cy="10" r="1"></circle><circle cx="3" cy="16" r="1"></circle></svg>
+                  </button>
+                </div>
+              </div>
+              <p class="goods-count">상품 <strong id="goodsCount">2</strong>개</p>
+              <div class="goods-grid" id="goodsGrid" data-layout="grid">
+                <article class="goods-card" id="goodsFeaturedCard" data-price="12000" data-date="20261016" data-age="20대">
+                  <div class="goods-image">
+                    <img id="goodsFeaturedImage" src="assets/굿즈%20목업/토끼/당근철%20후르츠팟%201.png" alt="근철이 당근철 후르츠팟" />
+                    <button class="goods-like" type="button" data-product-id="rabbit-fruitpot" aria-label="당근 테마 과일 용기 찜하기" aria-pressed="false">♡</button>
+                  </div>
+                  <div class="goods-info">
+                    <h2 id="goodsFeaturedName">당근 테마 과일 용기</h2>
+                    <p class="goods-price">₩12,000</p>
+                    <div class="goods-card-actions">
+                      <button class="goods-detail-button" id="goodsDetailOpen" type="button">상품 상세 보기</button>
+                      <button class="goods-add" type="button" data-product="당근 테마 과일 용기">장바구니 담기</button>
+                    </div>
+                  </div>
+                </article>
+                <article class="goods-card is-coming" id="goodsComingCard" data-price="0" data-date="0" data-age="30대">
+                  <div class="goods-image goods-placeholder" aria-label="상품 준비 중">
+                    <span aria-hidden="true">♡</span>
+                  </div>
+                  <div class="goods-info">
+                    <h2 id="goodsComingName">근철이 꼬마 굿즈</h2>
+                    <p class="goods-price">상품 준비 중</p>
+                    <button class="goods-add" type="button" disabled>출시 예정</button>
+                  </div>
+                </article>
+              </div>
+              <template id="goodsProductCardTemplate">
+                <article class="goods-card">
+                  <div class="goods-image">
+                    <img alt="" />
+                    <button class="goods-like" type="button" aria-label="상품 찜하기" aria-pressed="false">♡</button>
+                  </div>
+                  <div class="goods-info">
+                    <h2></h2>
+                    <p class="goods-price"></p>
+                    <div class="goods-card-actions">
+                      <button class="goods-detail-button" type="button">상품 상세 보기</button>
+                      <button class="goods-add" type="button">장바구니 담기</button>
+                    </div>
+                  </div>
+                </article>
+              </template>
+            </div>
+          </section>
+          <section class="goods-detail-view" id="goodsDetail" aria-label="당근 테마 과일 용기 상품 상세" hidden>
+            <div class="goods-detail-content">
+              <nav class="detail-breadcrumb" aria-label="현재 위치">
+                <button id="goodsDetailBack" type="button">굿즈 목록</button>
+                <span aria-hidden="true">›</span>
+                <span>복작복작</span>
+              </nav>
+              <div class="detail-layout">
+                <div class="detail-gallery">
+                  <div class="detail-main-image">
+                    <img id="detailMainImage" src="assets/굿즈%20목업/토끼/당근철%20후르츠팟%201.png" alt="당근 모양 토끼 후르츠팟" />
+                  </div>
+                  <div class="detail-thumbnails" role="group" aria-label="상품 이미지 선택">
+                    <button class="detail-thumbnail is-selected" type="button" data-image="당근 테마 과일 용기 사용 가이드.png" data-alt="당근 모양 뚜껑이 있는 과일 용기 네 가지 색상" aria-pressed="true">
+                      <img src="assets/굿즈%20목업/토끼/당근철%20후르츠팟%201.png" alt="" />
+                    </button>
+                    <button class="detail-thumbnail" type="button" data-image="당근 테마 과일 용기 사용 가이드 (1).png" data-alt="과일 바구니와 토끼 그림이 있는 투명 용기" aria-pressed="false">
+                      <img src="assets/굿즈%20목업/토끼/당근철%20후르츠팟%202.png" alt="" />
+                    </button>
+                    <button class="detail-thumbnail" type="button" data-image="당근 테마 과일 용기 사용 가이드 (2).png" data-alt="뚜껑에 끼워 보관하는 스푼 사용 방법" aria-pressed="false">
+                      <img src="assets/굿즈%20목업/토끼/당근철%20후르츠팟%203.png" alt="" />
+                    </button>
+                    <button class="detail-thumbnail" type="button" data-image="광철_가습기 1.png" data-alt="광철이 미니 가습기 전체 모습" aria-pressed="false" hidden>
+                      <img src="assets/굿즈%20목업/용/광철_가습기%201.png" alt="" />
+                    </button>
+                    <button class="detail-thumbnail" type="button" data-image="광철_가습기2.png" data-alt="광철이 미니 가습기 캐릭터 부분 상세" aria-pressed="false" hidden>
+                      <img src="assets/굿즈%20목업/용/광철_가습기2.png" alt="" />
+                    </button>
+                    <button class="detail-thumbnail" type="button" aria-pressed="false" hidden><img alt="" /></button>
+                    <button class="detail-thumbnail" type="button" aria-pressed="false" hidden><img alt="" /></button>
+                    <button class="detail-thumbnail" type="button" aria-pressed="false" hidden><img alt="" /></button>
+                  </div>
+                  <p class="detail-gallery-caption">상품 이미지는 연출된 사진이며 실제 색상은 화면에 따라 다를 수 있어요.</p>
+                </div>
+                <div class="detail-summary">
+                  <span class="detail-category" id="detailCategory">근철이 · 리빙</span>
+                  <h1 id="detailProductTitle">근철이의 아삭아삭 당근 후르츠팟</h1>
+                  <p class="detail-description" id="detailProductDescription">상큼한 과일과 작은 간식을 담아두는 토끼 당근 모양의 과일 용기예요. 뚜껑에 스푼을 쏙 끼워 보관할 수 있어요.</p>
+                  <fieldset class="detail-variants" id="detailVariants" hidden>
+                    <legend>색상 선택 <span id="detailSelectedVariant">초록</span></legend>
+                    <div class="detail-variant-options">
+                      <button class="detail-variant is-selected" type="button" data-variant-index="0" aria-pressed="true">초록</button>
+                      <button class="detail-variant" type="button" data-variant-index="1" aria-pressed="false">노랑</button>
+                      <button class="detail-variant" type="button" data-variant-index="2" aria-pressed="false">회색</button>
+                    </div>
+                  </fieldset>
+                  <p class="detail-price"><span id="detailUnitPrice">12,000원</span></p>
+                  <dl class="detail-shipping-summary">
+                    <div><dt>배송 안내</dt><dd>배송비는 결제 단계에서 안내해 드려요.</dd></div>
+                    <div><dt>교환 안내</dt><dd>상품 수령 후 문제가 있으면 고객센터로 문의해 주세요.</dd></div>
+                  </dl>
+                  <div class="detail-order-box">
+                    <span id="detailOrderProduct">근철이의 아삭아삭 당근 후르츠팟</span>
+                    <div class="detail-order-controls">
+                      <div class="detail-quantity" aria-label="수량 선택">
+                        <button id="detailQuantityDecrease" type="button" aria-label="수량 줄이기">−</button>
+                        <output id="detailQuantity" aria-live="polite">1</output>
+                        <button id="detailQuantityIncrease" type="button" aria-label="수량 늘리기">+</button>
+                      </div>
+                      <strong><span id="detailLineTotal">12,000원</span></strong>
+                    </div>
+                  </div>
+                  <div class="detail-total">
+                    <span>총 상품금액 (수량 <span id="detailTotalQuantity">1</span>개)</span>
+                    <strong><span id="detailGrandTotal">12,000원</span></strong>
+                  </div>
+                  <div class="detail-actions">
+                    <button class="detail-wish" id="detailWish" type="button" data-product-id="rabbit-fruitpot" aria-label="상품 찜하기" aria-pressed="false">♡</button>
+                    <button class="detail-cart" id="detailCart" type="button">장바구니</button>
+                    <button class="detail-buy" id="detailBuy" type="button">바로 구매하기</button>
+                  </div>
+                  <p class="detail-action-status" id="detailActionStatus" role="status" aria-live="polite"></p>
+                </div>
+              </div>
+              <nav class="detail-tabs" role="tablist" aria-label="상품 상세 정보">
+                <button class="is-active" type="button" role="tab" id="detailTabDescription" aria-controls="detailPanelDescription" aria-selected="true" tabindex="0" data-detail-tab="description">상세정보</button>
+                <button type="button" role="tab" id="detailTabShipping" aria-controls="detailPanelShipping" aria-selected="false" tabindex="-1" data-detail-tab="shipping">배송·교환·반품</button>
+                <button type="button" role="tab" id="detailTabReviews" aria-controls="detailPanelReviews" aria-selected="false" tabindex="-1" data-detail-tab="reviews">리뷰</button>
+                <button type="button" role="tab" id="detailTabQuestions" aria-controls="detailPanelQuestions" aria-selected="false" tabindex="-1" data-detail-tab="questions">상품 문의</button>
+              </nav>
+              <div class="detail-tab-panels">
+                <section class="detail-tab-panel" id="detailPanelDescription" role="tabpanel" tabindex="0" aria-labelledby="detailTabDescription" data-detail-panel="description">
+                  <div class="detail-story-intro">
+                    <span class="detail-section-eyebrow" id="detailStoryEyebrow">근철이의 당근 수확 일기</span>
+                    <h2 id="detailStoryTitle">오늘의 귀여움, 아삭! 수확 완료.</h2>
+                    <p id="detailStoryDescription">당근을 좋아하는 근철이가 당신의 일상에 찾아왔어요.<br />동글동글한 작은 모양과 특별한 뚜껑으로 매일매일 작은 웃음을 건네요.</p>
+                  </div>
+                  <figure class="detail-story-feature">
+                    <img data-detail-story-image="0" src="assets/굿즈%20목업/토끼/당근철%20후르츠팟%202.png" alt="당근철 후르츠팟 상품 이미지" />
+                    <figcaption>
+                      <strong id="detailStoryCaption">당근 숲을 찾았지? 근철이의 후르츠팟!</strong>
+                      <span id="detailStoryCaptionNote">이미지 속 색상·구성은 주문 전 확인해 주세요.</span>
+                    </figcaption>
+                  </figure>
+                  <figure class="detail-story-feature detail-story-secondary" data-detail-story-figure="1" hidden>
+                    <img data-detail-story-image="1" src="" alt="" />
+                    <figcaption>
+                      <strong>함께 살펴보는 상품 이미지</strong>
+                      <span>이미지 속 연출과 실제 상품 구성은 구매처 안내를 확인해 주세요.</span>
+                    </figcaption>
+                  </figure>
+                  <div class="detail-story-points" aria-label="상품 포인트">
+                    <article class="detail-story-point">
+                      <span class="detail-point-kicker" data-story-kicker="0">하나, 오늘도 아삭하게</span>
+                      <h3 data-story-title="0">동글동글 당근 실루엣</h3>
+                      <p data-story-copy="0">작은 과일과 간식을 담아두기 좋아요.</p>
+                    </article>
+                    <article class="detail-story-point">
+                      <span class="detail-point-kicker" data-story-kicker="1">둘, 뚜껑까지 꼼꼼히</span>
+                      <h3 data-story-title="1">스푼을 쏙, 깔끔한 보관</h3>
+                      <p data-story-copy="1">뚜껑에 스푼을 끼워 함께 보관해요.</p>
+                    </article>
+                    <article class="detail-story-point">
+                      <span class="detail-point-kicker" data-story-kicker="2">셋, 일상에 작은 귀여움</span>
+                      <h3 data-story-title="2">매일 만나는 작은 기쁨</h3>
+                      <p data-story-copy="2">책상 위에도, 식탁 위에도 잘 어울려요.</p>
+                    </article>
+                  </div>
+                </section>
+                <section class="detail-tab-panel" id="detailPanelShipping" role="tabpanel" tabindex="0" aria-labelledby="detailTabShipping" data-detail-panel="shipping" hidden>
+                  <header class="detail-information-heading">
+                    <span class="detail-section-eyebrow">BEFORE YOU ORDER</span>
+                    <h2>데려가기 전에, 꼭 읽어주세요</h2>
+                    <p>구매 전 상품 정보와 배송·교환 안내를 확인해 주세요.</p>
+                  </header>
+                  <dl class="detail-facts">
+                    <div><dt>상품명</dt><dd id="detailFactName">근철이의 아삭아삭 당근 후르츠팟</dd></div>
+                    <div><dt>판매가</dt><dd id="detailFactPrice">12,000원</dd></div>
+                    <div><dt>상품 구성</dt><dd id="detailFactContents">상세 구성은 상품 이미지를 확인해 주세요.</dd></div>
+                    <div><dt>소재·크기·용량</dt><dd>상세 정보는 구매 전 판매 안내를 확인해 주세요.</dd></div>
+                  </dl>
+                  <div class="detail-policy-grid">
+                    <article class="detail-policy-card">
+                      <h3><span aria-hidden="true">↗</span> 배송 안내</h3>
+                      <p>배송비와 예상 배송일은 결제 단계에서 확인할 수 있습니다.</p>
+                      <p>도서산간 지역은 추가 배송비가 발생할 수 있습니다.</p>
+                    </article>
+                    <article class="detail-policy-card">
+                      <h3><span aria-hidden="true">↻</span> 교환·반품 안내</h3>
+                      <p>상품 수령 후 이상이 있으면 판매처로 문의해 주세요.</p>
+                      <p>단순 변심 및 접수 방법은 구매처 정책을 확인해 주세요.</p>
+                    </article>
+                  </div>
+                  <p class="detail-policy-note">※ 화면 및 촬영 환경에 따라 상품 색상은 실제와 다르게 보일 수 있습니다.</p>
+                </section>
+                <section class="detail-tab-panel" id="detailPanelReviews" role="tabpanel" tabindex="0" aria-labelledby="detailTabReviews" data-detail-panel="reviews" hidden>
+                  <div class="detail-review-heading">
+                    <div>
+                      <span class="detail-section-eyebrow">LITTLE HAPPY MOMENTS</span>
+                      <h2>복작복작, 함께 쓰는 이야기</h2>
+                      <p id="detailReviewDescription">근철이와 보낸 일상을 들려주세요.</p>
+                    </div>
+                    <button id="detailReviewWrite" type="button">✎ 리뷰 쓰기</button>
+                  </div>
+                  <div class="detail-review-toolbar">
+                    <div><span class="is-active">전체 리뷰</span><span>포토 리뷰</span></div>
+                    <span>아직 등록된 리뷰가 없어요</span>
+                  </div>
+                  <div class="detail-review-empty">
+                    <img id="detailReviewCharacter" src="assets/동물/토끼_보따리%201.png" alt="" />
+                    <div>
+                      <h3>첫 번째 이야기를 남겨주세요</h3>
+                      <p>상품을 사용해 본 느낌을 공유하면 다른 친구들에게 도움이 돼요.</p>
+                    </div>
+                  </div>
+                  <p class="detail-review-status" id="detailReviewStatus" role="status" aria-live="polite"></p>
+                </section>
+                <section class="detail-tab-panel" id="detailPanelQuestions" role="tabpanel" tabindex="0" aria-labelledby="detailTabQuestions" data-detail-panel="questions" hidden>
+                  <div class="detail-information-heading">
+                    <span class="detail-section-eyebrow">Q&amp;A</span>
+                    <h2>상품 문의</h2>
+                    <p>상품에 대해 궁금한 점이 있으면 구매처를 통해 문의해 주세요.</p>
+                  </div>
+                  <div class="detail-question-empty">
+                    <span aria-hidden="true">?</span>
+                    <div><h3>아직 등록된 문의가 없어요</h3><p>배송·구성 등 궁금한 점은 구매처의 문의 채널을 이용해 주세요.</p></div>
+                  </div>
+                </section>
+              </div>
+            </div>
+          </section>
+          <section class="wishlist-view" id="wishlist" aria-label="찜한 상품" hidden>
+            <div class="wishlist-content">
+              <h1>찜한 상품</h1>
+              <p>하트로 찜한 상품을 모아봤어요.</p>
+              <p class="wishlist-count">상품 <strong id="wishlistCount">0</strong>개</p>
+              <div class="wishlist-grid" id="wishlistGrid"></div>
+              <p class="wishlist-empty" id="wishlistEmpty">아직 찜한 상품이 없어요. 마음에 드는 상품에 하트를 눌러보세요.</p>
+            </div>
+          </section>
+          <section class="cart-view" id="cart" aria-label="장바구니" hidden>
+            <div class="cart-content">
+              <nav class="cart-breadcrumb" aria-label="현재 위치"><button type="button" data-view-link="home">홈</button><span>›</span><span>장바구니</span></nav>
+              <header class="cart-heading">
+                <div><h1>장바구니</h1><p>마음에 담은 귀여움, 이제 결제로 데려가요.</p></div>
+                <ol class="cart-order-steps" aria-label="주문 단계"><li class="is-current">01 장바구니</li><li>›</li><li>02 주문·결제</li><li>›</li><li>03 주문 완료</li></ol>
+              </header>
+              <div class="cart-layout">
+                <div class="cart-main">
+                  <div class="cart-select-toolbar">
+                    <label><input id="cartSelectAll" type="checkbox" checked /> 전체 선택 (<span id="cartSelectedCount">0</span>/<span id="cartPageCount">0</span>)</label>
+                    <button id="cartDeleteSelected" type="button">선택 삭제</button>
+                  </div>
+                  <div class="cart-table-head" aria-hidden="true"><span>상품 정보</span><span>수량</span><span>상품 금액</span></div>
+                  <div class="cart-items" id="cartItems"></div>
+                  <p class="cart-empty" id="cartEmpty">장바구니가 비어 있어요. 마음에 드는 굿즈를 담아보세요.</p>
+                  <p class="cart-result-count">총 <strong id="cartPageCountLabel">0</strong>개 상품이 담겼어요.</p>
+                  <div class="cart-encouragement"><span aria-hidden="true">🥕</span><div><strong>복작복작 친구들이 기다리고 있어요!</strong><p>마음에 쏙 드는 굿즈를 더 둘러보세요.</p></div><button type="button" data-view-link="characters">계속 쇼핑하기</button></div>
+                </div>
+                <aside class="cart-summary" aria-label="주문 요약">
+                  <h2>주문 요약</h2>
+                  <p class="cart-summary-caption" id="cartSelectedSummary">선택한 상품 0개</p>
+                  <dl><div><dt>상품 금액</dt><dd id="cartSubtotal">0원</dd></div><div><dt>배송비</dt><dd>주문 단계에서 확인</dd></div></dl>
+                  <div class="cart-summary-total"><span>상품 합계</span><strong id="cartTotal">0원</strong></div>
+                  <p class="cart-summary-note" id="cartSummaryNote" hidden>가격 미정 상품은 합계에서 제외했어요.</p>
+                  <button class="cart-order-button" id="cartOrderButton" type="button" disabled>선택 상품 주문하기 (0개)</button>
+                  <p class="cart-summary-help">✓ 귀여운 굿즈를 더 둘러보기</p>
+                  <p class="cart-order-status" id="cartOrderStatus" role="status" aria-live="polite"></p>
+                </aside>
+              </div>
+              <aside class="cart-notice"><div><strong>주문 전에 확인해 주세요</strong><p>상품의 색상과 구성품을 한 번 더 확인해 주세요.<br />배송비·출고 일정·도서산간 추가 비용은 주문 단계에서 안내해요.</p></div><strong>오늘도 복작복작,<br />작은 행복을 담아요.</strong></aside>
+            </div>
+          </section>
+          <section class="search-dialog" id="searchDialog" role="dialog" aria-modal="true" aria-labelledby="searchTitle" aria-hidden="true" hidden>
+            <div class="search-dialog-panel">
+              <div class="search-dialog-heading">
+                <div>
+                  <span class="detail-section-eyebrow">BOKJAK SEARCH</span>
+                  <h2 id="searchTitle">무엇을 찾으세요?</h2>
+                </div>
+                <button class="search-close" id="searchClose" type="button" aria-label="검색 닫기">×</button>
+              </div>
+              <div class="search-input-wrap">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.3"></circle><path d="m15.5 15.5 4.2 4.2"></path></svg>
+                <input id="siteSearchInput" type="search" aria-label="캐릭터나 상품 검색" placeholder="캐릭터나 상품명을 입력해 보세요" autocomplete="off" />
+                <button id="searchClear" type="button" aria-label="검색어 지우기" hidden>지우기</button>
+              </div>
+              <p class="search-result-label" id="searchResultLabel">캐릭터와 상품을 검색할 수 있어요.</p>
+              <div class="search-results" id="searchResults" aria-live="polite"></div>
+            </div>
+          </section>
+          <section class="coming-view" id="coming" aria-live="polite" hidden>
+            <h1></h1>
+            <p>복작복작 친구들이 준비 중이에요.</p>
+            <button class="best-character-link" type="button" data-view-link="characters">캐릭터별로 둘러보기 <span aria-hidden="true">→</span></button>
+            <div class="best-sky" aria-hidden="true">
+              <span class="best-sky-star best-sky-star-1"></span>
+              <span class="best-sky-star best-sky-star-2"></span>
+              <span class="best-sky-star best-sky-star-3"></span>
+              <span class="best-sky-star best-sky-star-4"></span>
+              <span class="best-sky-star best-sky-star-5"></span>
+              <span class="best-sky-star best-sky-star-6"></span>
+              <span class="best-sky-star best-sky-star-7"></span>
+              <span class="best-sky-star best-sky-star-8"></span>
+              <span class="best-shooting-star best-shooting-star-1"></span>
+              <span class="best-shooting-star best-shooting-star-2"></span>
+              <span class="best-shooting-star best-shooting-star-3"></span>
+              <span class="best-shooting-star best-shooting-star-4"></span>
+            </div>
+            <div class="best-products" aria-label="베스트 추천 상품">
+              <article class="best-product-card" data-best-detail="best-saurus" tabindex="0" role="group" aria-label="사우르스의 보송보송 공기정화 인형 상세 보기">
+                <div class="best-product-image" aria-label="따뜻한 욕실에 놓인 사우르스 봉제 인형 상품 이미지">
+                  <img class="best-product-photo best-saurus-photo" src="assets/굿즈%20목업/닭/사우르스%20인형%201.png" alt="사우르스 봉제 인형" />
+                  <span class="best-product-badge">BEST</span>
+                  <button class="best-wish" type="button" data-product-id="best-saurus" aria-label="사우르스의 보송보송 공기정화 인형 찜하기" aria-pressed="false">♡</button>
+                </div>
+                <div class="best-product-info">
+                  <div>
+                    <h2>사우르스의 보송보송 공기정화 인형</h2>
+                    <p>8,500원</p>
+                  </div>
+                  <button class="best-cart-add" type="button" data-product="사우르스의 보송보송 공기정화 인형" aria-label="사우르스의 보송보송 공기정화 인형 장바구니에 담기">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.2 11.2a2 2 0 0 0 2 1.6h8.2a2 2 0 0 0 1.9-1.5L21 8H6"></path><circle cx="9.5" cy="20" r="1"></circle><circle cx="18" cy="20" r="1"></circle></svg>
+                  </button>
+                </div>
+              </article>
+              <article class="best-product-card" data-best-detail="dog-cup-figure" tabindex="0" role="group" aria-label="멍석이 컵 피규어 상세 보기">
+                <div class="best-product-image" aria-label="컵 가장자리에 걸쳐 있는 멍석이 컵 피규어">
+                  <img class="best-product-photo" src="assets/굿즈%20목업/개/멍석%20컵%20피규어%201.png" alt="컵에 걸쳐 있는 멍석이 컵 피규어" />
+                  <span class="best-product-badge">BEST</span>
+                  <button class="best-wish" type="button" data-product-id="dog-cup-figure" aria-label="멍석이 컵 피규어 찜하기" aria-pressed="false">♡</button>
+                </div>
+                <div class="best-product-info">
+                  <div>
+                    <h2>멍석이 컵 피규어</h2>
+                    <p>가격 추후 안내</p>
+                  </div>
+                  <button class="best-cart-add" type="button" data-product="멍석이 컵 피규어" aria-label="멍석이 컵 피규어 장바구니에 담기">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.2 11.2a2 2 0 0 0 2 1.6h8.2a2 2 0 0 0 1.9-1.5L21 8H6"></path><circle cx="9.5" cy="20" r="1"></circle><circle cx="18" cy="20" r="1"></circle></svg>
+                  </button>
+                </div>
+              </article>
+              <article class="best-product-card" data-best-detail="rabbit-mood-lamp" tabindex="0" role="group" aria-label="당근철 달토끼 무드등 상세 보기">
+                <div class="best-product-image" aria-label="달 위에 앉은 당근철 토끼 무드등">
+                  <img class="best-product-photo" src="assets/굿즈%20목업/토끼/당근철%20무드등%202.png" alt="달 위에 앉은 당근철 달토끼 무드등" />
+                  <span class="best-product-badge">BEST</span>
+                  <button class="best-wish" type="button" data-product-id="rabbit-mood-lamp" aria-label="당근철 달토끼 무드등 찜하기" aria-pressed="false">♡</button>
+                </div>
+                <div class="best-product-info">
+                  <div>
+                    <h2>당근철 달토끼 무드등</h2>
+                    <p>가격 추후 안내</p>
+                  </div>
+                  <button class="best-cart-add" type="button" data-product="당근철 달토끼 무드등" aria-label="당근철 달토끼 무드등 장바구니에 담기">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.2 11.2a2 2 0 0 0 2 1.6h8.2a2 2 0 0 0 1.9-1.5L21 8H6"></path><circle cx="9.5" cy="20" r="1"></circle><circle cx="18" cy="20" r="1"></circle></svg>
+                  </button>
+                </div>
+              </article>
+              <article class="best-product-card" data-best-detail="best-wallet" tabindex="0" role="group" aria-label="추천호의 지갑 상세 보기">
+                <div class="best-product-image" aria-label="추천호의 지갑 상품 이미지">
+                  <span class="best-product-badge">NEW</span>
+                  <button class="best-wish" type="button" data-product-id="best-wallet" aria-label="추천호의 지갑 찜하기" aria-pressed="false">♡</button>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17Z"></path><path d="m8.5 15.5 2.2-2.1h4.8a1.5 1.5 0 0 0 0-3h-7a1.5 1.5 0 0 0 0 3h2.2"></path></svg>
+                </div>
+                <div class="best-product-info">
+                  <div>
+                    <h2>추천호의 지갑</h2>
+                    <p>16,000원</p>
+                  </div>
+                  <button class="best-cart-add" type="button" data-product="추천호의 지갑" aria-label="추천호의 지갑 장바구니에 담기">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.2 11.2a2 2 0 0 0 2 1.6h8.2a2 2 0 0 0 1.9-1.5L21 8H6"></path><circle cx="9.5" cy="20" r="1"></circle><circle cx="18" cy="20" r="1"></circle></svg>
+                  </button>
+                </div>
+              </article>
+              <p class="best-end-note">별처럼 반짝이는 복작복작 친구들을 만나보세요</p>
+            </div>
+          </section>
+          <footer class="company-footer" aria-label="프로젝트 회사 소개">
+            <div class="footer-main">
+              <div class="footer-about">
+                <h2>복작복작굿즈</h2>
+                <p>십이지(12간지) 동물을 모티브로 탄생한 삐딱하고 사랑스러운 꼬마 친구들!<br />우리만의 우주 속에서 소소하고 유쾌한 일상을 전합니다.</p>
+              </div>
+              <nav class="footer-links" aria-label="프로젝트 안내">
+                <div class="footer-link-group">
+                  <h3>프로젝트 소개</h3>
+                  <button type="button" data-view-link="home">브랜드 스토리</button>
+                  <button type="button" data-view-link="characters">복작복작 친구들</button>
+                  <button type="button" data-view-link="rabbit">근철이 프로필</button>
+                </div>
+                <div class="footer-link-group">
+                  <h3>둘러보기</h3>
+                  <button type="button" data-view-link="characters">캐릭터 소개</button>
+                  <button type="button" data-view-link="home">처음으로</button>
+                </div>
+              </nav>
+            </div>
+            <div class="footer-bottom">
+              <small>© 2026 BOKJAK BOKJAK. All rights reserved.</small>
+              <span>복작복작 프로젝트</span>
+            </div>
+          </footer>
+        </section>
+        <div class="door-transition" id="doorTransition" aria-hidden="true">
+          <div class="door-panel door-panel-left">
+            <img src="assets/인터랙션 에셋/img_41.png" alt="" />
+          </div>
+          <div class="door-panel door-panel-right">
+            <img src="assets/인터랙션 에셋/img_42.png" alt="" />
+          </div>
+        </div>
+        <!-- 꽃잎은 줌과 분리해 포인터 상호작용을 화면 기준으로 유지합니다. -->
+        <div class="petal-field" id="petals" aria-hidden="true"></div>
+      </div>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
