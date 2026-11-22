@@ -316,7 +316,6 @@ document.querySelector('#introHomeButton').addEventListener('click',()=>{
 });
 
 const homeScreen=document.querySelector('#homeScreen');
-const homeBrandImage=document.querySelector('.home-brand img');
 const homeHeader=document.querySelector('.home-header');
 const profileArtElement=document.querySelector('#profileArt');
 const profileTiltArea=document.querySelector('.rabbit-view');
@@ -357,15 +356,17 @@ document.addEventListener('pointerout',event=>{
  const card=event.target instanceof Element?event.target.closest('.friend-card'):null;
  if(card&&!card.contains(event.relatedTarget)) resetImageTilt(card.querySelector('img'));
 });
+function isCharacterImage(target){
+ return target instanceof HTMLImageElement&&(
+  target.closest('.friend-card, .profile-art')||
+  target.src.startsWith(new URL(asset('동물/'),document.baseURI).href)
+ );
+}
 document.addEventListener('contextmenu',event=>{
- if(event.target instanceof Element&&event.target.closest('.friend-card img, #profileArt img')){
-  event.preventDefault();
- }
+ if(isCharacterImage(event.target)) event.preventDefault();
 });
 document.addEventListener('dragstart',event=>{
- if(event.target instanceof Element&&event.target.closest('.friend-card img, #profileArt img')){
-  event.preventDefault();
- }
+ if(isCharacterImage(event.target)) event.preventDefault();
 });
 const characters=[
  {id:'rat',animal:'쥐',name:'쥐랄이',symbol:'鼠',year:2020,headline:'치즈 한 조각에도 세상 누구보다 진심인 쥐랄이.',description:'오늘도 소중한 치즈를 두 손으로 꼭 쥔 채 씩씩거리지만, 당신 몫의 작은 한 조각만큼은 몰래 남겨두고 있답니다.',art:asset('동물/쥐섀키 1.png'),cardImage:asset('동물/쥐섀키 1.png')},
@@ -395,7 +396,6 @@ const profileRainItems={
  rooster:asset('소품 에셋/계란 1.png'),
  dog:asset('소품 에셋/개껌 1.png'),
  rat:asset('소품 에셋/치즈 1.png'),
- ox:asset('소품 에셋/짚 1.png'),
  snake:asset('소품 에셋/사탕 1.png'),
  goat:asset('소품 에셋/솜 1.png'),
  dragon:asset('소품 에셋/여의주 1.png'),
@@ -409,7 +409,6 @@ const profileGoldenItems={
  rooster:asset('황금 소품/황금 소품/복작_금알 1.png'),
  dog:asset('황금 소품/황금 소품/복작_뼉따구 1.png'),
  rat:asset('황금 소품/황금 소품/복작_금치즈 1.png'),
- ox:asset('황금 소품/황금 소품/복작_금짚 1.png'),
  snake:asset('황금 소품/황금 소품/복작_금딸기 1.png'),
  goat:asset('황금 소품/황금 소품/복작_금털 1.png'),
  dragon:asset('황금 소품/황금 소품/복작_금여의주 1.png'),
@@ -423,7 +422,6 @@ const profileRain=document.querySelector('#profileItemRain');
 const profilePropSequence=new Map();
 const profileItemLayouts={
  rat:[[7,3,26,6,-8,6],[23,7,13,0,12,10],[74,5,21,4,7,70]],
- ox:[[10,4,23,5,-12,8],[24,9,12,0,8,11],[74,3,20,4,14,70]],
  tiger:[[12,4,6,0,-18,6],[22,6,6,0,12,16],[32,4,6,0,-10,26]],
  dragon:[[9,4,23,5,-8,8],[22,8,12,0,14,11],[74,5,20,4,-12,70]],
  snake:[[5,3,26,6,12,4],[19,10,13,0,-10,10],[74,4,22,4,8,70]],
@@ -444,7 +442,7 @@ Object.entries(profileRainItems).forEach(([characterId,src])=>{
   image.alt='';
   image.draggable=false;
   const [left,bottom,width,blur,rotation,mobileLeft]=profileItemLayouts[characterId][index];
-  const isBackgroundProp=Boolean(blur)&&!['rabbit','ox'].includes(characterId);
+  const isBackgroundProp=Boolean(blur)&&characterId!=='rabbit';
   const displayWidth=isBackgroundProp?width*.58:width;
   image.style.setProperty('--item-left',`${left}%`);
   image.style.setProperty('--item-mobile-left',`${mobileLeft}%`);
@@ -471,6 +469,20 @@ const pageViews={
  best:document.querySelector('.coming-view'),
  new:document.querySelector('.coming-view'),
 };
+const characterBestSky=document.querySelector('.character-best-sky');
+function sizeCharacterBestSky(){
+ const characters=pageViews.characters.getBoundingClientRect();
+ const best=pageViews.best.getBoundingClientRect();
+ if(!characters.height||!best.height) return;
+ const screenTop=homeScreen.getBoundingClientRect().top;
+ characterBestSky.style.top=`${characters.top-screenTop+homeScreen.scrollTop}px`;
+ characterBestSky.style.height=`${best.bottom-characters.top}px`;
+ characterBestSky.style.setProperty('--characters-height',`${characters.height}px`);
+ characterBestSky.style.setProperty('--best-height',`${best.height}px`);
+}
+const characterBestSkyObserver=new ResizeObserver(sizeCharacterBestSky);
+characterBestSkyObserver.observe(pageViews.characters);
+characterBestSkyObserver.observe(pageViews.best);
 function replayCharacterItems(){
  if(homeScreen.dataset.view!=='rabbit') return;
  const characterId=homeScreen.dataset.character;
@@ -559,7 +571,7 @@ const favoriteProducts={
  'rabbit-fruitpot':{
   name:'당근 테마 과일 용기',
   character:'rabbit',
-  image:'굿즈 목업/토끼/당근철 후르츠팟 1.png',
+  image:'굿즈 목업/토끼/당근철 후르츠팟 3.png',
   price:'12,000원'
  },
  'rabbit-mood-lamp':{
@@ -598,7 +610,7 @@ const favoriteProducts={
   name:'마구머거스 인형 키링',
   character:'pig',
   detailKey:'pig-keyring',
-  image:'굿즈 목업/돼지/마구머거스 키링 1.png',
+  image:'굿즈 목업/돼지/마구머거스 키링 2.png',
   price:'가격 추후 안내'
  },
  'rat-timer':{
@@ -612,14 +624,14 @@ const favoriteProducts={
   name:'추한우 소 쏙쏙 클리커',
   character:'ox',
   detailKey:'cow-clicker',
-  image:'굿즈 목업/소/추한우 클리커 3.png',
+  image:'굿즈 목업/소/추한우 클리커 1.png',
   price:'가격 추후 안내'
  },
  'dog-cup-figure':{
   name:'멍석이 컵 피규어',
   character:'dog',
   detailKey:'dog-cup-figure',
-  image:'굿즈 목업/개/멍석 컵 피규어 1.png',
+  image:'굿즈 목업/개/멍석 컵 피규어 4.png',
   price:'가격 추후 안내'
  },
  'monkey-bag':{
@@ -741,10 +753,11 @@ const productDetails={
   price:null,
   title:'멍석이 컵 피규어',
   category:'오멍석 · 컵 피규어',
-  description:'컵 가장자리에 걸어 두고 차를 우리거나, 딸기를 든 멍석이와 함께 즐기는 강아지 컵 피규어예요. 여러 각도의 피규어와 패키지 이미지를 확인해 보세요.',
+  thumbnail:{file:'굿즈 목업/개/멍석 컵 피규어 4.png',alt:'컵에 걸쳐 있는 멍석이 컵 피규어'},
+  description:'컵 가장자리에 살포시 매달린 멍석이와 함께 티타임을 즐겨보세요. 소품을 안고 있는 강아지의 모습을 담은 컵 피규어예요.',
   storyEyebrow:'멍석이의 티타임 친구',
   storyTitle:'컵 위에 살포시, 멍석이 피규어',
-  storyDescription:'컵에 걸쳐 사용하는 모습과 피규어의 여러 표정, 패키지 구성을 상품 이미지로 만나보세요.',
+  storyDescription:'컵에 걸쳐 놓으면 멍석이가 곁에서 함께 쉬어 가는 듯해요. 동글동글한 모습이 평범한 티타임에 작은 즐거움을 더해 줍니다.',
   storyCaption:'멍석이 컵 피규어',
   storyCaptionNote:'가격과 세부 상품 구성은 판매처 안내를 확인해 주세요.',
   factContents:'멍석이 컵 피규어 1개 (색상 및 구성은 상품 이미지와 판매처 안내 확인)',
@@ -842,6 +855,7 @@ const productDetails={
   price:null,
   title:'추한우 소 쏙쏙 클리커',
   category:'추한우 · 키링',
+  thumbnail:{file:'굿즈 목업/소/추한우 클리커 1.png',alt:'키링 고리가 달린 추한우 클리커'},
   description:'화분 속에서 추한우 얼굴이 쏙 올라오는 소 모양 클리커예요. 머리를 눌러 딸깍 누르는 재미를 즐기고, 골드 컬러 키링으로 가방이나 열쇠에 달아 함께 다닐 수 있어요.',
   storyEyebrow:'추한우의 쏙쏙 클리커',
   storyTitle:'누르면 쏙! 손안의 작은 추한우',
@@ -854,7 +868,7 @@ const productDetails={
   storyPoints:[
    ['하나, 눌러서 딸깍','쏙 올라오는 추한우','머리를 누르며 손안의 작은 재미를 즐겨요.'],
    ['둘, 가방에 달고 다녀요','골드 컬러 키링 고리','열쇠나 가방에 달아 추한우와 함께해요.'],
-   ['셋, 구성과 패키지 확인','클리커 상품 이미지 5장','디자인과 패키지 이미지를 넘겨 확인해 보세요.']
+   ['셋, 언제나 곁에','작은 화분 속 친구','화분에서 고개를 내민 추한우가 일상에 웃음을 더해요.']
   ],
   images:[
    {file:'굿즈 목업/소/추한우 클리커 3.png',alt:'화분에서 쏙 올라온 추한우 클리커'},
@@ -874,6 +888,7 @@ const productDetails={
    price:12000,
   title:'근철이의 아삭아삭 당근 후르츠팟',
   category:'근철이 · 리빙',
+  thumbnail:{file:'굿즈 목업/토끼/당근철 후르츠팟 3.png',alt:'뚜껑을 닫은 당근철 후르츠팟'},
   description:'상큼한 과일과 작은 간식을 담아두는 토끼 당근 모양의 과일 용기예요. 뚜껑에 스푼을 쏙 끼워 보관할 수 있어요.',
   storyEyebrow:'근철이의 당근 수확 일기',
   storyTitle:'오늘의 귀여움, 아삭! 수확 완료.',
@@ -934,10 +949,10 @@ const productDetails={
   price:8500,
   title:'사우르스의 보송보송 공기정화 인형',
   category:'사우르스 · 리빙',
-  description:'따뜻한 욕실의 보송보송한 사우르스 봉제 인형과 홈스파 아로마 오일 이미지를 담은 상품 상세예요.',
+  description:'보송보송한 사우르스를 담은 봉제 인형이에요. 포근한 표정과 부드러운 모습으로 휴식 공간에 작은 즐거움을 더해요.',
   storyEyebrow:'사우르스의 포근한 홈스파',
   storyTitle:'따뜻한 욕실에서 만나는 포근한 친구',
-  storyDescription:'따뜻한 욕실에 놓인 사우르스 봉제 인형과 홈스파 아로마 오일 이미지를 함께 살펴보세요. 포근한 홈스파 분위기를 담은 상세 페이지입니다.',
+  storyDescription:'복슬복슬한 사우르스와 함께 잠시 쉬어 가세요. 욕실이나 방 한쪽에 두어 포근한 분위기를 연출할 수 있어요.',
   storyCaption:'따뜻한 욕실의 귀여운 사우르스 봉제 인형',
   storyCaptionNote:'이미지 연출과 실제 상품 구성은 구매처 안내를 확인해 주세요.',
   factContents:'사우르스 봉제 인형 (상품 구성과 아로마 오일 포함 여부는 구매처 안내 확인)',
@@ -997,19 +1012,19 @@ const productDetails={
   price:null,
   title:'마구머거스 저금통',
   category:'마구머거스 · 리빙',
-  description:'마구머거스의 모습을 담은 저금통 굿즈예요. 상품 이미지 8장으로 디자인과 모습을 확인해 보세요.',
+  description:'햄버거 사이에 쏙 들어간 마구머거스 저금통이에요. 동전을 차곡차곡 모으며 책상 위에 귀여운 포인트를 더해보세요.',
   storyEyebrow:'마구머거스의 차곡차곡 저축 시간',
   storyTitle:'동전을 모으는 마구머거스 저금통',
-  storyDescription:'마구머거스 저금통의 여러 모습을 이미지로 준비했어요. 가격은 추후 안내될 예정입니다.',
+  storyDescription:'먹보 마구머거스가 햄버거 모양 저금통으로 찾아왔어요. 머리 위의 동전 투입구에 조금씩 저축하는 재미를 느껴보세요.',
   storyCaption:'마구머거스 저금통',
   storyCaptionNote:'가격은 추후 안내 예정입니다.',
   factContents:'마구머거스 저금통 1개',
   reviewDescription:'마구머거스 저금통과 함께한 이야기를 들려주세요.',
   reviewImage:'굿즈 목업/돼지/마구머거스 저금통 1.png',
   storyPoints:[
-   ['하나, 마구머거스와 함께','귀여운 돼지 저금통','상품 이미지를 통해 캐릭터 디자인을 살펴보세요.'],
-   ['둘, 여러 각도로 확인','저금통 이미지 8장','갤러리에서 다양한 상품 이미지를 확인할 수 있어요.'],
-   ['셋, 가격 안내 예정','가격은 추후 공개','가격 정보는 준비되는 대로 안내할게요.']
+   ['하나, 차곡차곡 모아요','머리 위 동전 투입구','작은 동전을 하나씩 모으는 즐거움을 느껴보세요.'],
+   ['둘, 먹보의 햄버거','마구머거스 캐릭터 디자인','햄버거 속 돼지 친구가 책상 위를 꾸며줘요.'],
+   ['셋, 취향에 맞게','두 가지 색상의 디자인','분홍색과 검은색 마구머거스를 만나보세요.']
   ],
   images:Array.from({length:8},(_,index)=>({
    file:`굿즈 목업/돼지/마구머거스 저금통 ${index+1}.png`,
@@ -1026,19 +1041,20 @@ const productDetails={
   price:null,
   title:'마구머거스 인형 키링',
   category:'마구머거스 · 키링',
-  description:'마구머거스의 모습을 담은 인형 키링 굿즈예요. 준비된 이미지 3장에서 상품 모습을 확인해 보세요.',
+  thumbnail:{file:'굿즈 목업/돼지/마구머거스 키링 2.png',alt:'고리와 인형이 함께 보이는 마구머거스 키링'},
+  description:'햄버거 속에 쏙 들어간 마구머거스 인형 키링이에요. 가방이나 열쇠에 달아 먹보 친구와 함께 외출해보세요.',
   storyEyebrow:'마구머거스와 함께 외출해요',
   storyTitle:'가방에 달고 다니는 인형 키링',
-  storyDescription:'마구머거스 인형 키링의 상품 이미지 3장을 모았어요. 가격은 추후 안내될 예정입니다.',
+  storyDescription:'폭신한 햄버거와 마구머거스가 작은 인형 키링으로 만났어요. 고리를 이용해 가방에 달면 언제 어디서나 함께할 수 있어요.',
   storyCaption:'마구머거스 인형 키링',
   storyCaptionNote:'가격은 추후 안내 예정입니다.',
   factContents:'마구머거스 인형 키링 1개',
   reviewDescription:'마구머거스 인형 키링과 함께한 이야기를 들려주세요.',
   reviewImage:'굿즈 목업/돼지/마구머거스 키링 1.png',
   storyPoints:[
-   ['하나, 인형으로 만나는 마구머거스','돼지 캐릭터 인형 키링','상품 이미지를 통해 캐릭터 디자인을 살펴보세요.'],
-   ['둘, 세 가지 이미지','키링 상품 이미지 3장','갤러리에서 각 이미지를 넘겨볼 수 있어요.'],
-   ['셋, 가격 안내 예정','가격은 추후 공개','가격 정보는 준비되는 대로 안내할게요.']
+   ['하나, 폭신한 외출 친구','돼지 캐릭터 인형 키링','마구머거스의 귀여운 모습을 가까이서 만나보세요.'],
+   ['둘, 가방에 쏙','고리로 간편하게','가방이나 열쇠에 달아 함께 다녀요.'],
+   ['셋, 먹보의 간식','햄버거 속 마구머거스','햄버거 모양이 일상에 유쾌함을 더해요.']
   ],
   images:Array.from({length:3},(_,index)=>({
    file:`굿즈 목업/돼지/마구머거스 키링 ${index+1}.png`,
@@ -1055,10 +1071,10 @@ const productDetails={
   price:null,
   title:'쥐랄이 키친 타이머',
   category:'쥐랄이 · 키친',
-  description:'쥐랄이 캐릭터를 담은 키친 타이머 굿즈예요. 준비된 이미지 4장에서 상품 모습을 확인해 보세요.',
+  description:'요리사 모자를 쓴 쥐랄이 키친 타이머예요. 요리나 간식을 준비할 때 시간을 확인하며 쥐랄이와 함께해보세요.',
   storyEyebrow:'쥐랄이의 요리 시간',
   storyTitle:'요리할 때 함께하는 쥐랄이 타이머',
-  storyDescription:'쥐랄이 키친 타이머의 상품 이미지 4장을 모았어요. 가격은 추후 안내될 예정입니다.',
+  storyDescription:'치즈 위에 올라앉은 쥐랄이가 주방에서 함께해요. 눈금이 있는 타이머로 요리 시간을 챙기며 즐거운 한 끼를 준비해보세요.',
   storyCaption:'쥐랄이 키친 타이머',
   storyCaptionNote:'가격은 추후 안내 예정입니다.',
   factContents:'쥐랄이 키친 타이머 1개',
@@ -1066,8 +1082,8 @@ const productDetails={
   reviewImage:'굿즈 목업/쥐/쥐랄이 타이머 1.png',
   storyPoints:[
    ['하나, 쥐랄이와 요리해요','키친 타이머 굿즈','요리 시간을 확인할 때 함께할 수 있어요.'],
-   ['둘, 네 가지 이미지','타이머 상품 이미지 4장','갤러리에서 전체 상품 이미지를 확인해 보세요.'],
-   ['셋, 가격 안내 예정','가격은 추후 공개','가격 정보는 준비되는 대로 안내할게요.']
+   ['둘, 시간을 한눈에','숫자 눈금이 있는 타이머','요리할 때 필요한 시간을 살펴보세요.'],
+   ['셋, 작은 주방 친구','치즈 위의 요리사 쥐랄이','재미있는 캐릭터 디자인이 주방을 밝혀줘요.']
   ],
   images:Array.from({length:4},(_,index)=>({
    file:`굿즈 목업/쥐/쥐랄이 타이머 ${index+1}.png`,
@@ -1356,8 +1372,9 @@ function renderAdditionalGoods(characterId,productKeys){
   card.dataset.date='20261016';
   card.dataset.age=Array.isArray(detail.age)?detail.age.join(','):(detail.age||'전체');
   const image=card.querySelector('.goods-image img');
-  image.src=asset(detail.images[0].file);
-  image.alt=detail.images[0].alt;
+  const thumbnail=detail.thumbnail||detail.images[0];
+  image.src=asset(thumbnail.file);
+  image.alt=thumbnail.alt;
   card.querySelector('.goods-info h2').textContent=detail.title;
   card.querySelector('.goods-price').textContent=formatPrice(detail.price);
   const likeButton=card.querySelector('.goods-like');
@@ -1452,22 +1469,28 @@ function configureProductDetail(productKey){
   document.querySelector(`[data-story-copy="${index}"]`).textContent=copy;
  });
 
+ const mainProductImage=detail.thumbnail||detail.images[0];
+ const galleryImages=detail.thumbnail
+  ?[detail.thumbnail,...detail.images.filter(image=>image.file!==detail.thumbnail.file)]
+  :detail.images;
  const thumbnails=Array.from(document.querySelectorAll('.detail-thumbnail'));
  thumbnails.forEach((button,index)=>{
-  const image=detail.images[index];
+  const image=galleryImages[index];
   button.hidden=!image;
   if(!image) return;
   button.dataset.image=image.file;
   button.dataset.alt=image.alt;
+  button.setAttribute('aria-label',image.alt);
   button.classList.toggle('is-selected',index===0);
   button.setAttribute('aria-pressed',String(index===0));
   button.querySelector('img').src=asset(image.file);
  });
  const mainImage=document.querySelector('#detailMainImage');
- mainImage.src=asset(detail.images[0].file);
- mainImage.alt=detail.images[0].alt;
+ mainImage.src=asset(mainProductImage.file);
+ mainImage.alt=mainProductImage.alt;
+ const secondaryStoryImage=detail.storyImages.find(image=>image.file!==mainProductImage.file);
  document.querySelectorAll('[data-detail-story-image]').forEach(image=>{
-  const storyImage=detail.storyImages[Number(image.dataset.detailStoryImage)];
+  const storyImage=Number(image.dataset.detailStoryImage)===0?mainProductImage:secondaryStoryImage;
   image.hidden=!storyImage;
   const figure=image.closest('[data-detail-story-figure]');
   if(figure) figure.hidden=!storyImage;
@@ -1677,7 +1700,7 @@ function showCharacter(characterId){
   art.textContent=character.symbol;
   art.setAttribute('aria-label',`${character.animal} 띠 상징`);
  }
- art.setAttribute('aria-label',`${character.name} 소품 떨어뜨리기`);
+ art.setAttribute('aria-label',character.id==='ox'?`${character.name} 움직이기`:`${character.name} 소품 떨어뜨리기`);
  homeScreen.dataset.character=character.id;
  rabbitView.classList.remove('profile-change-next','profile-change-previous');
  if(hasCharacterChange){
@@ -1724,8 +1747,9 @@ function showCharacter(characterId){
  featuredCard.classList.toggle('is-snake-product',isSnake);
  featuredCard.classList.toggle('is-dragon-product',isDragon);
  if(primaryProduct){
-  goodsImage.src=asset(primaryProduct.images[0].file);
-  goodsImage.alt=primaryProduct.images[0].alt;
+  const thumbnail=primaryProduct.thumbnail||primaryProduct.images[0];
+  goodsImage.src=asset(thumbnail.file);
+  goodsImage.alt=thumbnail.alt;
  }else{
   goodsImage.removeAttribute('src');
   goodsImage.alt='';
@@ -1759,18 +1783,15 @@ function showCharacter(characterId){
  if(previousCharacterIndex>=0&&character.id!==characters[previousCharacterIndex].id){
   profileRain.querySelectorAll('.profile-falling-item.is-active-prop').forEach(image=>image.remove());
  }
- rabbitView.classList.remove('carrots-falling','items-falling','straw-rising','items-tiger','items-rooster','items-dragon','items-goat');
+ rabbitView.classList.remove('items-falling','items-tiger','items-rooster','items-dragon','items-goat');
  const characterItemClasses={
-  ox:['straw-rising'],
-  tiger:['items-falling','items-tiger'],
   rooster:['items-falling','items-rooster'],
   dragon:['items-falling','items-dragon'],
-  goat:['items-falling','items-goat'],
- }[character.id]||['items-falling'];
+ }[character.id]||[];
  profileRain.querySelectorAll('.profile-falling-item:not(.is-active-prop)').forEach(image=>{
   const isRollingCharacter=['rooster','dragon'].includes(character.id);
   const isExtraRollingProp=isRollingCharacter&&!image.classList.contains('profile-falling-item-1');
-  image.hidden=image.dataset.character!==character.id||isExtraRollingProp;
+  image.hidden=!characterItemClasses.length||image.dataset.character!==character.id||isExtraRollingProp;
   image.style.removeProperty('bottom');
  });
  void rabbitView.offsetWidth;
@@ -1787,7 +1808,6 @@ function navigateHome(view,characterId='rabbit'){
  const theme=activeView==='characters'?'dark':'light';
  homeScreen.dataset.view=activeView;
  homeScreen.dataset.theme=theme;
- homeBrandImage.src=['rabbit','goods','goods-detail','cart'].includes(activeView)?asset('img_47.png'):asset('인터랙션 에셋/img_27.png');
  const showsCharacterPage=['home','characters'].includes(activeView);
  pageViews.home.hidden=!showsCharacterPage;
  pageViews.characters.hidden=!showsCharacterPage;
@@ -1797,7 +1817,8 @@ function navigateHome(view,characterId='rabbit'){
  pageViews.wishlist.hidden=activeView!=='wishlist';
  pageViews.cart.hidden=activeView!=='cart';
  pageViews.best.hidden=!['home','characters','best','new'].includes(activeView);
- if(activeView==='rabbit') replayCharacterItems();
+ if(showsCharacterPage) sizeCharacterBestSky();
+ if(activeView==='rabbit'&&!['goat','tiger'].includes(characterId)) replayCharacterItems();
  const comingTitle=document.querySelector('.coming-view h1');
  comingTitle.textContent={home:'BEST 제일 잘 나가요',characters:'BEST 제일 잘 나가요',best:'BEST 제일 잘 나가요',new:'NEW'}[activeView]||'';
  document.querySelectorAll('.home-menu a[data-view-link]').forEach(link=>{
@@ -1847,7 +1868,6 @@ homeScreen.addEventListener('scroll',()=>{
  const theme=view==='characters'?'dark':'light';
  homeScreen.dataset.view=view;
  homeScreen.dataset.theme=theme;
- homeBrandImage.src=asset('인터랙션 에셋/img_27.png');
 });
 document.querySelector('#goodsDetailOpen').addEventListener('click',()=>{
  if(featuredGoodsCard.dataset.productKey) configureProductDetail(featuredGoodsCard.dataset.productKey);
