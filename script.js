@@ -363,10 +363,15 @@ function isCharacterImage(target){
  );
 }
 document.addEventListener('contextmenu',event=>{
- if(isCharacterImage(event.target)) event.preventDefault();
+ const target=event.target;
+ const moonBounds=document.querySelector('.characters-moon').getBoundingClientRect();
+ const onCharacterMoon=target instanceof Element&&target.closest('.characters-view')
+  &&event.clientX>=moonBounds.left&&event.clientX<=moonBounds.right
+  &&event.clientY>=moonBounds.top&&event.clientY<=moonBounds.bottom;
+ if(isCharacterImage(target)||(target instanceof Element&&target.closest('#moon'))||onCharacterMoon) event.preventDefault();
 });
 document.addEventListener('dragstart',event=>{
- if(isCharacterImage(event.target)) event.preventDefault();
+ if(isCharacterImage(event.target)||(event.target instanceof Element&&event.target.closest('#moon, .characters-moon, .best-falling-friend'))) event.preventDefault();
 });
 const characters=[
  {id:'rat',animal:'쥐',name:'쥐랄이',symbol:'鼠',year:2020,headline:'치즈 한 조각에도 세상 누구보다 진심인 쥐랄이.',description:'오늘도 소중한 치즈를 두 손으로 꼭 쥔 채 씩씩거리지만, 당신 몫의 작은 한 조각만큼은 몰래 남겨두고 있답니다.',art:asset('동물/쥐섀키 1.png'),cardImage:asset('동물/쥐섀키 1.png')},
@@ -470,6 +475,60 @@ const pageViews={
  new:document.querySelector('.coming-view'),
 };
 const characterBestSky=document.querySelector('.character-best-sky');
+characterBestSky.querySelectorAll('.best-falling-friend').forEach(friend=>{
+ let drag=null;
+ let offsetX=0;
+ let offsetY=0;
+ let bounceAnimation;
+ const bounce=()=>{
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  bounceAnimation?.cancel();
+  bounceAnimation=friend.animate([
+   {scale:'1'},
+   {scale:'1.2 .8',offset:.2},
+   {scale:'.85 1.18',offset:.45},
+   {scale:'1.08 .94',offset:.7},
+   {scale:'1'}
+  ],{duration:500,easing:'ease-out'});
+ };
+ friend.addEventListener('pointerdown',event=>{
+  if(event.button!==0||drag) return;
+  event.preventDefault();
+  drag={pointerId:event.pointerId,x:event.clientX,y:event.clientY,scrollTop:homeScreen.scrollTop,offsetX,offsetY,moved:false};
+  friend.classList.add('is-dragging');
+  friend.setPointerCapture(event.pointerId);
+ });
+ friend.addEventListener('pointermove',event=>{
+  if(!drag||event.pointerId!==drag.pointerId) return;
+  if(Math.hypot(event.clientX-drag.x,event.clientY-drag.y)>=5) drag.moved=true;
+  offsetX=drag.offsetX+event.clientX-drag.x;
+  offsetY=drag.offsetY+event.clientY-drag.y+homeScreen.scrollTop-drag.scrollTop;
+  friend.style.translate=`${offsetX}px ${offsetY}px`;
+ });
+ const finishDrag=event=>{
+  if(!drag||event.pointerId!==drag.pointerId) return;
+  const shouldBounce=event.type==='pointerup'&&!drag.moved;
+  drag=null;
+  friend.classList.remove('is-dragging');
+  if(shouldBounce) bounce();
+ };
+ friend.addEventListener('pointerup',finishDrag);
+ friend.addEventListener('pointercancel',finishDrag);
+ friend.addEventListener('lostpointercapture',finishDrag);
+ friend.addEventListener('keydown',event=>{
+  if(!['Enter',' '].includes(event.key)) return;
+  event.preventDefault();
+  bounce();
+ });
+ const resetOffset=event=>{
+  if(event.animationName!=='best-friend-fall') return;
+  offsetX=0;
+  offsetY=0;
+  friend.style.removeProperty('translate');
+ };
+ friend.addEventListener('animationstart',resetOffset);
+ friend.addEventListener('animationiteration',resetOffset);
+});
 function sizeCharacterBestSky(){
  const characters=pageViews.characters.getBoundingClientRect();
  const best=pageViews.best.getBoundingClientRect();
@@ -1645,6 +1704,13 @@ function showCharacter(characterId){
    const current=document.querySelector(selector);
    const rect=current.getBoundingClientRect();
    const outgoing=current.cloneNode(true);
+   if(type==='copy'){
+    const titleStyle=getComputedStyle(current.querySelector('#profileTitle'));
+    const outgoingTitle=outgoing.querySelector('#profileTitle');
+    outgoingTitle.style.fontSize=titleStyle.fontSize;
+    outgoingTitle.style.fontWeight=titleStyle.fontWeight;
+    outgoingTitle.style.marginBottom=titleStyle.marginBottom;
+   }
    outgoing.removeAttribute('id');
    outgoing.querySelectorAll('[id]').forEach(element=>element.removeAttribute('id'));
    outgoing.classList.add('profile-transition-out');
@@ -1820,7 +1886,7 @@ function navigateHome(view,characterId='rabbit'){
  if(showsCharacterPage) sizeCharacterBestSky();
  if(activeView==='rabbit'&&!['goat','tiger'].includes(characterId)) replayCharacterItems();
  const comingTitle=document.querySelector('.coming-view h1');
- comingTitle.textContent={home:'BEST 제일 잘 나가요',characters:'BEST 제일 잘 나가요',best:'BEST 제일 잘 나가요',new:'NEW'}[activeView]||'';
+ comingTitle.textContent={home:'BEST 제일 잘 나가요',characters:'BEST 제일 잘 나가요',best:'BEST 제일 잘 나가요',new:'이걸 어쩌죠?'}[activeView]||'';
  document.querySelectorAll('.home-menu a[data-view-link]').forEach(link=>{
   const active=link.dataset.viewLink===(isBestDestination?'best':activeView);
   link.classList.toggle('active',active);

@@ -20,9 +20,10 @@
         <div class="scene-camera" id="sceneCamera">
           <!-- 배경과 달·나무는 장면의 기본 풍경을 구성합니다. -->
           <div class="night" aria-hidden="true"></div>
-          <button class="moon layer" id="moon" type="button" aria-label="문을 열고 메인 화면 보기">
+          <button class="moon layer" id="moon" type="button" aria-label="문을 열고 메인 화면 보기" aria-describedby="moonSpeech">
             <img src="assets/인터랙션 에셋/img_03.png" alt="" />
           </button>
+          <span class="moon-speech" id="moonSpeech" role="tooltip">복작대는 것 같다!</span>
           <div class="tree tree-left layer"><img src="assets/인터랙션 에셋/img_17.png" alt="" /></div>
           <div class="tree tree-right layer"><img src="assets/인터랙션 에셋/img_38.png" alt="" /></div>
           <!-- 꽃은 script.js에서 나무 안에 배치하고, 별·구름도 동적으로 생성합니다. -->
@@ -40,7 +41,7 @@
               <a class="active" href="#homeScreen" data-view-link="home">홈</a>
               <a href="#characters" data-view-link="characters">캐릭터</a>
               <a href="#best" data-view-link="best">베스트</a>
-              <a href="#new" data-view-link="new">NEW</a>
+              <a class="new-menu-link" href="#new" data-view-link="new"><span class="new-menu-label"><span>N</span><span>E</span><span>W</span></span><span class="new-menu-snow" aria-hidden="true"><i>❄</i><i>❄</i><i>❄</i><i>❄</i></span></a>
               <a href="#wishlist" data-view-link="wishlist">찜</a>
             </nav>
             <div class="home-actions" aria-label="빠른 메뉴">
@@ -70,17 +71,18 @@
             </div>
             <a class="scroll-cue" href="#characters" data-view-link="characters">친구들 만나러 가기 <span aria-hidden="true">↓</span></a>
           </div>
-          <div class="character-best-sky" aria-hidden="true">
+          <div class="character-best-sky">
             <img class="best-cloud best-cloud-1" src="assets/캐릭정렬페이지/구름1%201.png" alt="" />
             <img class="best-cloud best-cloud-2" src="assets/캐릭정렬페이지/구름2%201.png" alt="" />
             <img class="best-cloud best-cloud-3" src="assets/캐릭정렬페이지/구름3%201.png" alt="" />
             <img class="best-cloud best-cloud-4" src="assets/캐릭정렬페이지/구름1%201.png" alt="" />
             <img class="best-cloud best-cloud-5" src="assets/캐릭정렬페이지/구름2%201.png" alt="" />
-            <img class="best-falling-friend best-falling-friend-1" src="assets/캐릭정렬페이지/토끼_낙하%201.png" alt="" />
-            <img class="best-falling-friend best-falling-friend-2" src="assets/캐릭정렬페이지/닥_낙하%201.png" alt="" />
-            <img class="best-falling-friend best-falling-friend-3" src="assets/캐릭정렬페이지/개_풍선%201.png" alt="" />
+            <img class="best-falling-friend best-falling-friend-1" src="assets/캐릭정렬페이지/토끼_낙하%201.png" alt="" role="button" tabindex="0" aria-label="떨어지는 토끼 튀기기" />
+            <img class="best-falling-friend best-falling-friend-2" src="assets/캐릭정렬페이지/닥_낙하%201.png" alt="" role="button" tabindex="0" aria-label="떨어지는 닭 튀기기" />
+            <img class="best-falling-friend best-falling-friend-3" src="assets/캐릭정렬페이지/개_풍선%201.png" alt="" role="button" tabindex="0" aria-label="떨어지는 개 튀기기" />
           </div>
           <section class="characters-view" id="characters" aria-label="캐릭터 선택" hidden>
+            <img class="characters-moon" src="assets/인터랙션 에셋/img_03.png" alt="" draggable="false" aria-hidden="true" />
             <div class="best-sky" aria-hidden="true">
               <span class="best-shooting-star best-shooting-star-1"></span>
               <span class="best-shooting-star best-shooting-star-2"></span>
@@ -443,6 +445,7 @@
           <section class="coming-view" id="coming" aria-live="polite" hidden>
             <h1></h1>
             <p>복작복작 친구들이 준비 중이에요.</p>
+            <p class="new-story-copy">산타가 이번 크리스마스에 사람들에게 나눠 줄 선물을 도둑 맞았나봐요!<br />함께 그 괴한들을 만나러 가 볼까요?</p>
             <button class="best-character-link" type="button" data-view-link="characters">캐릭터별로 둘러보기 <span aria-hidden="true">→</span></button>
             <div class="best-sky" aria-hidden="true">
               <span class="best-sky-star best-sky-star-1"></span>
@@ -503,22 +506,6 @@
                     <p>가격 추후 안내</p>
                   </div>
                   <button class="best-cart-add" type="button" data-product="당근철 달토끼 무드등" aria-label="당근철 달토끼 무드등 장바구니에 담기">
-                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.2 11.2a2 2 0 0 0 2 1.6h8.2a2 2 0 0 0 1.9-1.5L21 8H6"></path><circle cx="9.5" cy="20" r="1"></circle><circle cx="18" cy="20" r="1"></circle></svg>
-                  </button>
-                </div>
-              </article>
-              <article class="best-product-card" data-best-detail="best-wallet" tabindex="0" role="group" aria-label="추천호의 지갑 상세 보기">
-                <div class="best-product-image" aria-label="추천호의 지갑 상품 이미지">
-                  <span class="best-product-badge">NEW</span>
-                  <button class="best-wish" type="button" data-product-id="best-wallet" aria-label="추천호의 지갑 찜하기" aria-pressed="false">♡</button>
-                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17Z"></path><path d="m8.5 15.5 2.2-2.1h4.8a1.5 1.5 0 0 0 0-3h-7a1.5 1.5 0 0 0 0 3h2.2"></path></svg>
-                </div>
-                <div class="best-product-info">
-                  <div>
-                    <h2>추천호의 지갑</h2>
-                    <p>16,000원</p>
-                  </div>
-                  <button class="best-cart-add" type="button" data-product="추천호의 지갑" aria-label="추천호의 지갑 장바구니에 담기">
                     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.2 11.2a2 2 0 0 0 2 1.6h8.2a2 2 0 0 0 1.9-1.5L21 8H6"></path><circle cx="9.5" cy="20" r="1"></circle><circle cx="18" cy="20" r="1"></circle></svg>
                   </button>
                 </div>
