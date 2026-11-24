@@ -72,18 +72,25 @@
             <a class="scroll-cue" href="#characters" data-view-link="characters">친구들 만나러 가기 <span aria-hidden="true">↓</span></a>
           </div>
           <div class="character-best-sky">
-            <img class="best-cloud best-cloud-1" src="assets/캐릭정렬페이지/구름1%201.png" alt="" />
-            <img class="best-cloud best-cloud-2" src="assets/캐릭정렬페이지/구름2%201.png" alt="" />
-            <img class="best-cloud best-cloud-3" src="assets/캐릭정렬페이지/구름3%201.png" alt="" />
-            <img class="best-cloud best-cloud-4" src="assets/캐릭정렬페이지/구름1%201.png" alt="" />
-            <img class="best-cloud best-cloud-5" src="assets/캐릭정렬페이지/구름2%201.png" alt="" />
-            <img class="best-falling-friend best-falling-friend-1" src="assets/캐릭정렬페이지/토끼_낙하%201.png" alt="" role="button" tabindex="0" aria-label="떨어지는 토끼 튀기기" />
-            <img class="best-falling-friend best-falling-friend-2" src="assets/캐릭정렬페이지/닥_낙하%201.png" alt="" role="button" tabindex="0" aria-label="떨어지는 닭 튀기기" />
-            <img class="best-falling-friend best-falling-friend-3" src="assets/캐릭정렬페이지/개_풍선%201.png" alt="" role="button" tabindex="0" aria-label="떨어지는 개 튀기기" />
+            <img class="best-falling-friend best-falling-friend-1" data-character="rabbit" src="assets/캐릭정렬페이지/토끼_낙하%201.png" alt="" role="button" tabindex="0" aria-label="떨어지는 토끼 튀기기" draggable="false" />
+            <img class="best-falling-friend best-falling-friend-2" data-character="rooster" src="assets/캐릭정렬페이지/닥_낙하%201.png" alt="" role="button" tabindex="0" aria-label="떨어지는 닭 튀기기" draggable="false" />
+            <img class="best-falling-friend best-falling-friend-3" data-character="dog" src="assets/캐릭정렬페이지/개_풍선%201.png" alt="" role="button" tabindex="0" aria-label="떨어지는 개 튀기기" draggable="false" />
           </div>
           <section class="characters-view" id="characters" aria-label="캐릭터 선택" hidden>
             <img class="characters-moon" src="assets/인터랙션 에셋/img_03.png" alt="" draggable="false" aria-hidden="true" />
             <div class="best-sky" aria-hidden="true">
+              <span class="best-sky-star best-sky-star-1"></span>
+              <span class="best-sky-star best-sky-star-2"></span>
+              <span class="best-sky-star best-sky-star-3"></span>
+              <span class="best-sky-star best-sky-star-4"></span>
+              <span class="best-sky-star best-sky-star-5"></span>
+              <span class="best-sky-star best-sky-star-6"></span>
+              <span class="best-sky-star best-sky-star-7"></span>
+              <span class="best-sky-star best-sky-star-8"></span>
+              <span class="character-star character-star-1"></span>
+              <span class="character-star character-star-2"></span>
+              <span class="character-star character-star-3"></span>
+              <span class="character-star character-star-4"></span>
               <span class="best-shooting-star best-shooting-star-1"></span>
               <span class="best-shooting-star best-shooting-star-2"></span>
               <span class="best-shooting-star best-shooting-star-3"></span>
@@ -93,11 +100,14 @@
               <h1>별말랑 행성에서 새 친구를 기다리는<br />엉뚱발랄 복작복작 프렌즈</h1>
               <p>먼 우주 어딘가, 매년 인간 세상에 행운을 배달하기 위해 준비 중이던 12마리의 복작 프렌즈가 지구행 우주선에 올라탔어요!<br />지구에 도달할 위도도 조금 삐딱하고 엉뚱한 모습으로 변했지만, 여전히 당신에게 행운을 배달해주려고 노력 중인 따뜻한 친구들이랍니다.</p>
             </div>
-            <div class="friend-grid">
+            <div class="friend-carousel">
+              <p class="friend-focus-label" id="friendFocusLabel" aria-live="polite">쥐랄이</p>
+              <div class="friend-grid">
+                <div class="friend-track">
               <button class="friend-card" type="button" data-character="rat" aria-label="쥐랄이 프로필 보기"><span class="friend-seal">鼠</span><span class="friend-name">쥐</span><span class="friend-years">쥐랄이</span></button>
               <button class="friend-card" type="button" data-character="ox" aria-label="추한우 프로필 보기"><span class="friend-seal"><img src="assets/동물/추한우_이불%201.png" alt="" /></span><span class="friend-name">소</span><span class="friend-years">추한우</span></button>
               <button class="friend-card" type="button" data-character="tiger" aria-label="호범식 프로필 보기"><span class="friend-seal">虎</span><span class="friend-name">호랑이</span><span class="friend-years">호범식</span></button>
-              <button class="friend-card" type="button" data-character="rabbit" aria-label="당근철 프로필 보기"><span class="friend-seal"><img src="assets/동물/토끼_당근%201.png" alt="" /></span><span class="friend-name">토끼</span><span class="friend-years">당근철</span></button>
+              <button class="friend-card" type="button" data-character="rabbit" aria-label="당근철 프로필 보기"><span class="friend-seal"><img src="assets/동물/토끼_보따리%201.png" alt="" /></span><span class="friend-name">토끼</span><span class="friend-years">당근철</span></button>
               <button class="friend-card" type="button" data-character="dragon" aria-label="광철이 프로필 보기"><span class="friend-seal">龍</span><span class="friend-name">용</span><span class="friend-years">광철이</span></button>
               <button class="friend-card" type="button" data-character="snake" aria-label="낼름이 프로필 보기"><span class="friend-seal">蛇</span><span class="friend-name">뱀</span><span class="friend-years">낼름이</span></button>
               <button class="friend-card" type="button" data-character="horse" aria-label="김말숙 프로필 보기"><span class="friend-seal"><img src="assets/동물/%EB%A7%90_%EA%BD%83%201.png" alt="" /></span><span class="friend-name">말</span><span class="friend-years">김말숙</span></button>
@@ -106,6 +116,12 @@
               <button class="friend-card" type="button" data-character="rooster" aria-label="사우르스 프로필 보기"><span class="friend-seal">雞</span><span class="friend-name">닭</span><span class="friend-years">사우르스</span></button>
               <button class="friend-card" type="button" data-character="dog" aria-label="오멍석 프로필 보기"><span class="friend-seal">狗</span><span class="friend-name">개</span><span class="friend-years">오멍석</span></button>
               <button class="friend-card" type="button" data-character="pig" aria-label="마구머거스 프로필 보기"><span class="friend-seal">豬</span><span class="friend-name">돼지</span><span class="friend-years">마구머거스</span></button>
+                </div>
+              </div>
+              <div class="friend-carousel-controls">
+                <button class="friend-carousel-control" type="button" data-friend-step="-1" aria-label="이전 캐릭터 보기">‹</button>
+                <button class="friend-carousel-control" type="button" data-friend-step="1" aria-label="다음 캐릭터 보기">›</button>
+              </div>
             </div>
           </section>
           <section class="rabbit-view" id="rabbit" aria-label="캐릭터 상세" hidden>
@@ -388,7 +404,10 @@
               <p>하트로 찜한 상품을 모아봤어요.</p>
               <p class="wishlist-count">상품 <strong id="wishlistCount">0</strong>개</p>
               <div class="wishlist-grid" id="wishlistGrid"></div>
-              <p class="wishlist-empty" id="wishlistEmpty">아직 찜한 상품이 없어요. 마음에 드는 상품에 하트를 눌러보세요.</p>
+              <div class="wishlist-empty" id="wishlistEmpty">
+                <img class="wishlist-empty-face" src="assets/wishlist-empty-face.png" alt="" aria-hidden="true" />
+                <span>헉! 아직 아무것도 없어요</span>
+              </div>
             </div>
           </section>
           <section class="cart-view" id="cart" aria-label="장바구니" hidden>
@@ -446,8 +465,41 @@
             <h1></h1>
             <p>복작복작 친구들이 준비 중이에요.</p>
             <p class="new-story-copy">산타가 이번 크리스마스에 사람들에게 나눠 줄 선물을 도둑 맞았나봐요!<br />함께 그 괴한들을 만나러 가 볼까요?</p>
+            <button class="new-start-button" id="newStartButton" type="button">시작하기 <span aria-hidden="true">→</span></button>
+            <div class="new-case-stage" id="newCaseStage" hidden>
+              <p class="new-case-status" id="newCaseStatus" role="status" aria-live="polite" hidden></p>
+              <div class="new-poster-board" id="newPosterBoard" role="group" aria-label="현상수배 포스터" hidden>
+                <img class="new-wanted-poster" src="assets/NEW컨셉/현상수배_쥐랄%201.png" alt="현상수배 포스터: 쥐랄" />
+                <img class="new-wanted-poster" src="assets/NEW컨셉/현상수배_숭민%201.png" alt="현상수배 포스터: 숭민" />
+                <img class="new-wanted-poster" src="assets/NEW컨셉/현상수배_낼름%201.png" alt="현상수배 포스터: 낼름" />
+                <img class="new-wanted-poster" src="assets/NEW컨셉/현상수배_말숙이%201.png" alt="현상수배 포스터: 말숙이" />
+                <img class="new-wanted-poster" src="assets/NEW컨셉/현상수배_오멍석%201.png" alt="현상수배 포스터: 오멍석" />
+                <img class="new-wanted-poster" src="assets/NEW컨셉/현상수배_사우르스%201.png" alt="현상수배 포스터: 사우르스" />
+              </div>
+              <button class="new-visit-button" id="newVisitButton" type="button" hidden>면회하기 <span aria-hidden="true">→</span></button>
+            </div>
+            <div class="new-jail-scene" id="newJailScene" role="region" aria-label="감옥 면회실" tabindex="-1" hidden>
+              <img class="new-jail-background" src="assets/NEW컨셉/감옥%201.png" alt="" />
+              <div class="new-jail-dialog" id="newJailDialog" role="group" aria-label="면회 안내" hidden>
+                <p id="newJailDialogText">도둑들과 대화하고 진짜 범인이 누구인지 추론하세요.</p>
+                <button id="newJailConfirm" type="button">확인</button>
+              </div>
+              <div class="new-jail-speech" id="newJailSpeech" role="status" aria-live="polite" hidden>
+                <p id="newJailSpeechText"></p>
+                <button id="newJailSpeechNext" type="button" hidden>다음</button>
+              </div>
+              <img class="new-jailed-duck" id="newJailedDuck" src="assets/NEW컨셉/죄수복_닥%201.png" alt="감옥에 갇힌 사우르스" role="button" tabindex="0" />
+              <img class="new-jail-bars" src="assets/NEW컨셉/쇠창살%201.png" alt="" />
+              <div class="new-jail-character-controls" role="group" aria-label="감옥에 갇힌 캐릭터 바꾸기">
+                <button class="new-jail-character-button new-jail-character-previous" id="newPreviousPrisoner" type="button" aria-label="이전 캐릭터 보기" aria-controls="newJailedDuck">‹</button>
+                <button class="new-jail-character-button new-jail-character-next" id="newNextPrisoner" type="button" aria-label="다음 캐릭터 보기" aria-controls="newJailedDuck">›</button>
+              </div>
+            </div>
             <button class="best-character-link" type="button" data-view-link="characters">캐릭터별로 둘러보기 <span aria-hidden="true">→</span></button>
             <div class="best-sky" aria-hidden="true">
+              <img class="best-product-cloud best-product-cloud-1" src="assets/캐릭정렬페이지/구름1%201.png" alt="" />
+              <img class="best-product-cloud best-product-cloud-2" src="assets/캐릭정렬페이지/구름2%201.png" alt="" />
+              <img class="best-product-cloud best-product-cloud-3" src="assets/캐릭정렬페이지/구름3%201.png" alt="" />
               <span class="best-sky-star best-sky-star-1"></span>
               <span class="best-sky-star best-sky-star-2"></span>
               <span class="best-sky-star best-sky-star-3"></span>
@@ -462,15 +514,15 @@
               <span class="best-shooting-star best-shooting-star-4"></span>
             </div>
             <div class="best-products" aria-label="베스트 추천 상품">
-              <article class="best-product-card" data-best-detail="best-saurus" tabindex="0" role="group" aria-label="사우르스의 보송보송 공기정화 인형 상세 보기">
-                <div class="best-product-image" aria-label="따뜻한 욕실에 놓인 사우르스 봉제 인형 상품 이미지">
-                  <img class="best-product-photo best-saurus-photo" src="assets/굿즈%20목업/닭/사우르스%20인형%201.png" alt="사우르스 봉제 인형" />
+              <article class="best-product-card" data-best-detail="best-saurus" tabindex="0" role="group" aria-label="사우르스 보송보송 탈취 인형 상세 보기">
+                <div class="best-product-image" aria-label="따뜻한 욕실에 놓인 사우르스 보송보송 탈취 인형 상품 이미지">
+                  <img class="best-product-photo best-saurus-photo" src="assets/굿즈%20목업/닭/사우르스%20인형%201.png" alt="사우르스 보송보송 탈취 인형" />
                   <span class="best-product-badge">BEST</span>
                   <button class="best-wish" type="button" data-product-id="best-saurus" aria-label="사우르스의 보송보송 공기정화 인형 찜하기" aria-pressed="false">♡</button>
                 </div>
                 <div class="best-product-info">
                   <div>
-                    <h2>사우르스의 보송보송 공기정화 인형</h2>
+                    <h2>사우르스 보송보송 탈취 인형</h2>
                     <p>8,500원</p>
                   </div>
                   <button class="best-cart-add" type="button" data-product="사우르스의 보송보송 공기정화 인형" aria-label="사우르스의 보송보송 공기정화 인형 장바구니에 담기">
@@ -478,34 +530,34 @@
                   </button>
                 </div>
               </article>
-              <article class="best-product-card" data-best-detail="dog-cup-figure" tabindex="0" role="group" aria-label="멍석이 컵 피규어 상세 보기">
-                <div class="best-product-image" aria-label="컵 가장자리에 걸쳐 있는 멍석이 컵 피규어">
-                  <img class="best-product-photo" src="assets/굿즈%20목업/개/멍석%20컵%20피규어%204.png" alt="컵에 걸쳐 있는 멍석이 컵 피규어" />
-                  <span class="best-product-badge">BEST</span>
-                  <button class="best-wish" type="button" data-product-id="dog-cup-figure" aria-label="멍석이 컵 피규어 찜하기" aria-pressed="false">♡</button>
-                </div>
-                <div class="best-product-info">
-                  <div>
-                    <h2>멍석이 컵 피규어</h2>
-                    <p>가격 추후 안내</p>
-                  </div>
-                  <button class="best-cart-add" type="button" data-product="멍석이 컵 피규어" aria-label="멍석이 컵 피규어 장바구니에 담기">
-                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.2 11.2a2 2 0 0 0 2 1.6h8.2a2 2 0 0 0 1.9-1.5L21 8H6"></path><circle cx="9.5" cy="20" r="1"></circle><circle cx="18" cy="20" r="1"></circle></svg>
-                  </button>
-                </div>
-              </article>
-              <article class="best-product-card" data-best-detail="rabbit-mood-lamp" tabindex="0" role="group" aria-label="당근철 달토끼 무드등 상세 보기">
-                <div class="best-product-image" aria-label="달 위에 앉은 당근철 토끼 무드등">
-                  <img class="best-product-photo" src="assets/굿즈%20목업/토끼/당근철%20무드등%202.png" alt="달 위에 앉은 당근철 달토끼 무드등" />
+              <article class="best-product-card" data-best-detail="rabbit-mood-lamp" tabindex="0" role="group" aria-label="당근철 반짝반짝 보름달 무드등 상세 보기">
+                <div class="best-product-image" aria-label="달 위에 앉은 당근철 반짝반짝 보름달 무드등">
+                  <img class="best-product-photo" src="assets/굿즈%20목업/토끼/당근철%20무드등%202.png" alt="달 위에 앉은 당근철 반짝반짝 보름달 무드등" />
                   <span class="best-product-badge">BEST</span>
                   <button class="best-wish" type="button" data-product-id="rabbit-mood-lamp" aria-label="당근철 달토끼 무드등 찜하기" aria-pressed="false">♡</button>
                 </div>
                 <div class="best-product-info">
                   <div>
-                    <h2>당근철 달토끼 무드등</h2>
+                    <h2>당근철 반짝반짝 보름달 무드등</h2>
                     <p>가격 추후 안내</p>
                   </div>
                   <button class="best-cart-add" type="button" data-product="당근철 달토끼 무드등" aria-label="당근철 달토끼 무드등 장바구니에 담기">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.2 11.2a2 2 0 0 0 2 1.6h8.2a2 2 0 0 0 1.9-1.5L21 8H6"></path><circle cx="9.5" cy="20" r="1"></circle><circle cx="18" cy="20" r="1"></circle></svg>
+                  </button>
+                </div>
+              </article>
+              <article class="best-product-card" data-best-detail="dog-cup-figure" tabindex="0" role="group" aria-label="오멍석 대롱 컵 피규어 상세 보기">
+                <div class="best-product-image" aria-label="컵 가장자리에 걸쳐 있는 오멍석 대롱 컵 피규어">
+                  <img class="best-product-photo" src="assets/굿즈%20목업/개/멍석%20컵%20피규어%204.png" alt="컵 가장자리에 걸쳐 있는 오멍석 대롱 컵 피규어" />
+                  <span class="best-product-badge">BEST</span>
+                  <button class="best-wish" type="button" data-product-id="dog-cup-figure" aria-label="멍석이 컵 피규어 찜하기" aria-pressed="false">♡</button>
+                </div>
+                <div class="best-product-info">
+                  <div>
+                    <h2>오멍석 대롱 컵 피규어</h2>
+                    <p>가격 추후 안내</p>
+                  </div>
+                  <button class="best-cart-add" type="button" data-product="멍석이 컵 피규어" aria-label="멍석이 컵 피규어 장바구니에 담기">
                     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.2 11.2a2 2 0 0 0 2 1.6h8.2a2 2 0 0 0 1.9-1.5L21 8H6"></path><circle cx="9.5" cy="20" r="1"></circle><circle cx="18" cy="20" r="1"></circle></svg>
                   </button>
                 </div>

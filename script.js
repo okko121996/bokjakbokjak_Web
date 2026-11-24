@@ -398,6 +398,7 @@ characters.forEach(character=>{
  seal.replaceChildren(image);
 });
 const profileRainItems={
+ ox:asset('소품 에셋/짚 1.png'),
  rooster:asset('소품 에셋/계란 1.png'),
  dog:asset('소품 에셋/개껌 1.png'),
  rat:asset('소품 에셋/치즈 1.png'),
@@ -411,6 +412,7 @@ const profileRainItems={
  tiger:asset('소품 에셋/젤리발바닥 1.png')
 };
 const profileGoldenItems={
+ ox:asset('황금 소품/황금 소품/복작_금짚 1.png'),
  rooster:asset('황금 소품/황금 소품/복작_금알 1.png'),
  dog:asset('황금 소품/황금 소품/복작_뼉따구 1.png'),
  rat:asset('황금 소품/황금 소품/복작_금치즈 1.png'),
@@ -426,6 +428,7 @@ const profileGoldenItems={
 const profileRain=document.querySelector('#profileItemRain');
 const profilePropSequence=new Map();
 const profileItemLayouts={
+ ox:[[34,5,14,0,-12,34],[50,6,16,0,8,50],[66,5,14,0,-6,66]],
  rat:[[7,3,26,6,-8,6],[23,7,13,0,12,10],[74,5,21,4,7,70]],
  tiger:[[12,4,6,0,-18,6],[22,6,6,0,12,16],[32,4,6,0,-10,26]],
  dragon:[[9,4,23,5,-8,8],[22,8,12,0,14,11],[74,5,20,4,-12,70]],
@@ -480,6 +483,7 @@ characterBestSky.querySelectorAll('.best-falling-friend').forEach(friend=>{
  let offsetX=0;
  let offsetY=0;
  let bounceAnimation;
+ let throwFrame=0;
  const bounce=()=>{
   if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   bounceAnimation?.cancel();
@@ -491,43 +495,135 @@ characterBestSky.querySelectorAll('.best-falling-friend').forEach(friend=>{
    {scale:'1'}
   ],{duration:500,easing:'ease-out'});
  };
+ const wrapX=(left,stage)=>{
+  if(!stage.width) return left;
+  return stage.left+((left-stage.left)%stage.width+stage.width)%stage.width;
+ };
+ const restartFallFromMoon=()=>{
+  friend.style.animation='none';
+  void friend.offsetWidth;
+  offsetX=0;
+  offsetY=0;
+  friend.style.removeProperty('translate');
+  friend.style.removeProperty('rotate');
+  friend.classList.remove('is-thrown');
+  friend.style.removeProperty('animation');
+ };
+ const startThrow=(gesture,event)=>{
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const stage=characterBestSky.getBoundingClientRect();
+  const bounds=friend.getBoundingClientRect();
+  const originX=bounds.left-offsetX;
+  const originY=bounds.top-offsetY;
+  const duration=Math.max(100,performance.now()-gesture.startedAt);
+  const averageX=(event.clientX-gesture.x)*1000/duration;
+  const averageY=(event.clientY-gesture.y)*1000/duration;
+  const distanceY=event.clientY-gesture.y;
+  let velocityX=clamp(gesture.velocityX*.18+averageX*.08,-280,280);
+  let velocityY=clamp(gesture.velocityY*.18+averageY*.08,-220,180);
+  if(distanceY>20) velocityY=Math.max(velocityY,80);
+  if(distanceY<-20) velocityY=Math.min(velocityY,-80);
+  friend.classList.add('is-thrown');
+  let previousTime=performance.now();
+  let rotation=0;
+  const animateThrow=now=>{
+   const delta=Math.min((now-previousTime)/1000,.032);
+   previousTime=now;
+   offsetX+=velocityX*delta;
+   offsetY+=velocityY*delta;
+   velocityX*=Math.exp(-1.5*delta);
+   velocityY*=Math.exp(-.65*delta);
+   velocityY+=60*delta;
+   rotation+=velocityX*delta*.05;
+   offsetX=wrapX(originX+offsetX,stage)-originX;
+   friend.style.translate=`${offsetX}px ${offsetY}px`;
+   friend.style.rotate=`${rotation}deg`;
+   if(friend.isConnected&&friend.getBoundingClientRect().top<characterBestSky.getBoundingClientRect().bottom){
+    throwFrame=requestAnimationFrame(animateThrow);
+    return;
+   }
+   throwFrame=0;
+   restartFallFromMoon();
+  };
+  throwFrame=requestAnimationFrame(animateThrow);
+ };
  friend.addEventListener('pointerdown',event=>{
   if(event.button!==0||drag) return;
   event.preventDefault();
-  drag={pointerId:event.pointerId,x:event.clientX,y:event.clientY,scrollTop:homeScreen.scrollTop,offsetX,offsetY,moved:false};
+  if(throwFrame){
+   cancelAnimationFrame(throwFrame);
+   throwFrame=0;
+   friend.classList.remove('is-thrown');
+   friend.style.removeProperty('rotate');
+  }
+  const bounds=friend.getBoundingClientRect();
+  drag={
+   pointerId:event.pointerId,
+   x:event.clientX,
+   y:event.clientY,
+   lastX:event.clientX,
+   lastY:event.clientY,
+   lastTime:performance.now(),
+   startedAt:performance.now(),
+   scrollTop:homeScreen.scrollTop,
+   offsetX,
+   offsetY,
+   originX:bounds.left-offsetX,
+   velocityX:0,
+   velocityY:0,
+   moved:false
+  };
   friend.classList.add('is-dragging');
   friend.setPointerCapture(event.pointerId);
  });
  friend.addEventListener('pointermove',event=>{
   if(!drag||event.pointerId!==drag.pointerId) return;
   if(Math.hypot(event.clientX-drag.x,event.clientY-drag.y)>=5) drag.moved=true;
+  const now=performance.now();
+  const elapsed=Math.max(1,now-drag.lastTime);
+  drag.velocityX=clamp((event.clientX-drag.lastX)*1000/elapsed,-2200,2200);
+  drag.velocityY=clamp((event.clientY-drag.lastY)*1000/elapsed,-2200,2200);
+  drag.lastX=event.clientX;
+  drag.lastY=event.clientY;
+  drag.lastTime=now;
   offsetX=drag.offsetX+event.clientX-drag.x;
   offsetY=drag.offsetY+event.clientY-drag.y+homeScreen.scrollTop-drag.scrollTop;
+  const stage=characterBestSky.getBoundingClientRect();
+  offsetX=wrapX(drag.originX+offsetX,stage)-drag.originX;
   friend.style.translate=`${offsetX}px ${offsetY}px`;
  });
  const finishDrag=event=>{
   if(!drag||event.pointerId!==drag.pointerId) return;
-  const shouldBounce=event.type==='pointerup'&&!drag.moved;
+  const gesture=drag;
+  const shouldBounce=event.type==='pointerup'&&!gesture.moved;
   drag=null;
   friend.classList.remove('is-dragging');
-  if(shouldBounce) bounce();
+  if(shouldBounce){
+   bounce();
+  }else if(event.type==='pointerup'){
+   startThrow(gesture,event);
+  }else{
+   offsetX=gesture.offsetX;
+   offsetY=gesture.offsetY;
+   friend.style.translate=`${offsetX}px ${offsetY}px`;
+  }
  };
  friend.addEventListener('pointerup',finishDrag);
  friend.addEventListener('pointercancel',finishDrag);
  friend.addEventListener('lostpointercapture',finishDrag);
- friend.addEventListener('keydown',event=>{
-  if(!['Enter',' '].includes(event.key)) return;
-  event.preventDefault();
-  bounce();
- });
- const resetOffset=event=>{
-  if(event.animationName!=='best-friend-fall') return;
+ // 새 낙하가 시작될 때는 항상 달에서 출발하도록 끌고 던진 위치를 되돌린다
+ friend.addEventListener('animationiteration',()=>{
+  if(drag||throwFrame) return;
   offsetX=0;
   offsetY=0;
   friend.style.removeProperty('translate');
- };
- friend.addEventListener('animationstart',resetOffset);
- friend.addEventListener('animationiteration',resetOffset);
+  friend.style.removeProperty('rotate');
+ });
+ friend.addEventListener('keydown',event=>{
+  if(event.repeat||!['Enter',' '].includes(event.key)) return;
+  event.preventDefault();
+  bounce();
+ });
 });
 function sizeCharacterBestSky(){
  const characters=pageViews.characters.getBoundingClientRect();
@@ -547,10 +643,15 @@ function replayCharacterItems(){
  const characterId=homeScreen.dataset.character;
  const templates=profileRain.querySelectorAll(`.profile-falling-item[data-character="${characterId}"]:not(.is-active-prop)`);
  if(!templates.length) return;
- const isGoldenProp=Math.random()<.05;
  const sequence=profilePropSequence.get(characterId)||0;
- const item=templates[sequence%templates.length].cloneNode(true);
+ const template=templates[sequence%templates.length];
  profilePropSequence.set(characterId,sequence+1);
+ const viewBounds=pageViews.rabbit.getBoundingClientRect();
+ const artBounds=profileArtElement.getBoundingClientRect();
+ const originX=artBounds.left-viewBounds.left+artBounds.width/2;
+ const originY=artBounds.top-viewBounds.top+artBounds.height/2;
+ const item=template.cloneNode(true);
+ const isGoldenProp=Math.random()<.05;
  if(isGoldenProp){
   const goldenSrc=profileGoldenItems[characterId];
   if(!goldenSrc) throw new Error(`황금 소품 정보를 찾을 수 없습니다: ${characterId}`);
@@ -560,10 +661,6 @@ function replayCharacterItems(){
  item.hidden=false;
  item.classList.remove('is-active-prop');
  item.style.removeProperty('bottom');
- const viewBounds=pageViews.rabbit.getBoundingClientRect();
- const artBounds=profileArtElement.getBoundingClientRect();
- const originX=artBounds.left-viewBounds.left+artBounds.width/2;
- const originY=artBounds.top-viewBounds.top+artBounds.height/2;
  const side=Math.random()<.5?-1:1;
  const distance=Math.min(viewBounds.width*.34,(window.innerWidth<680?105:240)+Math.random()*110);
  item.style.setProperty('--prop-origin-x',`${originX}px`);
@@ -1863,10 +1960,136 @@ function showCharacter(characterId){
  void rabbitView.offsetWidth;
  rabbitView.classList.add(...characterItemClasses);
 }
+const newStartButton=document.querySelector('#newStartButton');
+const newCaseStage=document.querySelector('#newCaseStage');
+const newCaseStatus=document.querySelector('#newCaseStatus');
+const newPosterBoard=document.querySelector('#newPosterBoard');
+const newVisitButton=document.querySelector('#newVisitButton');
+const newJailScene=document.querySelector('#newJailScene');
+const newJailDialog=document.querySelector('#newJailDialog');
+const newJailConfirm=document.querySelector('#newJailConfirm');
+const newJailSpeech=document.querySelector('#newJailSpeech');
+const newJailSpeechText=document.querySelector('#newJailSpeechText');
+const newJailSpeechNext=document.querySelector('#newJailSpeechNext');
+const newJailedDuck=document.querySelector('#newJailedDuck');
+const newPrisoners=[
+ {name:'사우르스',animal:'닭',src:'assets/NEW컨셉/죄수복_닥%201.png',dialogue:['귀엽다!']},
+ {name:'오멍석',animal:'개',src:'assets/NEW컨셉/죄수복_개%201.png',dialogue:['우리중에 가장 나이가 많다!']},
+ {name:'말숙',animal:'말',src:'assets/NEW컨셉/죄수복_말%201.png',dialogue:['해당연도 맨 뒷자리가 짝수다!']},
+ {name:'낼름이',animal:'뱀',src:'assets/NEW컨셉/죄수복_뱀%201.png',dialogue:['... (낼름)','무언가를 가져와야할것 같다.']},
+ {name:'숭민',animal:'숭이',src:'assets/NEW컨셉/죄수복_숭이%201.png',dialogue:['우리중에 가장 못생겼다!']},
+ {name:'쥐랄이',animal:'쥐',src:'assets/NEW컨셉/죄수복_쥐%201.png',dialogue:['이름에 받침이 2개가 있다!']},
+];
+let newPrisonerIndex=0;
+let newPrisonerDialogueIndex=0;
+const showNewPrisoner=index=>{
+ newPrisonerIndex=(index+newPrisoners.length)%newPrisoners.length;
+ const prisoner=newPrisoners[newPrisonerIndex];
+ newJailedDuck.src=prisoner.src;
+ newJailedDuck.alt=`감옥에 갇힌 ${prisoner.name}`;
+ newJailedDuck.classList.toggle('is-snake',prisoner.animal==='뱀');
+ newJailedDuck.classList.toggle('is-rat',prisoner.animal==='쥐');
+ newJailedDuck.classList.remove('is-popping');
+ newJailSpeech.hidden=true;
+ newJailSpeechNext.hidden=true;
+ newPrisonerDialogueIndex=0;
+};
+const speakToNewPrisoner=()=>{
+ if(!newJailScene.classList.contains('has-prisoner-controls')) return;
+ if(newJailSpeech.hidden){
+  const prisoner=newPrisoners[newPrisonerIndex];
+  newJailSpeechText.textContent=prisoner.dialogue[0];
+  newJailSpeech.hidden=false;
+  newJailSpeechNext.hidden=prisoner.dialogue.length<2;
+ }
+ newJailedDuck.classList.remove('is-popping');
+ void newJailedDuck.offsetWidth;
+ newJailedDuck.classList.add('is-popping');
+};
+newJailSpeechNext.addEventListener('click',()=>{
+ if(newJailSpeech.hidden||newJailSpeechNext.hidden) return;
+ const prisoner=newPrisoners[newPrisonerIndex];
+ newPrisonerDialogueIndex++;
+ newJailSpeechText.textContent=prisoner.dialogue[newPrisonerDialogueIndex];
+ newJailSpeechNext.hidden=newPrisonerDialogueIndex>=prisoner.dialogue.length-1;
+ if(newJailSpeechNext.hidden) newJailedDuck.focus();
+});
+newJailedDuck.addEventListener('click',speakToNewPrisoner);
+newJailedDuck.addEventListener('keydown',event=>{
+ if(event.key!=='Enter'&&event.key!==' ') return;
+ event.preventDefault();
+ speakToNewPrisoner();
+});
+newJailedDuck.addEventListener('animationend',event=>{
+ if(event.animationName==='jail-prisoner-pop') newJailedDuck.classList.remove('is-popping');
+});
+const newStoryTitle=document.querySelector('#coming > h1');
+const newStoryCopy=document.querySelector('.new-story-copy');
+let newSequenceTimer=0;
+const resetNewExperience=()=>{
+ window.clearTimeout(newSequenceTimer);
+ newSequenceTimer=0;
+ newStartButton.hidden=false;
+ newStoryTitle.hidden=false;
+ newStoryCopy.hidden=false;
+ newCaseStage.hidden=true;
+ newCaseStatus.hidden=true;
+ newPosterBoard.hidden=true;
+ newPosterBoard.classList.remove('is-leaving');
+ newVisitButton.hidden=true;
+ newJailScene.hidden=true;
+ newJailScene.classList.remove('is-entering','has-prisoner-controls');
+ newJailDialog.hidden=true;
+ showNewPrisoner(0);
+};
+const startNewExperience=()=>{
+ resetNewExperience();
+ newStartButton.hidden=true;
+ newStoryTitle.hidden=true;
+ newStoryCopy.hidden=true;
+ newCaseStage.hidden=false;
+ newCaseStatus.hidden=false;
+ newCaseStatus.textContent='탕! 현상수배 포스터가 도착합니다!';
+ newPosterBoard.hidden=false;
+ newSequenceTimer=window.setTimeout(()=>{
+  newPosterBoard.classList.add('is-leaving');
+  newSequenceTimer=window.setTimeout(()=>{
+   newPosterBoard.hidden=true;
+   newCaseStatus.hidden=true;
+   newVisitButton.hidden=false;
+   newSequenceTimer=0;
+  },950);
+ },4300);
+};
+newStartButton.addEventListener('click',startNewExperience);
+document.querySelector('#newPreviousPrisoner').addEventListener('click',()=>showNewPrisoner(newPrisonerIndex-1));
+document.querySelector('#newNextPrisoner').addEventListener('click',()=>showNewPrisoner(newPrisonerIndex+1));
+newJailConfirm.addEventListener('click',()=>{
+ if(newJailDialog.hidden) return;
+ newJailDialog.hidden=true;
+ newJailScene.classList.add('has-prisoner-controls');
+ document.querySelector('#newNextPrisoner').focus();
+});
+newVisitButton.addEventListener('click',()=>{
+ if(newVisitButton.hidden) return;
+ newCaseStage.hidden=true;
+ newJailScene.hidden=false;
+ newJailScene.classList.remove('is-entering','has-prisoner-controls');
+ newJailDialog.hidden=true;
+ void newJailScene.offsetWidth;
+ newJailScene.classList.add('is-entering');
+ newSequenceTimer=window.setTimeout(()=>{
+  newJailScene.classList.remove('is-entering');
+  newJailDialog.hidden=false;
+  newJailConfirm.focus();
+  newSequenceTimer=0;
+ },2450);
+});
 function navigateHome(view,characterId='rabbit'){
+ resetNewExperience();
  if(view==='rabbit') showCharacter(characterId);
  const isBestDestination=view==='best';
- const activeView=isBestDestination?'characters':view;
+ const activeView=view;
  if(view==='goods-detail'){
   const bestIsActive=document.querySelector('.home-menu a[data-view-link="best"]')?.classList.contains('active');
   detailReturnView=bestIsActive?'best':'goods';
@@ -1874,7 +2097,7 @@ function navigateHome(view,characterId='rabbit'){
  const theme=activeView==='characters'?'dark':'light';
  homeScreen.dataset.view=activeView;
  homeScreen.dataset.theme=theme;
- const showsCharacterPage=['home','characters'].includes(activeView);
+ const showsCharacterPage=['home','characters'].includes(activeView)||isBestDestination;
  pageViews.home.hidden=!showsCharacterPage;
  pageViews.characters.hidden=!showsCharacterPage;
  pageViews.rabbit.hidden=!['rabbit','goods'].includes(activeView);
@@ -1902,6 +2125,9 @@ function navigateHome(view,characterId='rabbit'){
   const target=activeView==='characters'?pageViews.characters:homeScreen;
   const top=activeView==='characters'?target.offsetTop-homeHeader.offsetHeight:0;
   homeScreen.scrollTo({top,behavior:'smooth'});
+  if(activeView==='characters'){
+   requestAnimationFrame(()=>centerFriendCard(friendGrid.querySelector('.friend-card[data-character="rat"]:not(.is-loop-copy)')));
+  }
  }else if(activeView==='goods'||activeView==='goods-detail'){
   const destination=activeView==='goods-detail'?pageViews.detail:pageViews.goods;
   const target=Math.min(
@@ -1920,8 +2146,8 @@ homeScreen.addEventListener('scroll',()=>{
  if(!['home','characters','best'].includes(homeScreen.dataset.view)) return;
  const charactersTop=pageViews.characters.getBoundingClientRect().top;
  const bestTop=pageViews.best.getBoundingClientRect().top;
- const bestInFlow=!pageViews.best.hidden;
- const atBest=bestInFlow&&bestTop<=homeHeader.offsetHeight+homeScreen.clientHeight*.55;
+ const bestInFlow=getComputedStyle(pageViews.best).display!=='none';
+ const atBest=bestInFlow&&bestTop<=homeHeader.offsetHeight+1;
  const view=charactersTop<=homeHeader.offsetHeight+homeScreen.clientHeight*.15?'characters':'home';
  const activeView=atBest?'best':view;
  document.querySelectorAll('.home-menu a[data-view-link]').forEach(link=>{
@@ -1930,9 +2156,9 @@ homeScreen.addEventListener('scroll',()=>{
   if(active) link.setAttribute('aria-current','page');
   else link.removeAttribute('aria-current');
  });
- if(atBest||homeScreen.dataset.view===view) return;
- const theme=view==='characters'?'dark':'light';
- homeScreen.dataset.view=view;
+ if(homeScreen.dataset.view===activeView) return;
+ const theme=activeView==='characters'?'dark':'light';
+ homeScreen.dataset.view=activeView;
  homeScreen.dataset.theme=theme;
 });
 document.querySelector('#goodsDetailOpen').addEventListener('click',()=>{
@@ -1954,6 +2180,43 @@ featuredGoodsCard.addEventListener('keydown',event=>{
  if(featuredGoodsCard.dataset.productKey) configureProductDetail(featuredGoodsCard.dataset.productKey);
  navigateHome('goods-detail');
 });
+const bestProducts=document.querySelector('.best-products');
+let bestDragMoved=false;
+bestProducts.addEventListener('pointerdown',event=>{
+ if(event.pointerType!=='mouse'||event.button!==0) return;
+ if(event.target.closest('button, a, input, select, textarea')) return;
+ if(bestProducts.scrollHeight<=bestProducts.clientHeight) return;
+ const startY=event.clientY;
+ const startScroll=bestProducts.scrollTop;
+ let dragging=false;
+ const onMove=moveEvent=>{
+  const distance=moveEvent.clientY-startY;
+  if(!dragging&&Math.abs(distance)<5) return;
+  dragging=true;
+  bestDragMoved=true;
+  bestProducts.classList.add('is-dragging');
+  bestProducts.scrollTop=startScroll-distance;
+ };
+ const onEnd=()=>{
+  window.removeEventListener('pointermove',onMove);
+  window.removeEventListener('pointerup',onEnd);
+  window.removeEventListener('pointercancel',onEnd);
+  bestProducts.classList.remove('is-dragging');
+  window.setTimeout(()=>{bestDragMoved=false;},0);
+ };
+ window.addEventListener('pointermove',onMove);
+ window.addEventListener('pointerup',onEnd);
+ window.addEventListener('pointercancel',onEnd);
+});
+bestProducts.addEventListener('mousedown',event=>{
+ if(event.button!==0||event.target.closest('button, a, input, select, textarea')) return;
+ event.preventDefault();
+});
+bestProducts.addEventListener('click',event=>{
+ if(!bestDragMoved) return;
+ event.stopPropagation();
+ event.preventDefault();
+},true);
 document.querySelectorAll('.best-product-card[data-best-detail]').forEach(card=>{
  card.addEventListener('click',event=>{
   if(event.target.closest('button, a, input, select, textarea')) return;
@@ -2066,8 +2329,117 @@ window.addEventListener('keydown',event=>{
  const nextIndex=(currentIndex+step+characters.length)%characters.length;
  navigateHome('rabbit',characters[nextIndex].id);
 });
-document.querySelectorAll('.friend-card[data-character]').forEach(card=>{
- card.addEventListener('click',()=>navigateHome('rabbit',card.dataset.character));
+const friendGrid=document.querySelector('.friend-grid');
+const friendTrack=friendGrid.querySelector('.friend-track');
+const friendFocusLabel=document.querySelector('#friendFocusLabel');
+const friendCarouselControls=[...document.querySelectorAll('.friend-carousel-control')];
+const friendOriginalCards=[...friendTrack.querySelectorAll('.friend-card[data-character]')];
+const makeFriendLoopCopy=card=>{
+ const copy=card.cloneNode(true);
+ copy.classList.add('is-loop-copy');
+ copy.setAttribute('aria-hidden','true');
+ copy.tabIndex=-1;
+ return copy;
+};
+const friendLoopBeforeCards=friendOriginalCards.map(makeFriendLoopCopy);
+const friendLoopAfterCards=friendOriginalCards.map(makeFriendLoopCopy);
+friendTrack.prepend(...friendLoopBeforeCards);
+friendTrack.append(...friendLoopAfterCards);
+const friendAllCards=[...friendTrack.children];
+const friendCount=friendOriginalCards.length;
+// 가운데에서 멀어질수록 작아지고 흐려진다 (불투명도 90% / 60% / 30% / 10%)
+const friendCardLevels=[
+ {width:220,height:306,opacity:.9},
+ {width:176,height:234,opacity:.6},
+ {width:128,height:171,opacity:.3},
+ {width:100,height:110,opacity:.1}
+];
+const friendCardGap=50;
+// [위쪽(밝은색), 아래쪽(어두운색)]
+const friendCardColors={
+ rooster:['#F2F2F2','#D8C8C8'],
+ dog:['#8D9CFF','#3A57C9'],
+ rat:['#FFAEAF','#F57779'],
+ ox:['#F9D561','#FF8B16'],
+ snake:['#C2FF61','#F6F153'],
+ goat:['#CAF1FF','#A7E1FA'],
+ dragon:['#97C064','#318631'],
+ horse:['#F65353','#C50F0F'],
+ rabbit:['#FFFFFF','#FFE5CC'],
+ pig:['#FFBCBC','#E67070'],
+ monkey:['#E4BCFF','#BF77F5'],
+ tiger:['#FFA600','#FD6900']
+};
+friendAllCards.forEach(card=>{
+ const [top,bottom]=friendCardColors[card.dataset.character]||['#ffffff','#dddddd'];
+ card.style.setProperty('--card-top',top);
+ card.style.setProperty('--card-bottom',bottom);
+});
+let friendFocusIndex=friendCount;
+let friendNormalizeTimer=0;
+const layoutFriendCards=(animate=true)=>{
+ const gridWidth=friendGrid.clientWidth;
+ if(!gridWidth) return;
+ const visibleLevels=gridWidth<700?1:3;
+ let fullWidth=friendCardLevels[0].width;
+ for(let level=1;level<=visibleLevels;level++) fullWidth+=(friendCardLevels[level].width+friendCardGap)*2;
+ const scale=Math.min(1,gridWidth/fullWidth);
+ const gap=friendCardGap*scale;
+ if(!animate) friendGrid.classList.add('is-instant');
+ let cursor=0;
+ let focusCenter=0;
+ friendAllCards.forEach((card,index)=>{
+  const distance=Math.abs(index-friendFocusIndex);
+  const level=friendCardLevels[Math.min(distance,3)];
+  const width=level.width*scale;
+  if(index===friendFocusIndex) focusCenter=cursor+width/2;
+  card.style.flex=`0 0 ${width.toFixed(2)}px`;
+  card.style.width=`${width.toFixed(2)}px`;
+  card.style.height=`${(level.height*scale).toFixed(2)}px`;
+  card.style.opacity=distance>visibleLevels?'0':String(level.opacity);
+  card.style.pointerEvents=distance>visibleLevels?'none':'';
+  card.style.zIndex=String(10-Math.min(distance,9));
+  card.classList.toggle('is-focused',index===friendFocusIndex);
+  cursor+=width+gap;
+ });
+ friendTrack.style.gap=`${gap.toFixed(2)}px`;
+ friendTrack.style.transform=`translate3d(${(gridWidth/2-focusCenter).toFixed(2)}px,0,0)`;
+ friendGrid.style.height=`${(friendCardLevels[0].height*scale+8).toFixed(2)}px`;
+ const focused=friendAllCards[friendFocusIndex];
+ friendFocusLabel.textContent=focused.querySelector('.friend-years').textContent;
+ if(!animate){
+  void friendTrack.offsetWidth;
+  friendGrid.classList.remove('is-instant');
+ }
+};
+const normalizeFriendFocus=()=>{
+ friendNormalizeTimer=0;
+ if(friendFocusIndex>=friendCount&&friendFocusIndex<friendCount*2) return;
+ friendFocusIndex=friendCount+((friendFocusIndex%friendCount)+friendCount)%friendCount;
+ layoutFriendCards(false);
+};
+const focusFriendIndex=(index,animate=true)=>{
+ friendFocusIndex=clamp(index,0,friendAllCards.length-1);
+ layoutFriendCards(animate);
+ window.clearTimeout(friendNormalizeTimer);
+ friendNormalizeTimer=window.setTimeout(normalizeFriendFocus,animate?480:0);
+};
+const centerFriendCard=(card,animate=true)=>{
+ const index=friendAllCards.indexOf(card);
+ if(index>=0) focusFriendIndex(index,animate);
+};
+friendTrack.addEventListener('click',event=>{
+ const card=event.target instanceof Element?event.target.closest('.friend-card'):null;
+ if(!card) return;
+ const index=friendAllCards.indexOf(card);
+ if(index===friendFocusIndex) navigateHome('rabbit',card.dataset.character);
+ else focusFriendIndex(index);
+});
+friendTrack.addEventListener('contextmenu',event=>event.preventDefault());
+new ResizeObserver(()=>layoutFriendCards(false)).observe(friendGrid);
+window.addEventListener('resize',()=>layoutFriendCards(false),{passive:true});
+friendCarouselControls.forEach(control=>{
+ control.addEventListener('click',()=>focusFriendIndex(friendFocusIndex+Number(control.dataset.friendStep)));
 });
 const goodsGrid=document.querySelector('#goodsGrid');
 const goodsCountLabel=document.querySelector('#goodsCount');
