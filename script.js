@@ -317,6 +317,11 @@ document.querySelector('#introHomeButton').addEventListener('click',()=>{
 
 const homeScreen=document.querySelector('#homeScreen');
 const homeHeader=document.querySelector('.home-header');
+const initialHistoryState=window.history.state;
+window.history.replaceState({
+ ...(initialHistoryState&&typeof initialHistoryState==='object'?initialHistoryState:{}),
+ bokjakView:{view:homeScreen.dataset.view,characterId:'rabbit'}
+},'');
 const profileArtElement=document.querySelector('#profileArt');
 const profileTiltArea=document.querySelector('.rabbit-view');
 function resetImageTilt(image){
@@ -471,6 +476,7 @@ const pageViews={
  characters:document.querySelector('.characters-view'),
  rabbit:document.querySelector('.rabbit-view'),
  goods:document.querySelector('.goods-view'),
+ christmas:document.querySelector('#christmasCollection'),
  detail:document.querySelector('.goods-detail-view'),
  wishlist:document.querySelector('#wishlist'),
  cart:document.querySelector('#cart'),
@@ -1961,10 +1967,47 @@ function showCharacter(characterId){
  rabbitView.classList.add(...characterItemClasses);
 }
 const newStartButton=document.querySelector('#newStartButton');
+const newGoodsButton=document.querySelector('#newGoodsButton');
+const newGoodsConfirm=document.querySelector('#newGoodsConfirm');
+const newGoodsCancel=document.querySelector('#newGoodsCancel');
+const newGoodsContinue=document.querySelector('#newGoodsContinue');
+const newPosterReveal=document.querySelector('#newPosterReveal');
+const newPosterStatus=document.querySelector('#newPosterStatus');
 const newCaseStage=document.querySelector('#newCaseStage');
 const newCaseStatus=document.querySelector('#newCaseStatus');
 const newPosterBoard=document.querySelector('#newPosterBoard');
 const newVisitButton=document.querySelector('#newVisitButton');
+const newInterrogationScene=document.querySelector('#newInterrogationScene');
+const newInterrogationText=document.querySelector('#newInterrogationText');
+const newInterrogationNext=document.querySelector('#newInterrogationNext');
+const newInterrogationVisit=document.querySelector('#newInterrogationVisit');
+const newInterrogationContent=document.querySelector('#newInterrogationContent');
+const newInterrogationTiger=document.querySelector('#newInterrogationTiger');
+const newInterrogationDialogue=document.querySelector('#newInterrogationDialogue');
+const newInterrogationAnswer=document.querySelector('#newInterrogationAnswer');
+const newInterrogationHintNext=document.querySelector('#newInterrogationHintNext');
+const newInterrogationActions=document.querySelector('#newInterrogationActions');
+const newReturnVisit=document.querySelector('#newReturnVisit');
+const newShowEvidence=document.querySelector('#newShowEvidence');
+const newInterrogationDonut=document.querySelector('#newInterrogationDonut');
+const newInterrogationQuestStatus=document.querySelector('#newInterrogationQuestStatus');
+const newInterrogationObjective=document.querySelector('#newInterrogationObjective');
+const newEvidencePanel=document.querySelector('#newEvidencePanel');
+const newEvidenceClose=document.querySelector('#newEvidenceClose');
+const newEvidenceFur=document.querySelector('#newEvidenceFur');
+const newEvidenceBag=document.querySelector('#newEvidenceBag');
+const newEvidenceStatus=document.querySelector('#newEvidenceStatus');
+const newEvidenceFlight=document.querySelector('#newEvidenceFlight');
+const newEvidencePhotosGroup=document.querySelector('#newEvidencePhotos');
+const newEvidenceNext=document.querySelector('#newEvidenceNext');
+const newEvidenceMagnifier=document.querySelector('#newEvidenceMagnifier');
+const newEvidenceMagnifierGlass=document.querySelector('#newEvidenceMagnifierGlass');
+const newEvidenceMagnifierLayer=document.querySelector('#newEvidenceMagnifierLayer');
+const newEvidenceMagnifierPhoto=document.querySelector('#newEvidenceMagnifierPhoto');
+const newEvidenceMagnifiedFur=document.querySelector('#newEvidenceMagnifiedFur');
+const newEvidencePhotos=[...document.querySelectorAll('.new-evidence-photo')];
+const newEvidencePhotoOrder=[...newEvidencePhotos];
+newInterrogationScene.addEventListener('contextmenu',event=>event.preventDefault());
 const newJailScene=document.querySelector('#newJailScene');
 const newJailDialog=document.querySelector('#newJailDialog');
 const newJailConfirm=document.querySelector('#newJailConfirm');
@@ -1972,47 +2015,414 @@ const newJailSpeech=document.querySelector('#newJailSpeech');
 const newJailSpeechText=document.querySelector('#newJailSpeechText');
 const newJailSpeechNext=document.querySelector('#newJailSpeechNext');
 const newJailedDuck=document.querySelector('#newJailedDuck');
+const newJailBack=document.querySelector('#newJailBack');
+const newInterrogationButton=document.querySelector('#newInterrogationButton');
+const newJailNote=document.querySelector('#newJailNote');
+newJailNote.addEventListener('contextmenu',event=>event.preventDefault());
+const newJailNoteToggle=document.querySelector('#newJailNoteToggle');
+const newJailNoteClose=document.querySelector('#newJailNoteClose');
+const newJailNoteWriting=document.querySelector('#newJailNoteWriting');
+const newJailNoteFlip=document.querySelector('#newJailNoteFlip');
+const newJailNoteCard=document.querySelector('#newJailNoteCard');
+const newJailNoteCardImage=document.querySelector('#newJailNoteCardImage');
+const newJailNoteCardDetails=document.querySelector('#newJailNoteCardDetails');
+const newJailNoteDialogue=document.querySelector('#newJailNoteDialogue');
+const newJailNoteDialoguePanel=document.querySelector('#newJailNoteDialoguePanel');
+const newJailNoteSuspectsPanel=document.querySelector('#newJailNoteSuspectsPanel');
+const newJailNoteTabs=[...document.querySelectorAll('.new-jail-note-tab')];
+const newJailNotePages=document.querySelector('#newJailNotePages');
+const newJailSuspectGrid=document.querySelector('#newJailSuspectGrid');
+const newJailMarkTools=[...document.querySelectorAll('.new-jail-mark-tool')];
+const newJailMarkGhost=document.querySelector('#newJailMarkGhost');
+const newJailMarkStatus=document.querySelector('#newJailMarkStatus');
+const newJailNotePrevious=document.querySelector('#newJailNotePrevious');
+const newJailNoteNext=document.querySelector('#newJailNoteNext');
+const newJailNotePage=document.querySelector('#newJailNotePage');
+const newJailBundle=document.querySelector('#newJailBundle');
+const newJailDonut=document.querySelector('#newJailDonut');
+const newJailQuestStatus=document.querySelector('#newJailQuestStatus');
+const newJailObjective=document.querySelector('#newJailObjective');
+const newNoteTutorial=document.querySelector('#newNoteTutorial');
+const newNoteTutorialHighlight=document.querySelector('#newNoteTutorialHighlight');
+const newNoteTutorialText=document.querySelector('#newNoteTutorialText');
+const newNoteTutorialNext=document.querySelector('#newNoteTutorialNext');
+const newAccuseDialog=document.querySelector('#newAccuseDialog');
+const newAccuseText=document.querySelector('#newAccuseText');
+const newAccuseActions=document.querySelector('#newAccuseActions');
+const newAccuseCancel=document.querySelector('#newAccuseCancel');
+const newAccuseConfirm=document.querySelector('#newAccuseConfirm');
+const newAccuseRetry=document.querySelector('#newAccuseRetry');
+const newAccuseCelebration=document.querySelector('#newAccuseCelebration');
+const newAccuseGoods=document.querySelector('#newAccuseGoods');
+const newPosterImpactTimers=new Set();
+newPosterReveal.addEventListener('animationstart',event=>{
+ if(event.animationName!=='new-wanted-poster-stamp'||!event.target.matches('.new-wanted-poster')) return;
+ if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+ const timer=window.setTimeout(()=>{
+  newPosterImpactTimers.delete(timer);
+  if(newPosterReveal.hidden||newPosterReveal.classList.contains('is-falling-away')) return;
+  homeScreen.classList.remove('is-poster-impact');
+  void homeScreen.offsetWidth;
+  homeScreen.classList.add('is-poster-impact');
+ },190);
+ newPosterImpactTimers.add(timer);
+});
 const newPrisoners=[
- {name:'사우르스',animal:'닭',src:'assets/NEW컨셉/죄수복_닥%201.png',dialogue:['귀엽다!']},
- {name:'오멍석',animal:'개',src:'assets/NEW컨셉/죄수복_개%201.png',dialogue:['우리중에 가장 나이가 많다!']},
- {name:'말숙',animal:'말',src:'assets/NEW컨셉/죄수복_말%201.png',dialogue:['해당연도 맨 뒷자리가 짝수다!']},
- {name:'낼름이',animal:'뱀',src:'assets/NEW컨셉/죄수복_뱀%201.png',dialogue:['... (낼름)','무언가를 가져와야할것 같다.']},
- {name:'숭민',animal:'숭이',src:'assets/NEW컨셉/죄수복_숭이%201.png',dialogue:['우리중에 가장 못생겼다!']},
- {name:'쥐랄이',animal:'쥐',src:'assets/NEW컨셉/죄수복_쥐%201.png',dialogue:['이름에 받침이 2개가 있다!']},
+ {name:'사우르스',animal:'닭',caseIndex:0,src:'assets/NEW컨셉/죄수복_닥%201.png',dialogue:['귀엽다!'],afterEvidence:['너무 억울해!']},
+ {name:'오멍석',animal:'개',caseIndex:2,src:'assets/NEW컨셉/죄수복_개%201.png',dialogue:['우리중에 가장 나이가 많다!'],afterEvidence:['배고파.']},
+ {name:'말숙',animal:'말',caseIndex:3,src:'assets/NEW컨셉/죄수복_말%201.png',dialogue:['수감번호 맨 뒷자리가 짝수다!'],afterEvidence:['어떻게 된게 감옥에 샤워부스가 없어!']},
+ {name:'낼름이',animal:'뱀',caseIndex:4,src:'assets/NEW컨셉/죄수복_뱀%201.png',dialogue:['... (낼름)','무언가를 가져와야할것 같다.']},
+ {name:'숭민',animal:'숭이',caseIndex:5,src:'assets/NEW컨셉/죄수복_숭이%201.png',dialogue:['우리중에 가장 못생겼다!']},
+ {name:'쥐랄이',animal:'쥐',caseIndex:1,src:'assets/NEW컨셉/죄수복_쥐%201.png',dialogue:['이름에 받침이 2개가 있다!'],afterEvidence:['감옥에~서 누가 돌아 왔~게']},
 ];
+const newCaseCards=[...newPosterBoard.querySelectorAll('.new-case-card')];
+const newPrisonerNotes=newPrisoners.map(()=>new Set());
+const newPrisonerDialogueHistory=[];
+const newSuspectMarks=newPrisoners.map(()=>null);
+const newMarkImages={x:'assets/NEW컨셉/엑스표.png',triangle:'assets/NEW컨셉/세모표.png'};
+const newJailSuspects=newPrisoners.map((prisoner,index)=>{
+ const button=document.createElement('button');
+ button.type='button';
+ button.className='new-jail-suspect';
+ button.dataset.prisonerIndex=index;
+ const art=document.createElement('span');
+ art.className='new-jail-suspect-art';
+ const portrait=document.createElement('img');
+ portrait.className='new-jail-suspect-portrait';
+ portrait.src=prisoner.src;
+ portrait.alt='';
+ const mark=document.createElement('img');
+ mark.className='new-jail-suspect-mark';
+ mark.alt='';
+ mark.hidden=true;
+ const name=document.createElement('span');
+ name.textContent=prisoner.name;
+ art.append(portrait,mark);
+ button.append(art,name);
+ newJailSuspectGrid.append(button);
+ return button;
+});
+const newInterrogationLines=[
+ '자네가 이번에 새로 들어온 신입이구만! 어서오게나!',
+ '산타의 선물 보따리가 도둑맞았어. 친구들은 훔친 선물을 아이들에게 나눠 주었다고 해.',
+ '하지만 그중 한 녀석은 선물을 나눠 주지 않고 혼자 숨겼다는 사실을 알아냈지.',
+ '녀석들도 진짜 범인이 누구인지 몰라. 하는 말이 사실일 수도 있고, 틀릴 수도 있으니 잘 살펴봐.',
+ '먼저 감옥에 면회하러 가서 친구들과 대화해 보자. 대화 내용은 노트에 기록될 거야.'
+];
+let newInterrogationIndex=0;
+let newInterrogationMode='intro';
+let newInterrogationIntroDone=false;
+let newEvidenceUnlocked=false;
+let newEvidenceFound=false;
+let newQuestStage='not-started';
+const newSnakeClue='범인은 수감번호 뒷자리가 2000 이상이다.';
+let newEvidenceFlipping=false;
+let newEvidenceMagnifierDrag=null;
+let newJailDonutDrag=null;
+const renderNewEvidencePhotos=()=>{
+ newEvidencePhotoOrder.forEach((photo,index)=>{
+  const active=index===0;
+  photo.classList.toggle('is-active',active);
+  photo.setAttribute('aria-hidden',String(!active));
+  photo.style.zIndex=String(newEvidencePhotoOrder.length-index);
+  photo.style.setProperty('--photo-x',`${index*4}px`);
+  photo.style.setProperty('--photo-y',`${index*-4}px`);
+  photo.style.setProperty('--photo-rotation',`${index%2?index:-index}deg`);
+  photo.style.setProperty('--photo-scale',String(1-index*.025));
+  const turn=photo.querySelector('.new-evidence-turn');
+  turn.tabIndex=active?0:-1;
+ });
+ newEvidenceFur.hidden=newEvidenceFound||!newEvidencePhotoOrder[0].contains(newEvidenceFur);
+};
+const getNewEvidenceMagnifierGeometry=()=>{
+ const photo=newEvidencePhotoOrder[0];
+ const rect=photo.getBoundingClientRect();
+ const glass=newEvidenceMagnifierGlass.getBoundingClientRect();
+ const matrix=new DOMMatrix(getComputedStyle(newEvidencePhotosGroup).transform)
+  .multiply(new DOMMatrix(getComputedStyle(photo).transform));
+ const rotation=new DOMMatrix([matrix.a,matrix.b,matrix.c,matrix.d,0,0]);
+ const inverse=rotation.inverse();
+ const centerX=glass.left+glass.width/2;
+ const centerY=glass.top+glass.height/2;
+ const point=new DOMPoint(centerX-(rect.left+rect.width/2),centerY-(rect.top+rect.height/2)).matrixTransform(inverse);
+ return {photo,glass,rotation,inverse,x:point.x+photo.offsetWidth/2,y:point.y+photo.offsetHeight/2};
+};
+const updateNewEvidenceMagnifier=()=>{
+ if(newEvidencePanel.hidden) return;
+ const {photo,glass,rotation,x,y}=getNewEvidenceMagnifierGeometry();
+ newEvidenceMagnifierPhoto.src=photo.querySelector('img').src;
+ newEvidenceMagnifiedFur.hidden=newEvidenceFur.hidden;
+ newEvidenceMagnifierLayer.style.width=`${photo.offsetWidth}px`;
+ newEvidenceMagnifierLayer.style.height=`${photo.offsetHeight}px`;
+ newEvidenceMagnifierLayer.style.transform=`translate(${glass.width/2}px, ${glass.height/2}px) scale(3) matrix(${rotation.a}, ${rotation.b}, ${rotation.c}, ${rotation.d}, 0, 0) translate(${-x}px, ${-y}px)`;
+};
+const finishNewEvidenceFlip=()=>{
+ if(!newEvidenceFlipping) return;
+ const photo=newEvidencePhotoOrder.shift();
+ photo.classList.remove('is-turning');
+ newEvidencePhotoOrder.push(photo);
+ newEvidenceFlipping=false;
+ renderNewEvidencePhotos();
+ updateNewEvidenceMagnifier();
+ if(!newEvidencePanel.hidden) newEvidencePhotoOrder[0].querySelector('.new-evidence-turn').focus({preventScroll:true});
+};
+const renderNewQuestObjectives=()=>{
+ const objectives={
+  'find-donut':'퀘스트: 도넛을 찾아 숭민이에게 가져다주자.',
+  'has-donut':'퀘스트: 도넛을 숭민이에게 끌어다 주자.',
+  'donut-delivered':'퀘스트: 숭민이에게 사탕을 받자.',
+  'has-candy':'퀘스트: 사탕을 낼름이에게 가져다주자.'
+ };
+ const objective=objectives[newQuestStage];
+ newJailObjective.hidden=!objective;
+ newJailDonut.hidden=newQuestStage!=='has-donut';
+ newInterrogationObjective.hidden=newInterrogationMode==='evidence'||newQuestStage!=='find-donut';
+ newJailObjective.textContent=objective||'';
+ newInterrogationObjective.textContent=objective||'';
+};
+const renderNewInterrogation=()=>{
+ const isIntro=newInterrogationMode==='intro';
+ const isLast=isIntro&&newInterrogationIndex===newInterrogationLines.length-1;
+ const isEvidence=newInterrogationMode==='evidence';
+ newInterrogationContent.hidden=isEvidence;
+ newEvidencePanel.hidden=!isEvidence;
+ newInterrogationDialogue.hidden=newInterrogationMode==='idle'||isEvidence;
+ newInterrogationTiger.disabled=!newInterrogationIntroDone;
+ newInterrogationActions.hidden=isIntro||isEvidence;
+ newInterrogationDonut.hidden=isEvidence||newQuestStage!=='find-donut';
+ newShowEvidence.hidden=!newEvidenceUnlocked;
+ newInterrogationNext.hidden=!isIntro||isLast;
+ newInterrogationVisit.hidden=!isLast;
+ newInterrogationAnswer.hidden=newInterrogationMode!=='question';
+ newInterrogationHintNext.hidden=newInterrogationMode!=='hint';
+ if(isIntro) newInterrogationText.textContent=newInterrogationLines[newInterrogationIndex];
+ if(newInterrogationMode==='question') newInterrogationText.textContent='뭐라도 찾았어?';
+ if(newInterrogationMode==='hint') newInterrogationText.textContent='이건 아이들에게 가지 못하거나 돌려받지 못한 선물 리스트야. 한번 확인 해 봐.';
+ renderNewEvidencePhotos();
+ renderNewQuestObjectives();
+};
+let newCaseIndex=0;
+const showNewCaseCard=index=>{
+ newCaseIndex=(index+newCaseCards.length)%newCaseCards.length;
+ const isExpanded=newPosterBoard.classList.contains('is-expanded');
+ newCaseCards.forEach((card,cardIndex)=>{
+  const isActive=cardIndex===newCaseIndex;
+  card.classList.toggle('is-active',isActive);
+  card.tabIndex=isActive?0:-1;
+  card.setAttribute('aria-expanded',String(isActive&&isExpanded));
+  card.querySelector('.new-case-card-details').setAttribute('aria-hidden',String(!isActive||!isExpanded));
+ });
+};
+let caseFlipInProgress=false;
+let caseFlipReady=false;
+let flippingCaseCard=null;
+const moveFlippedCaseCardToBack=viewedCard=>{
+ const viewedIndex=newCaseCards.indexOf(viewedCard);
+ if(viewedIndex<0) return;
+ const nextCard=newCaseCards[(viewedIndex+1)%newCaseCards.length];
+ const nextStyle=getComputedStyle(nextCard);
+ const viewedStyle=getComputedStyle(viewedCard);
+ nextCard.style.setProperty('--flip-start-scale',parseFloat(nextStyle.width)/parseFloat(viewedStyle.width));
+ ['x','y','rotation'].forEach(property=>{
+  nextCard.style.setProperty(`--flip-start-${property}`,nextStyle.getPropertyValue(`--card-${property}`).trim());
+ });
+ newCaseCards.splice(viewedIndex,1);
+ newCaseCards.push(viewedCard);
+ newPosterBoard.append(viewedCard);
+ flippingCaseCard=null;
+ newPosterBoard.classList.add('is-expanded');
+ showNewCaseCard(newCaseCards.indexOf(nextCard));
+ if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+  ['scale','x','y','rotation'].forEach(property=>nextCard.style.removeProperty(`--flip-start-${property}`));
+  caseFlipInProgress=false;
+  caseFlipReady=true;
+  return;
+ }
+ nextCard.classList.add('is-flipping-forward');
+};
+const cancelCaseFlip=()=>{
+ flippingCaseCard=null;
+ caseFlipInProgress=false;
+ caseFlipReady=false;
+ newCaseCards.forEach(card=>{
+  card.classList.remove('is-flipping-back','is-flipping-forward');
+  ['scale','x','y','rotation'].forEach(property=>card.style.removeProperty(`--flip-start-${property}`));
+ });
+};
 let newPrisonerIndex=0;
 let newPrisonerDialogueIndex=0;
+let newCurrentDialogue=[];
+let newCurrentDialogueKind='original';
+let newJailNoteInfoIndex=0;
+let newJailNoteTab='info';
+let newJailNotePageAnimation=null;
+let newSelectedMark=null;
+let newJailMarkDrag=null;
+let newNoteTutorialSeen=false;
+let newNoteTutorialStep=0;
+let newNoteTutorialTimer=0;
+let newAccusedIndex=null;
+const renderNewSuspectMarks=()=>{
+ newJailSuspects.forEach((button,index)=>{
+  const mark=newSuspectMarks[index];
+  const image=button.querySelector('.new-jail-suspect-mark');
+  image.hidden=!mark;
+  if(mark) image.src=newMarkImages[mark];
+  button.classList.toggle('is-excluded',mark==='x');
+  button.setAttribute('aria-label',`${newPrisoners[index].name}: ${mark==='x'?'엑스 표시':mark==='triangle'?'세모 표시':'표시 없음'}, 진짜 도둑 선택`);
+ });
+ newJailMarkTools.forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.mark===newSelectedMark)));
+};
+const applyNewSuspectMark=(index,mark)=>{
+ newSuspectMarks[index]=mark==='erase'||newSuspectMarks[index]===mark?null:mark;
+ const result=newSuspectMarks[index];
+ newJailMarkStatus.textContent=`${newPrisoners[index].name}: ${result==='x'?'엑스 표시':result==='triangle'?'세모 표시':'표시 제거'}`;
+ newSelectedMark=null;
+ renderNewSuspectMarks();
+};
+const selectNewJailMark=mark=>{
+ newSelectedMark=newSelectedMark===mark?null:mark;
+ newJailMarkStatus.textContent=newSelectedMark==='erase'?'사진을 선택해 표시를 지우세요.':newSelectedMark?'사진을 선택해 표시하세요.':'표시 선택을 해제했어요.';
+ renderNewSuspectMarks();
+};
+const renderNewPrisonerNote=()=>{
+ const prisoner=newPrisoners[newJailNoteInfoIndex];
+ const card=newCaseCards.find(item=>Number(item.dataset.caseIndex)===prisoner.caseIndex);
+ newJailNoteCardImage.src=card.querySelector('img').src;
+ newJailNoteCardDetails.replaceChildren(...[...card.querySelector('.new-case-card-details').children].map(item=>item.cloneNode(true)));
+ const entries=newPrisonerDialogueHistory;
+ newJailNoteDialogue.textContent=entries.length
+  ?entries.map(({prisonerIndex,text})=>`${newPrisoners[prisonerIndex].name}: ${text}`).join('\n')
+  :'대화하면 여기에 기록돼요.';
+ newJailNoteDialogue.classList.toggle('is-placeholder',entries.length===0);
+ newJailNoteDialogue.scrollTop=0;
+ newJailNoteCard.hidden=newJailNoteTab!=='info';
+ newJailNote.classList.toggle('is-info-page',newJailNoteTab==='info');
+ newJailNoteCardDetails.hidden=newJailNoteTab!=='info';
+ newJailNoteDialoguePanel.hidden=newJailNoteTab!=='dialogue';
+ newJailNoteSuspectsPanel.hidden=newJailNoteTab!=='suspects';
+ newJailNotePages.hidden=newJailNoteTab!=='info';
+ newJailNoteTabs.forEach(tab=>tab.setAttribute('aria-pressed',String(tab.dataset.noteTab===newJailNoteTab)));
+ newJailNotePage.textContent=`${newJailNoteInfoIndex+1} / ${newPrisoners.length}`;
+ newJailNotePrevious.disabled=newJailNoteInfoIndex===0||!!newJailNotePageAnimation;
+ newJailNoteNext.disabled=newJailNoteInfoIndex===newPrisoners.length-1||!!newJailNotePageAnimation;
+};
+const recordNewPrisonerDialogue=(text,originalIndex,shouldRecord)=>{
+ if(originalIndex!==null) newPrisonerNotes[newPrisonerIndex].add(originalIndex);
+ if(shouldRecord&&!newPrisonerDialogueHistory.some(entry=>entry.prisonerIndex===newPrisonerIndex&&entry.text===text)){
+  newPrisonerDialogueHistory.push({prisonerIndex:newPrisonerIndex,text});
+ }
+ renderNewPrisonerNote();
+ newInterrogationButton.hidden=!newPrisonerNotes.every((note,prisonerIndex)=>note.size===newPrisoners[prisonerIndex].dialogue.length);
+};
+const showNewPrisonerDialogueLine=()=>{
+ const text=newCurrentDialogue[newPrisonerDialogueIndex];
+ newJailSpeechText.textContent=text;
+ newJailSpeechText.classList.toggle('is-clue',text===newSnakeClue);
+ const originalIndex=newCurrentDialogueKind==='original'?newPrisonerDialogueIndex:null;
+ const shouldRecord=originalIndex!==null||(newCurrentDialogueKind==='snake-clue'&&newPrisonerDialogueIndex===1);
+ recordNewPrisonerDialogue(text,originalIndex,shouldRecord);
+ if(newCurrentDialogueKind==='monkey-request'&&newPrisonerDialogueIndex===1&&newQuestStage==='not-started'){
+  newQuestStage='find-donut';
+ }
+ if(newCurrentDialogueKind==='monkey-reward'&&newPrisonerDialogueIndex===1&&newQuestStage==='donut-delivered'){
+  newQuestStage='has-candy';
+  newJailQuestStatus.textContent='딸기사탕을 얻었다! 낼름이에게 가져다주자.';
+  newJailQuestStatus.hidden=false;
+ }
+ renderNewQuestObjectives();
+ newJailSpeech.hidden=false;
+ newJailSpeechNext.hidden=newPrisonerDialogueIndex>=newCurrentDialogue.length-1;
+};
+const startNewPrisonerDialogue=()=>{
+ const prisoner=newPrisoners[newPrisonerIndex];
+ newPrisonerDialogueIndex=0;
+ newCurrentDialogueKind='original';
+ newCurrentDialogue=prisoner.dialogue;
+ if(newEvidenceFound&&prisoner.animal==='숭이'){
+  if(newQuestStage==='donut-delivered'){
+   newCurrentDialogueKind='monkey-reward';
+   newCurrentDialogue=['고마워! 이 사탕을 줄게.','(모자에 숨겨놨던 사탕을 준다.)'];
+  }else if(newQuestStage==='has-candy'||newQuestStage==='clue'){
+   newCurrentDialogueKind='monkey-complete';
+   newCurrentDialogue=['고마워! 이 사탕을 줄게.'];
+  }else{
+   newCurrentDialogueKind='monkey-request';
+   newCurrentDialogue=['뭔가 하고싶은 말이 있는 것 같다.','너 뭔가 먹을거 없냐?\n내가 사탕을 가지고있긴 한데 지금 사탕이 땡기지 않아.\n뭔가 가져다 주면 이 사탕 너한테 줄게.'];
+  }
+ }else if(newEvidenceFound&&prisoner.animal==='뱀'&&(newQuestStage==='has-candy'||newQuestStage==='clue')){
+  newQuestStage='clue';
+  newCurrentDialogueKind='snake-clue';
+  newCurrentDialogue=['(낼름이가 뭔가를 끄적인다.)',newSnakeClue];
+ }else if(newEvidenceFound&&prisoner.afterEvidence){
+  newCurrentDialogueKind='after-evidence';
+  newCurrentDialogue=prisoner.afterEvidence;
+ }
+ showNewPrisonerDialogueLine();
+};
 const showNewPrisoner=index=>{
  newPrisonerIndex=(index+newPrisoners.length)%newPrisoners.length;
+ newJailNoteInfoIndex=newPrisonerIndex;
  const prisoner=newPrisoners[newPrisonerIndex];
  newJailedDuck.src=prisoner.src;
  newJailedDuck.alt=`감옥에 갇힌 ${prisoner.name}`;
+ newJailedDuck.setAttribute('aria-label',`${prisoner.name} 대화하기`);
  newJailedDuck.classList.toggle('is-snake',prisoner.animal==='뱀');
  newJailedDuck.classList.toggle('is-rat',prisoner.animal==='쥐');
  newJailedDuck.classList.remove('is-popping');
  newJailSpeech.hidden=true;
  newJailSpeechNext.hidden=true;
+ newJailQuestStatus.hidden=true;
  newPrisonerDialogueIndex=0;
+ renderNewPrisonerNote();
+ if(newEvidenceFound&&prisoner.animal==='숭이'&&newJailScene.classList.contains('has-prisoner-controls')){
+  startNewPrisonerDialogue();
+ }
 };
 const speakToNewPrisoner=()=>{
  if(!newJailScene.classList.contains('has-prisoner-controls')) return;
- if(newJailSpeech.hidden){
-  const prisoner=newPrisoners[newPrisonerIndex];
-  newJailSpeechText.textContent=prisoner.dialogue[0];
-  newJailSpeech.hidden=false;
-  newJailSpeechNext.hidden=prisoner.dialogue.length<2;
- }
+ if(newJailSpeech.hidden) startNewPrisonerDialogue();
  newJailedDuck.classList.remove('is-popping');
  void newJailedDuck.offsetWidth;
  newJailedDuck.classList.add('is-popping');
 };
+const flipNewCaseCard=()=>{
+ if(caseFlipInProgress||!caseFlipReady||!newPosterBoard.classList.contains('is-settled')||!newPosterBoard.classList.contains('is-expanded')) return;
+ flippingCaseCard=newCaseCards[newCaseIndex];
+ if(!flippingCaseCard) return;
+ caseFlipInProgress=true;
+ caseFlipReady=false;
+ if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+  moveFlippedCaseCardToBack(flippingCaseCard);
+ }else{
+  flippingCaseCard.classList.add('is-flipping-back');
+ }
+};
 newJailSpeechNext.addEventListener('click',()=>{
  if(newJailSpeech.hidden||newJailSpeechNext.hidden) return;
- const prisoner=newPrisoners[newPrisonerIndex];
  newPrisonerDialogueIndex++;
- newJailSpeechText.textContent=prisoner.dialogue[newPrisonerDialogueIndex];
- newJailSpeechNext.hidden=newPrisonerDialogueIndex>=prisoner.dialogue.length-1;
- if(newJailSpeechNext.hidden) newJailedDuck.focus();
+ showNewPrisonerDialogueLine();
+ if(newJailSpeechNext.hidden) newJailedDuck.focus({preventScroll:true});
+});
+newPosterBoard.addEventListener('click',event=>{
+ if(!event.target.closest('.new-case-card')) return;
+ flipNewCaseCard();
+});
+newPosterBoard.addEventListener('animationend',event=>{
+ if(event.animationName==='new-case-board-exit'&&event.target===newPosterBoard&&newCaseStage.classList.contains('is-exiting')){
+  enterNewInterrogation();
+ }else if(event.animationName==='new-case-card-fall'&&event.target===newCaseCards[newCaseCards.length-1]&&!newPosterBoard.hidden){
+  finishNewCaseArrival();
+ }else if(event.animationName==='new-case-card-flip-back'&&event.target===flippingCaseCard){
+  const viewedCard=flippingCaseCard;
+  viewedCard.classList.remove('is-flipping-back');
+  moveFlippedCaseCardToBack(viewedCard);
+ }else if(event.animationName==='new-case-card-flip-front'){
+  event.target.classList.remove('is-flipping-forward');
+  ['scale','x','y','rotation'].forEach(property=>event.target.style.removeProperty(`--flip-start-${property}`));
+  caseFlipInProgress=false;
+  caseFlipReady=true;
+ }
 });
 newJailedDuck.addEventListener('click',speakToNewPrisoner);
 newJailedDuck.addEventListener('keydown',event=>{
@@ -2026,42 +2436,133 @@ newJailedDuck.addEventListener('animationend',event=>{
 const newStoryTitle=document.querySelector('#coming > h1');
 const newStoryCopy=document.querySelector('.new-story-copy');
 let newSequenceTimer=0;
+const finishNewCaseArrival=()=>{
+ newPosterBoard.classList.add('is-settled','is-expanded');
+ showNewCaseCard(newCaseIndex);
+ newCaseStatus.textContent='카드를 눌러 다음 기록을 넘겨보세요!';
+ caseFlipReady=true;
+ newSequenceTimer=0;
+};
 const resetNewExperience=()=>{
  window.clearTimeout(newSequenceTimer);
  newSequenceTimer=0;
+ newPosterImpactTimers.forEach(timer=>window.clearTimeout(timer));
+ newPosterImpactTimers.clear();
+ cancelCaseFlip();
  newStartButton.hidden=false;
+ newGoodsButton.hidden=false;
+ if(newGoodsConfirm.open) newGoodsConfirm.close();
  newStoryTitle.hidden=false;
  newStoryCopy.hidden=false;
+ newPosterReveal.classList.remove('is-falling-away');
+ newPosterReveal.hidden=true;
+ homeScreen.classList.remove('is-poster-impact');
  newCaseStage.hidden=true;
+ newCaseStage.classList.remove('is-exiting');
  newCaseStatus.hidden=true;
  newPosterBoard.hidden=true;
- newPosterBoard.classList.remove('is-leaving');
+ newPosterBoard.classList.remove('is-expanded','is-settled');
+ newCaseCards.sort((first,second)=>Number(first.dataset.caseIndex)-Number(second.dataset.caseIndex));
+ newPosterBoard.append(...newCaseCards);
+ showNewCaseCard(0);
  newVisitButton.hidden=true;
+ newVisitButton.disabled=false;
+ newInterrogationScene.hidden=true;
+ newInterrogationIndex=0;
+ newInterrogationMode='intro';
+ newInterrogationIntroDone=false;
+ newEvidenceUnlocked=false;
+ newEvidenceFound=false;
+ newQuestStage='not-started';
+ newJailDonutDrag=null;
+ newJailDonut.style.removeProperty('left');
+ newJailDonut.style.removeProperty('top');
+ newJailDonut.style.removeProperty('bottom');
+ newInterrogationQuestStatus.hidden=true;
+ newJailQuestStatus.hidden=true;
+ newEvidenceFlipping=false;
+ newEvidencePhotos.forEach(photo=>photo.classList.remove('is-turning'));
+ newEvidencePhotoOrder.splice(0,newEvidencePhotoOrder.length,...newEvidencePhotos);
+ newEvidenceMagnifierDrag=null;
+ newEvidenceMagnifier.classList.remove('is-over-photo');
+ newEvidenceMagnifier.style.removeProperty('left');
+ newEvidenceMagnifier.style.removeProperty('top');
+ newEvidenceMagnifier.style.removeProperty('right');
+ newEvidenceFlight.getAnimations().forEach(animation=>animation.cancel());
+ newEvidenceFlight.hidden=true;
+ newEvidenceStatus.hidden=true;
+ newEvidenceStatus.textContent='';
+ renderNewInterrogation();
  newJailScene.hidden=true;
- newJailScene.classList.remove('is-entering','has-prisoner-controls');
+ newJailScene.classList.remove('is-entering','has-prisoner-controls','is-note-open');
+ if(newJailNotePageAnimation) newJailNotePageAnimation.cancel();
+ newJailNoteFlip.getAnimations().forEach(animation=>animation.cancel());
+ newJailNoteFlip.hidden=true;
+ newJailNotePageAnimation=null;
+ newJailNoteInfoIndex=0;
+ newJailNoteTab='info';
+ newSelectedMark=null;
+ newJailMarkDrag=null;
+ newJailMarkTools.forEach(tool=>tool.classList.remove('is-dragging'));
+ window.clearTimeout(newNoteTutorialTimer);
+ newNoteTutorialTimer=0;
+ newNoteTutorial.hidden=true;
+ newNoteTutorialSeen=false;
+ newNoteTutorialStep=0;
+ if(newAccuseDialog.open) newAccuseDialog.close();
+ newAccusedIndex=null;
+ newJailSuspects.forEach(button=>button.classList.remove('is-accused'));
+ newJailMarkGhost.hidden=true;
+ newJailMarkStatus.textContent='';
+ newSuspectMarks.fill(null);
+ renderNewSuspectMarks();
+ newJailNoteToggle.setAttribute('aria-expanded','false');
+ newJailNoteToggle.setAttribute('aria-label','노트 펼치기');
+ homeScreen.classList.remove('is-jail-scene');
  newJailDialog.hidden=true;
+ newPrisonerNotes.forEach(note=>note.clear());
+ newPrisonerDialogueHistory.length=0;
+ newInterrogationButton.hidden=true;
  showNewPrisoner(0);
 };
 const startNewExperience=()=>{
  resetNewExperience();
  newStartButton.hidden=true;
+ newGoodsButton.hidden=true;
  newStoryTitle.hidden=true;
  newStoryCopy.hidden=true;
- newCaseStage.hidden=false;
- newCaseStatus.hidden=false;
- newCaseStatus.textContent='탕! 현상수배 포스터가 도착합니다!';
- newPosterBoard.hidden=false;
+ newPosterReveal.classList.remove('is-falling-away');
+ newPosterStatus.textContent='탕! 현상수배 포스터가 도착합니다!';
+ newPosterReveal.hidden=false;
  newSequenceTimer=window.setTimeout(()=>{
-  newPosterBoard.classList.add('is-leaving');
+  newPosterReveal.classList.add('is-falling-away');
   newSequenceTimer=window.setTimeout(()=>{
-   newPosterBoard.hidden=true;
-   newCaseStatus.hidden=true;
+   newPosterReveal.classList.remove('is-falling-away');
+   newPosterReveal.hidden=true;
+   newCaseStage.hidden=false;
+   newCaseStatus.hidden=false;
+   newCaseStatus.textContent='탕! 용의자 기록이 도착합니다!';
+   newPosterBoard.hidden=false;
    newVisitButton.hidden=false;
-   newSequenceTimer=0;
-  },950);
- },4300);
+   if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) finishNewCaseArrival();
+  },900);
+ },3350);
 };
 newStartButton.addEventListener('click',startNewExperience);
+newGoodsButton.addEventListener('click',()=>{
+ newGoodsConfirm.showModal();
+ newGoodsCancel.focus();
+});
+newGoodsConfirm.addEventListener('keydown',event=>{
+ if(event.key!=='Escape') return;
+ event.preventDefault();
+ newGoodsConfirm.close();
+});
+newGoodsCancel.addEventListener('click',()=>newGoodsConfirm.close());
+newGoodsContinue.addEventListener('click',()=>{
+ newGoodsConfirm.close();
+ navigateHome('christmas',homeScreen.dataset.character||'rabbit');
+});
 document.querySelector('#newPreviousPrisoner').addEventListener('click',()=>showNewPrisoner(newPrisonerIndex-1));
 document.querySelector('#newNextPrisoner').addEventListener('click',()=>showNewPrisoner(newPrisonerIndex+1));
 newJailConfirm.addEventListener('click',()=>{
@@ -2070,10 +2571,523 @@ newJailConfirm.addEventListener('click',()=>{
  newJailScene.classList.add('has-prisoner-controls');
  document.querySelector('#newNextPrisoner').focus();
 });
-newVisitButton.addEventListener('click',()=>{
- if(newVisitButton.hidden) return;
+newJailBack.addEventListener('click',()=>{
+ navigateHome('home');
+ document.querySelector('.home-menu a[data-view-link="home"]').focus({preventScroll:true});
+});
+document.querySelector('#newInterrogationHome').addEventListener('click',()=>{
+ navigateHome('home');
+ document.querySelector('.home-menu a[data-view-link="home"]').focus({preventScroll:true});
+});
+newInterrogationNext.addEventListener('click',()=>{
+ if(newInterrogationNext.hidden) return;
+ newInterrogationIndex++;
+ renderNewInterrogation();
+ if(newInterrogationNext.hidden) newInterrogationVisit.focus();
+});
+newInterrogationTiger.addEventListener('click',()=>{
+ if(!newInterrogationIntroDone) return;
+ newInterrogationMode='question';
+ renderNewInterrogation();
+ newInterrogationAnswer.focus();
+});
+newInterrogationAnswer.addEventListener('click',()=>{
+ newInterrogationMode='hint';
+ renderNewInterrogation();
+ newInterrogationHintNext.focus();
+});
+const showNewEvidence=()=>{
+ newInterrogationMode='evidence';
+ newEvidenceStatus.hidden=true;
+ renderNewInterrogation();
+ const panel=newEvidencePanel.getBoundingClientRect();
+ const lens=newEvidenceMagnifier.getBoundingClientRect();
+ positionNewEvidenceMagnifier(lens.left-panel.left,lens.top-panel.top);
+ newEvidenceClose.focus();
+};
+newInterrogationHintNext.addEventListener('click',()=>{
+ if(newInterrogationMode!=='hint') return;
+ newEvidenceUnlocked=true;
+ showNewEvidence();
+});
+newShowEvidence.addEventListener('click',()=>{
+ if(!newEvidenceUnlocked) return;
+ showNewEvidence();
+});
+newInterrogationDonut.addEventListener('click',()=>{
+ if(newQuestStage!=='find-donut') return;
+ newQuestStage='has-donut';
+ renderNewInterrogation();
+ newInterrogationQuestStatus.textContent='도넛을 얻었다! 숭민이에게 가져다주자.';
+ newInterrogationQuestStatus.hidden=false;
+ newReturnVisit.focus({preventScroll:true});
+});
+newEvidenceClose.addEventListener('click',()=>{
+ finishNewEvidenceFlip();
+ newInterrogationMode='idle';
+ renderNewInterrogation();
+ newShowEvidence.focus();
+});
+const flipNewEvidencePhoto=()=>{
+ if(newEvidenceFlipping) return;
+ newEvidenceFlipping=true;
+ if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+  finishNewEvidenceFlip();
+ }else{
+  newEvidencePhotoOrder[0].classList.add('is-turning');
+ }
+};
+newEvidenceNext.addEventListener('click',flipNewEvidencePhoto);
+newEvidencePhotosGroup.addEventListener('click',event=>{
+ if(!event.target.closest('.new-evidence-turn')) return;
+ flipNewEvidencePhoto();
+});
+newEvidencePhotosGroup.addEventListener('animationend',event=>{
+ if(event.animationName==='new-evidence-photo-turn'&&event.target===newEvidencePhotoOrder[0]) finishNewEvidenceFlip();
+});
+newEvidencePhotosGroup.addEventListener('transitionend',event=>{
+ if(event.target===newEvidencePhotoOrder[0]&&event.propertyName==='transform') updateNewEvidenceMagnifier();
+});
+const positionNewEvidenceMagnifier=(left,top)=>{
+ const panel=newEvidencePanel.getBoundingClientRect();
+ const lens=newEvidenceMagnifier.getBoundingClientRect();
+ const glass=newEvidenceMagnifierGlass.getBoundingClientRect();
+ const centerX=glass.left-lens.left+glass.width/2;
+ const centerY=glass.top-lens.top+glass.height/2;
+ newEvidenceMagnifier.style.left=`${Math.max(-centerX,Math.min(panel.width-centerX,left))}px`;
+ newEvidenceMagnifier.style.top=`${Math.max(-centerY,Math.min(panel.height-centerY,top))}px`;
+ newEvidenceMagnifier.style.right='auto';
+ const {photo,x,y}=getNewEvidenceMagnifierGeometry();
+ const overPhoto=x>=photo.offsetWidth*.12&&x<=photo.offsetWidth*.88
+  &&y>=photo.offsetHeight*.08&&y<=photo.offsetHeight*.92;
+ if(overPhoto!==newEvidenceMagnifier.classList.contains('is-over-photo')){
+  const before=newEvidenceMagnifierGlass.getBoundingClientRect();
+  newEvidenceMagnifier.classList.toggle('is-over-photo',overPhoto);
+  const after=newEvidenceMagnifierGlass.getBoundingClientRect();
+  newEvidenceMagnifier.style.left=`${parseFloat(newEvidenceMagnifier.style.left)+before.left+before.width/2-after.left-after.width/2}px`;
+  newEvidenceMagnifier.style.top=`${parseFloat(newEvidenceMagnifier.style.top)+before.top+before.height/2-after.top-after.height/2}px`;
+ }
+ updateNewEvidenceMagnifier();
+};
+const selectNewEvidenceThroughMagnifier=(clientX,clientY)=>{
+ if(newEvidenceFur.hidden||newEvidenceFlipping) return;
+ const {glass,inverse,x,y}=getNewEvidenceMagnifierGeometry();
+ const dx=clientX-(glass.left+glass.width/2);
+ const dy=clientY-(glass.top+glass.height/2);
+ if(Math.hypot(dx,dy)>glass.width/2) return;
+ const offset=new DOMPoint(dx/3,dy/3).matrixTransform(inverse);
+ const furX=newEvidenceFur.offsetLeft;
+ const furY=newEvidenceFur.offsetTop;
+ if(Math.abs(x+offset.x-furX)<=newEvidenceFur.offsetWidth/2&&Math.abs(y+offset.y-furY)<=newEvidenceFur.offsetHeight/2) newEvidenceFur.click();
+};
+newEvidenceMagnifier.addEventListener('pointerdown',event=>{
+ if(event.button!==0) return;
+ const lens=newEvidenceMagnifier.getBoundingClientRect();
+ newEvidenceMagnifierDrag={id:event.pointerId,offsetX:event.clientX-lens.left,offsetY:event.clientY-lens.top,startX:event.clientX,startY:event.clientY,moved:false};
+ newEvidenceMagnifier.setPointerCapture(event.pointerId);
+ event.preventDefault();
+});
+newEvidenceMagnifier.addEventListener('pointermove',event=>{
+ if(!newEvidenceMagnifierDrag||newEvidenceMagnifierDrag.id!==event.pointerId) return;
+ const drag=newEvidenceMagnifierDrag;
+ if(Math.hypot(event.clientX-drag.startX,event.clientY-drag.startY)>4) drag.moved=true;
+ if(!drag.moved) return;
+ const panel=newEvidencePanel.getBoundingClientRect();
+ positionNewEvidenceMagnifier(event.clientX-panel.left-drag.offsetX,event.clientY-panel.top-drag.offsetY);
+ const lens=newEvidenceMagnifier.getBoundingClientRect();
+ drag.offsetX=event.clientX-lens.left;
+ drag.offsetY=event.clientY-lens.top;
+});
+newEvidenceMagnifier.addEventListener('pointerup',event=>{
+ if(!newEvidenceMagnifierDrag||newEvidenceMagnifierDrag.id!==event.pointerId) return;
+ const moved=newEvidenceMagnifierDrag.moved;
+ newEvidenceMagnifierDrag=null;
+ if(!moved) selectNewEvidenceThroughMagnifier(event.clientX,event.clientY);
+});
+newEvidenceMagnifier.addEventListener('pointercancel',()=>{
+ newEvidenceMagnifierDrag=null;
+});
+newEvidenceMagnifier.addEventListener('click',event=>{
+ if(event.detail!==0) return;
+ const glass=newEvidenceMagnifierGlass.getBoundingClientRect();
+ selectNewEvidenceThroughMagnifier(glass.left+glass.width/2,glass.top+glass.height/2);
+});
+newEvidenceMagnifier.addEventListener('keydown',event=>{
+ const directions={ArrowLeft:[-12,0],ArrowRight:[12,0],ArrowUp:[0,-12],ArrowDown:[0,12]};
+ if(!(event.key in directions)) return;
+ event.preventDefault();
+ const panel=newEvidencePanel.getBoundingClientRect();
+ const lens=newEvidenceMagnifier.getBoundingClientRect();
+ const [dx,dy]=directions[event.key];
+ positionNewEvidenceMagnifier(lens.left-panel.left+dx,lens.top-panel.top+dy);
+});
+window.addEventListener('resize',()=>{
+ if(newEvidencePanel.hidden) return;
+ const panel=newEvidencePanel.getBoundingClientRect();
+ const lens=newEvidenceMagnifier.getBoundingClientRect();
+ positionNewEvidenceMagnifier(lens.left-panel.left,lens.top-panel.top);
+});
+const getNewQuestInventory=()=>{
+ const items=[];
+ if(newEvidenceFound) items.push('누군가의 털');
+ if(newQuestStage==='has-donut') items.push('도넛');
+ if(newQuestStage==='has-candy') items.push('딸기사탕');
+ return items.length?`가방에 ${items.join(', ')}이 들어 있어요.`:'가방이 비어 있어요.';
+};
+newEvidenceBag.addEventListener('click',()=>{
+ newEvidenceStatus.textContent=getNewQuestInventory();
+ newEvidenceStatus.hidden=false;
+});
+newJailBundle.addEventListener('click',()=>{
+ newJailQuestStatus.textContent=getNewQuestInventory();
+ newJailQuestStatus.hidden=false;
+});
+const resetNewJailDonutPosition=()=>{
+ newJailDonut.style.removeProperty('left');
+ newJailDonut.style.removeProperty('top');
+ newJailDonut.style.removeProperty('bottom');
+};
+const giveNewJailDonut=()=>{
+ if(newQuestStage!=='has-donut'||newPrisoners[newPrisonerIndex].animal!=='숭이') return false;
+ newQuestStage='donut-delivered';
+ resetNewJailDonutPosition();
+ newJailQuestStatus.hidden=true;
+ startNewPrisonerDialogue();
+ return true;
+};
+newJailDonut.addEventListener('pointerdown',event=>{
+ if(event.button!==0) return;
+ const item=newJailDonut.getBoundingClientRect();
+ const scene=newJailScene.getBoundingClientRect();
+ newJailDonutDrag={id:event.pointerId,startX:event.clientX,startY:event.clientY,left:item.left-scene.left,top:item.top-scene.top,moved:false};
+ newJailDonut.setPointerCapture(event.pointerId);
+ event.preventDefault();
+});
+newJailDonut.addEventListener('pointermove',event=>{
+ if(!newJailDonutDrag||newJailDonutDrag.id!==event.pointerId) return;
+ const drag=newJailDonutDrag;
+ const dx=event.clientX-drag.startX;
+ const dy=event.clientY-drag.startY;
+ if(Math.hypot(dx,dy)>4) drag.moved=true;
+ if(!drag.moved) return;
+ newJailDonut.style.left=`${drag.left+dx}px`;
+ newJailDonut.style.top=`${drag.top+dy}px`;
+ newJailDonut.style.bottom='auto';
+});
+newJailDonut.addEventListener('pointerup',event=>{
+ if(!newJailDonutDrag||newJailDonutDrag.id!==event.pointerId) return;
+ const drag=newJailDonutDrag;
+ newJailDonutDrag=null;
+ const target=newJailedDuck.getBoundingClientRect();
+ const onPrisoner=event.clientX>=target.left&&event.clientX<=target.right&&event.clientY>=target.top&&event.clientY<=target.bottom;
+ if(!drag.moved||!onPrisoner||!giveNewJailDonut()) resetNewJailDonutPosition();
+});
+newJailDonut.addEventListener('pointercancel',()=>{
+ newJailDonutDrag=null;
+ resetNewJailDonutPosition();
+});
+newJailDonut.addEventListener('click',event=>{
+ if(event.detail!==0) return;
+ if(!giveNewJailDonut()){
+  newJailQuestStatus.textContent='도넛을 숭민이에게 가져다주세요.';
+  newJailQuestStatus.hidden=false;
+ }
+});
+newEvidenceFur.addEventListener('click',()=>{
+ if(newEvidenceFound) return;
+ const furRect=newEvidenceFur.getBoundingClientRect();
+ const bagRect=newEvidenceBag.getBoundingClientRect();
+ const panelRect=newEvidencePanel.getBoundingClientRect();
+ newEvidenceFound=true;
+ newEvidenceFur.hidden=true;
+ newEvidenceMagnifiedFur.hidden=true;
+ newEvidenceStatus.textContent='누군가의 털을 얻었다!';
+ newEvidenceStatus.hidden=false;
+ newEvidenceBag.focus({preventScroll:true});
+ if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+ const startX=furRect.left+furRect.width/2;
+ const startY=furRect.top+furRect.height/2;
+ newEvidenceFlight.style.left=`${startX-panelRect.left-36}px`;
+ newEvidenceFlight.style.top=`${startY-panelRect.top-36}px`;
+ newEvidenceFlight.hidden=false;
+ const flight=newEvidenceFlight.animate([
+  {transform:'translate(0, 0) scale(.7)',opacity:1},
+  {transform:`translate(${bagRect.left+bagRect.width/2-startX}px, ${bagRect.top+bagRect.height*.25-startY}px) scale(.25)`,opacity:.2}
+ ],{duration:900,easing:'ease-in',fill:'forwards'});
+ flight.onfinish=()=>{
+  newEvidenceFlight.hidden=true;
+  flight.cancel();
+ };
+});
+const newNoteTutorialSteps=[
+ {tab:'info',text:'죄수 정보를 누르면 죄수들의 정보를 알 수 있습니다.'},
+ {tab:'dialogue',text:'대화 내용을 누르면 대화했던 내용을 볼 수 있습니다.'},
+ {tab:'suspects',text:'범죄자 추리기를 누르면 단서들을 모아 진짜 범죄자를 찾아보세요.'}
+];
+const renderNewNoteTutorial=()=>{
+ const step=newNoteTutorialSteps[newNoteTutorialStep];
+ const target=newJailNoteTabs.find(tab=>tab.dataset.noteTab===step.tab).getBoundingClientRect();
+ const scene=newJailScene.getBoundingClientRect();
+ newNoteTutorialHighlight.style.left=`${target.left-scene.left-4}px`;
+ newNoteTutorialHighlight.style.top=`${target.top-scene.top-4}px`;
+ newNoteTutorialHighlight.style.width=`${target.width+8}px`;
+ newNoteTutorialHighlight.style.height=`${target.height+8}px`;
+ newNoteTutorialText.textContent=step.text;
+ newNoteTutorialNext.textContent=newNoteTutorialStep===newNoteTutorialSteps.length-1?'시작하기':'다음';
+};
+const finishNewNoteTutorial=()=>{
+ newNoteTutorial.hidden=true;
+ newJailNoteToggle.focus({preventScroll:true});
+};
+newNoteTutorialNext.addEventListener('click',()=>{
+ if(newNoteTutorialStep===newNoteTutorialSteps.length-1){
+  finishNewNoteTutorial();
+  return;
+ }
+ newNoteTutorialStep++;
+ renderNewNoteTutorial();
+});
+newNoteTutorial.addEventListener('keydown',event=>{
+ if(event.key==='Tab'){
+  event.preventDefault();
+  newNoteTutorialNext.focus();
+ }else if(event.key==='Escape'){
+  event.preventDefault();
+  event.stopPropagation();
+  finishNewNoteTutorial();
+ }
+});
+window.addEventListener('resize',()=>{
+ if(!newNoteTutorial.hidden) renderNewNoteTutorial();
+});
+const setNewJailNoteOpen=isOpen=>{
+ newJailScene.classList.toggle('is-note-open',isOpen);
+ newJailNoteToggle.setAttribute('aria-expanded',String(isOpen));
+ newJailNoteToggle.setAttribute('aria-label',isOpen?'노트 접기':'노트 펼치기');
+ if(!isOpen){
+  newJailMarkDrag=null;
+  newJailMarkGhost.hidden=true;
+  newJailMarkTools.forEach(tool=>tool.classList.remove('is-dragging'));
+  window.clearTimeout(newNoteTutorialTimer);
+  newNoteTutorialTimer=0;
+  newNoteTutorial.hidden=true;
+ }else if(!newNoteTutorialSeen&&!newNoteTutorialTimer){
+  const delay=window.matchMedia('(prefers-reduced-motion: reduce)').matches?0:500;
+  newNoteTutorialTimer=window.setTimeout(()=>{
+   newNoteTutorialTimer=0;
+   newNoteTutorialSeen=true;
+   newNoteTutorialStep=0;
+   newNoteTutorial.hidden=false;
+   renderNewNoteTutorial();
+   newNoteTutorialNext.focus({preventScroll:true});
+  },delay);
+ }
+ if(!isOpen&&newJailNotePageAnimation){
+  newJailNotePageAnimation.cancel();
+  newJailNoteFlip.getAnimations().forEach(animation=>animation.cancel());
+  newJailNoteFlip.hidden=true;
+  newJailNotePageAnimation=null;
+ }
+ renderNewPrisonerNote();
+};
+newJailNoteToggle.addEventListener('click',()=>{
+ setNewJailNoteOpen(!newJailScene.classList.contains('is-note-open'));
+});
+newJailNoteClose.addEventListener('click',()=>{
+ setNewJailNoteOpen(false);
+ newJailNoteToggle.focus({preventScroll:true});
+});
+const animateNewJailNoteChange=(change,direction,focusTarget)=>{
+ if(newJailNotePageAnimation) return;
+ if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+  change();
+  renderNewPrisonerNote();
+  focusTarget.focus({preventScroll:true});
+  return;
+ }
+ const startFrames=[
+  {transform:'perspective(900px) rotateY(0deg)',opacity:1},
+  {transform:`perspective(900px) rotateY(${direction*-80}deg)`,opacity:.25}
+ ];
+ newJailNoteFlip.hidden=false;
+ const sheetStart=newJailNoteFlip.animate(startFrames,{duration:220,easing:'ease-in',fill:'forwards'});
+ const start=newJailNoteWriting.animate(startFrames,{duration:220,easing:'ease-in',fill:'forwards'});
+ newJailNotePageAnimation=start;
+ newJailNotePrevious.disabled=true;
+ newJailNoteNext.disabled=true;
+ start.onfinish=()=>{
+  change();
+  renderNewPrisonerNote();
+  const endFrames=[
+   {transform:`perspective(900px) rotateY(${direction*80}deg)`,opacity:.25},
+   {transform:'perspective(900px) rotateY(0deg)',opacity:1}
+  ];
+  const sheetEnd=newJailNoteFlip.animate(endFrames,{duration:220,easing:'ease-out'});
+  const end=newJailNoteWriting.animate(endFrames,{duration:220,easing:'ease-out'});
+  newJailNotePageAnimation=end;
+  start.cancel();
+  sheetStart.cancel();
+  end.onfinish=()=>{
+   newJailNotePageAnimation=null;
+   newJailNoteFlip.hidden=true;
+   sheetEnd.cancel();
+   renderNewPrisonerNote();
+   focusTarget.focus({preventScroll:true});
+  };
+ };
+};
+const turnNewJailNotePage=direction=>{
+ if(newJailNoteTab!=='info') return;
+ const target=newJailNoteInfoIndex+direction;
+ if(target<0||target>=newPrisoners.length) return;
+ animateNewJailNoteChange(()=>{
+  newJailNoteInfoIndex=target;
+ },direction,direction>0?newJailNotePrevious:newJailNoteNext);
+};
+newJailNotePrevious.addEventListener('click',()=>turnNewJailNotePage(-1));
+newJailNoteNext.addEventListener('click',()=>turnNewJailNotePage(1));
+newJailNoteTabs.forEach((tab,index)=>tab.addEventListener('click',()=>{
+ if(tab.dataset.noteTab===newJailNoteTab) return;
+ const currentIndex=newJailNoteTabs.findIndex(item=>item.dataset.noteTab===newJailNoteTab);
+ animateNewJailNoteChange(()=>{newJailNoteTab=tab.dataset.noteTab;},index>currentIndex?1:-1,tab);
+}));
+newJailMarkTools.forEach(tool=>{
+ tool.addEventListener('pointerdown',event=>{
+  if(event.button!==0||newJailNotePageAnimation) return;
+  newJailMarkDrag={id:event.pointerId,mark:tool.dataset.mark,startX:event.clientX,startY:event.clientY,moved:false};
+  newJailMarkGhost.replaceChildren(tool.firstElementChild.cloneNode(true));
+  newJailMarkGhost.classList.toggle('is-touch',event.pointerType==='touch');
+  tool.setPointerCapture(event.pointerId);
+  event.preventDefault();
+ });
+ tool.addEventListener('pointermove',event=>{
+  if(!newJailMarkDrag||newJailMarkDrag.id!==event.pointerId) return;
+  if(Math.hypot(event.clientX-newJailMarkDrag.startX,event.clientY-newJailMarkDrag.startY)>4) newJailMarkDrag.moved=true;
+  if(!newJailMarkDrag.moved) return;
+  tool.classList.add('is-dragging');
+  const note=newJailNote.getBoundingClientRect();
+  newJailMarkGhost.style.left=`${event.clientX-note.left}px`;
+  newJailMarkGhost.style.top=`${event.clientY-note.top}px`;
+  newJailMarkGhost.hidden=false;
+ });
+ tool.addEventListener('pointerup',event=>{
+  if(!newJailMarkDrag||newJailMarkDrag.id!==event.pointerId) return;
+  const drag=newJailMarkDrag;
+  newJailMarkDrag=null;
+  newJailMarkGhost.hidden=true;
+  tool.classList.remove('is-dragging');
+  if(drag.moved){
+   const target=newJailSuspects.find(button=>{
+    const rect=button.getBoundingClientRect();
+    return event.clientX>=rect.left&&event.clientX<=rect.right&&event.clientY>=rect.top&&event.clientY<=rect.bottom;
+   });
+   if(target) applyNewSuspectMark(Number(target.dataset.prisonerIndex),drag.mark);
+  }else{
+   selectNewJailMark(drag.mark);
+  }
+ });
+ tool.addEventListener('pointercancel',()=>{
+  newJailMarkDrag=null;
+  newJailMarkGhost.hidden=true;
+  tool.classList.remove('is-dragging');
+ });
+ tool.addEventListener('click',event=>{
+  if(event.detail!==0) return;
+  selectNewJailMark(tool.dataset.mark);
+ });
+});
+newJailSuspects.forEach(button=>button.addEventListener('click',()=>{
+ const index=Number(button.dataset.prisonerIndex);
+ if(newSelectedMark){
+  applyNewSuspectMark(index,newSelectedMark);
+  return;
+ }
+ newAccusedIndex=index;
+ button.classList.add('is-accused');
+ newAccuseText.textContent='이 친구를 진짜 도둑으로 선택하시겠습니까?';
+ newAccuseActions.hidden=false;
+ newAccuseRetry.hidden=true;
+ newAccuseCelebration.hidden=true;
+ newAccuseGoods.hidden=true;
+ newAccuseDialog.classList.remove('is-success');
+ newAccuseDialog.showModal();
+ newAccuseCancel.focus();
+}));
+newAccuseCancel.addEventListener('click',()=>newAccuseDialog.close());
+newAccuseRetry.addEventListener('click',()=>newAccuseDialog.close());
+newAccuseConfirm.addEventListener('click',()=>{
+ if(newAccusedIndex===null) return;
+ newAccuseActions.hidden=true;
+ if(newPrisoners[newAccusedIndex].animal==='개'){
+  newAccuseText.textContent='진짜 도둑을 찾았습니다! 잃어버렸던 물건들을 찾았어요!';
+  newAccuseDialog.classList.add('is-success');
+  newAccuseCelebration.hidden=false;
+  newAccuseGoods.hidden=false;
+  newAccuseGoods.focus();
+ }else{
+  newAccuseText.textContent='이 친구가 아닌 것 같다..';
+  newAccuseRetry.hidden=false;
+  newAccuseRetry.focus();
+ }
+});
+newAccuseGoods.addEventListener('click',()=>{
+ newAccuseDialog.close();
+ navigateHome('christmas',homeScreen.dataset.character||'rabbit');
+});
+newAccuseDialog.addEventListener('keydown',event=>{
+ if(event.key!=='Escape') return;
+ event.preventDefault();
+ event.stopPropagation();
+ newAccuseDialog.close();
+});
+newAccuseDialog.addEventListener('close',()=>{
+ newJailSuspects.forEach(button=>button.classList.remove('is-accused'));
+ newAccusedIndex=null;
+});
+renderNewSuspectMarks();
+newJailNote.addEventListener('keydown',event=>{
+ if(event.target!==newJailNoteToggle||newJailNoteTab!=='dialogue'||!newJailScene.classList.contains('is-note-open')||newJailNoteDialogue.scrollHeight<=newJailNoteDialogue.clientHeight) return;
+ const scrollAmounts={ArrowDown:40,ArrowUp:-40,PageDown:newJailNoteDialogue.clientHeight,PageUp:-newJailNoteDialogue.clientHeight};
+ if(event.key in scrollAmounts){
+  event.preventDefault();
+  newJailNoteDialogue.scrollTop+=scrollAmounts[event.key];
+ }
+});
+newJailScene.addEventListener('keydown',event=>{
+ if(event.key==='Escape'&&newJailScene.classList.contains('is-note-open')){
+  setNewJailNoteOpen(false);
+  newJailNoteToggle.focus({preventScroll:true});
+ }
+});
+const enterNewInterrogation=()=>{
+ window.clearTimeout(newSequenceTimer);
+ newSequenceTimer=0;
+ newCaseStage.hidden=true;
+ newJailScene.hidden=true;
+ newInterrogationScene.hidden=false;
+ newInterrogationQuestStatus.hidden=true;
+ homeScreen.classList.add('is-jail-scene');
+ if(newInterrogationIntroDone){
+  newInterrogationMode='idle';
+  newEvidenceUnlocked=false;
+ }
+ renderNewInterrogation();
+ (newInterrogationIntroDone?newInterrogationTiger:newInterrogationNext).focus();
+};
+newInterrogationButton.addEventListener('click',()=>{
+ if(!newInterrogationButton.hidden) enterNewInterrogation();
+});
+const enterNewJail=()=>{
+ const isReturning=newJailScene.classList.contains('has-prisoner-controls');
+ newInterrogationScene.hidden=true;
  newCaseStage.hidden=true;
  newJailScene.hidden=false;
+ homeScreen.classList.add('is-jail-scene');
+ if(isReturning){
+  showNewPrisoner(newPrisonerIndex);
+  newJailedDuck.focus({preventScroll:true});
+  return;
+ }
  newJailScene.classList.remove('is-entering','has-prisoner-controls');
  newJailDialog.hidden=true;
  void newJailScene.offsetWidth;
@@ -2084,10 +3098,208 @@ newVisitButton.addEventListener('click',()=>{
   newJailConfirm.focus();
   newSequenceTimer=0;
  },2450);
+};
+newInterrogationVisit.addEventListener('click',()=>{
+ newInterrogationIntroDone=true;
+ enterNewJail();
 });
-function navigateHome(view,characterId='rabbit'){
+newReturnVisit.addEventListener('click',enterNewJail);
+newVisitButton.addEventListener('click',()=>{
+ if(newVisitButton.hidden||newVisitButton.disabled) return;
+ cancelCaseFlip();
+ newVisitButton.disabled=true;
+ newCaseStatus.hidden=true;
+ newCaseStage.classList.add('is-exiting');
+ if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) enterNewInterrogation();
+});
+const christmasCollection=pageViews.christmas;
+const christmasProductName=document.querySelector('#christmasProductName');
+const christmasSlots=Array.from(christmasCollection.querySelectorAll('.christmas-product-slot'));
+const christmasCanvas=christmasCollection.querySelector('.christmas-lights');
+const christmasContext=christmasCanvas.getContext('2d');
+const christmasReducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
+const christmasDust=Array.from({length:110},()=>({
+ x:Math.random(),
+ y:Math.random(),
+ radius:.45+Math.random()*.9,
+ opacity:.16+Math.random()*.2,
+ phase:Math.random()*Math.PI*2,
+ speed:3+Math.random()*5,
+ drift:5+Math.random()*12
+}));
+let activeChristmasSlot=null;
+let christmasTarget=null;
+let christmasLights=null;
+let christmasLightFrame=null;
+let christmasLastFrame=null;
+let christmasFloorLight=0;
+function requestChristmasLights(){
+ if(christmasLightFrame===null&&!christmasCollection.hidden&&document.visibilityState==='visible'){
+  christmasLightFrame=requestAnimationFrame(drawChristmasLights);
+ }
+}
+function drawChristmasLights(timestamp){
+ christmasLightFrame=null;
+ if(christmasCollection.hidden||document.visibilityState!=='visible'){
+  christmasLastFrame=null;
+  return;
+ }
+ const width=christmasCollection.clientWidth;
+ const height=christmasCollection.clientHeight;
+ const pixelRatio=Math.min(window.devicePixelRatio||1,1.5);
+ const canvasWidth=Math.round(width*pixelRatio);
+ const canvasHeight=Math.round(height*pixelRatio);
+ if(christmasCanvas.width!==canvasWidth||christmasCanvas.height!==canvasHeight){
+  christmasCanvas.width=canvasWidth;
+  christmasCanvas.height=canvasHeight;
+ }
+ christmasContext.setTransform(pixelRatio,0,0,pixelRatio,0,0);
+ christmasContext.clearRect(0,0,width,height);
+ christmasContext.globalCompositeOperation='source-over';
+ const elapsed=christmasLastFrame===null?0:Math.min((timestamp-christmasLastFrame)/1000,.1);
+ const floorAmount=christmasReducedMotion.matches?1:1-Math.exp(-elapsed/.55);
+ christmasFloorLight+=((christmasTarget?1:0)-christmasFloorLight)*floorAmount;
+ const darkness=christmasContext.createLinearGradient(0,height*.55,0,height);
+ darkness.addColorStop(0,'rgba(4, 4, 7, .76)');
+ darkness.addColorStop(1,`rgba(${4+43*christmasFloorLight}, ${4+26*christmasFloorLight}, ${7+19*christmasFloorLight}, ${.76-.28*christmasFloorLight})`);
+ christmasContext.fillStyle=darkness;
+ christmasContext.fillRect(0,0,width,height);
+ const time=christmasReducedMotion.matches?0:timestamp/1000;
+ const radius=Math.max(85,Math.min(width*.13,175));
+ const offsets=[[-30,-20],[30,20],[0,-35]];
+ const targets=offsets.map(([offsetX,offsetY],index)=>{
+  if(christmasTarget) return {x:christmasTarget.x+offsetX,y:christmasTarget.y+offsetY,r:christmasTarget.radius};
+  const phase=index*2.15;
+  return {
+   x:width*(.5+.4*Math.sin(time*(2*Math.PI/(38+index*7))+phase)),
+   y:height*(.5+.38*Math.cos(time*(2*Math.PI/(45+index*5))+phase)),
+   r:radius
+  };
+ });
+ if(!christmasLights) christmasLights=targets.map(target=>({...target}));
+ const amount=christmasReducedMotion.matches?1:1-Math.exp(-elapsed/(christmasTarget ? .075 : .6));
+ christmasLastFrame=timestamp;
+ christmasLights.forEach((light,index)=>{
+  const target=targets[index];
+  light.x+=(target.x-light.x)*amount;
+  light.y+=(target.y-light.y)*amount;
+  light.r+=(target.r-light.r)*amount;
+  const mask=christmasContext.createRadialGradient(light.x,light.y,0,light.x,light.y,light.r);
+  mask.addColorStop(0,'rgba(0,0,0,.98)');
+  mask.addColorStop(.68,'rgba(0,0,0,.94)');
+  mask.addColorStop(1,'rgba(0,0,0,0)');
+  christmasContext.globalCompositeOperation='destination-out';
+  christmasContext.fillStyle=mask;
+  christmasContext.fillRect(light.x-light.r,light.y-light.r,light.r*2,light.r*2);
+ });
+ christmasContext.globalCompositeOperation='source-over';
+ christmasDust.forEach(dust=>{
+  const x=dust.x*width+Math.sin(dust.phase+time*.22)*dust.drift;
+  const y=((dust.y*height-time*dust.speed)%height+height)%height;
+  const illumination=Math.max(...christmasLights.map(light=>{
+   const distance=Math.hypot(x-light.x,y-light.y)/light.r;
+   return Math.max(0,Math.min(1,(1-distance)/.35));
+  }));
+  if(illumination===0) return;
+  christmasContext.fillStyle=`rgba(240, 228, 208, ${dust.opacity*illumination})`;
+  christmasContext.beginPath();
+  christmasContext.arc(x,y,dust.radius,0,Math.PI*2);
+  christmasContext.fill();
+ });
+ if(!christmasReducedMotion.matches) requestChristmasLights();
+}
+function clearChristmasSpotlight(){
+ christmasCollection.classList.remove('is-spotlit');
+ christmasSlots.forEach(slot=>{
+  slot.classList.remove('is-active');
+  slot.querySelector('button').setAttribute('aria-pressed','false');
+ });
+ activeChristmasSlot=null;
+ christmasTarget=null;
+ requestChristmasLights();
+}
+function spotlightChristmasProduct(slot){
+ const stageRect=christmasCollection.getBoundingClientRect();
+ const slotRect=slot.getBoundingClientRect();
+ const mobile=window.matchMedia('(max-width: 700px)').matches;
+ const centerX=slotRect.left-stageRect.left+slotRect.width/2;
+ const centerY=slotRect.top-stageRect.top+slotRect.height/2;
+ const targetX=mobile?centerX:stageRect.width/2;
+ const targetY=mobile?centerY:centerY-Math.min(35,stageRect.height*.04);
+ const scale=mobile?1.06:Math.min(1.95,stageRect.width*.36/slotRect.width,stageRect.height*.48/slotRect.height);
+ christmasSlots.forEach(item=>{
+  const active=item===slot;
+  item.classList.toggle('is-active',active);
+  item.querySelector('button').setAttribute('aria-pressed',String(active));
+ });
+ slot.style.setProperty('--shift-x',`${targetX-centerX}px`);
+ slot.style.setProperty('--shift-y',`${targetY-centerY}px`);
+ slot.style.setProperty('--product-scale',scale);
+ christmasCollection.style.setProperty('--spot-x',`${targetX}px`);
+ christmasCollection.style.setProperty('--spot-y',`${targetY}px`);
+ christmasCollection.style.setProperty('--name-y',`${targetY+slotRect.height*scale/2+16}px`);
+ christmasTarget={x:targetX,y:targetY,radius:Math.max(85,slotRect.width*scale*.72)};
+ christmasProductName.textContent=slot.querySelector('button').dataset.name;
+ activeChristmasSlot=slot;
+ christmasCollection.classList.add('is-spotlit');
+ requestChristmasLights();
+}
+christmasSlots.forEach(slot=>{
+ const button=slot.querySelector('button');
+ button.addEventListener('focus',()=>{
+  if(button.matches(':focus-visible')||window.matchMedia('(hover: none)').matches) spotlightChristmasProduct(slot);
+ });
+ button.addEventListener('blur',()=>{
+  if(activeChristmasSlot===slot&&!slot.matches(':hover')) clearChristmasSpotlight();
+ });
+ button.addEventListener('click',()=>spotlightChristmasProduct(slot));
+});
+christmasCollection.addEventListener('pointermove',event=>{
+ if(event.pointerType==='touch') return;
+ const containsPoint=rect=>event.clientX>=rect.left&&event.clientX<=rect.right&&event.clientY>=rect.top&&event.clientY<=rect.bottom;
+ const hovered=christmasSlots.find(slot=>containsPoint(slot.getBoundingClientRect()));
+ if(hovered){
+  if(activeChristmasSlot!==hovered) spotlightChristmasProduct(hovered);
+ }else if(activeChristmasSlot&&!containsPoint(activeChristmasSlot.querySelector('button').getBoundingClientRect())){
+  const focused=christmasSlots.find(slot=>slot.querySelector('button:focus-visible'));
+  if(focused) spotlightChristmasProduct(focused);
+  else clearChristmasSpotlight();
+ }
+});
+christmasCollection.addEventListener('pointerleave',event=>{
+ if(event.pointerType==='touch') return;
+ const focused=christmasSlots.find(slot=>slot.querySelector('button:focus-visible'));
+ if(focused) spotlightChristmasProduct(focused);
+ else clearChristmasSpotlight();
+});
+christmasCollection.addEventListener('pointerdown',event=>{
+ if(!event.target.closest('.christmas-product-slot')) clearChristmasSpotlight();
+});
+christmasCollection.addEventListener('keydown',event=>{
+ if(event.key!=='Escape') return;
+ clearChristmasSpotlight();
+ if(document.activeElement instanceof HTMLElement) document.activeElement.blur();
+});
+window.addEventListener('resize',()=>{
+ if(activeChristmasSlot) spotlightChristmasProduct(activeChristmasSlot);
+ requestChristmasLights();
+});
+document.addEventListener('visibilitychange',requestChristmasLights);
+christmasReducedMotion.addEventListener('change',requestChristmasLights);
+function navigateHome(view,characterId='rabbit',updateHistory=true){
+ if(updateHistory){
+  const currentRoute=window.history.state?.bokjakView;
+  if(currentRoute?.view!==view||currentRoute?.characterId!==characterId){
+   const currentState=window.history.state;
+   window.history.pushState({
+    ...(currentState&&typeof currentState==='object'?currentState:{}),
+    bokjakView:{view,characterId}
+   },'');
+  }
+ }
  resetNewExperience();
- if(view==='rabbit') showCharacter(characterId);
+ clearChristmasSpotlight();
+ if(view==='rabbit'||view==='goods') showCharacter(characterId);
  const isBestDestination=view==='best';
  const activeView=view;
  if(view==='goods-detail'){
@@ -2102,6 +3314,8 @@ function navigateHome(view,characterId='rabbit'){
  pageViews.characters.hidden=!showsCharacterPage;
  pageViews.rabbit.hidden=!['rabbit','goods'].includes(activeView);
  pageViews.goods.hidden=!['rabbit','goods'].includes(activeView);
+ pageViews.christmas.hidden=activeView!=='christmas';
+ requestChristmasLights();
  pageViews.detail.hidden=activeView!=='goods-detail';
  pageViews.wishlist.hidden=activeView!=='wishlist';
  pageViews.cart.hidden=activeView!=='cart';
@@ -2111,7 +3325,7 @@ function navigateHome(view,characterId='rabbit'){
  const comingTitle=document.querySelector('.coming-view h1');
  comingTitle.textContent={home:'BEST 제일 잘 나가요',characters:'BEST 제일 잘 나가요',best:'BEST 제일 잘 나가요',new:'이걸 어쩌죠?'}[activeView]||'';
  document.querySelectorAll('.home-menu a[data-view-link]').forEach(link=>{
-  const active=link.dataset.viewLink===(isBestDestination?'best':activeView);
+  const active=link.dataset.viewLink===(isBestDestination?'best':activeView==='christmas'?'new':activeView);
   link.classList.toggle('active',active);
   if(active) link.setAttribute('aria-current','page');
   else link.removeAttribute('aria-current');
@@ -2142,6 +3356,14 @@ function navigateHome(view,characterId='rabbit'){
   homeScreen.scrollTo({top:0,behavior:'auto'});
  }
 }
+window.addEventListener('popstate',event=>{
+ const route=event.state?.bokjakView;
+ if(route&&typeof route.view==='string'){
+  navigateHome(route.view,route.characterId||'rabbit',false);
+ }else{
+  navigateHome('home','rabbit',false);
+ }
+});
 homeScreen.addEventListener('scroll',()=>{
  if(!['home','characters','best'].includes(homeScreen.dataset.view)) return;
  const charactersTop=pageViews.characters.getBoundingClientRect().top;
