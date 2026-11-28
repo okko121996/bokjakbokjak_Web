@@ -1996,8 +1996,7 @@ const newEvidencePanel=document.querySelector('#newEvidencePanel');
 const newEvidenceClose=document.querySelector('#newEvidenceClose');
 const newEvidenceFur=document.querySelector('#newEvidenceFur');
 const newEvidenceBag=document.querySelector('#newEvidenceBag');
-const newEvidenceStatus=document.querySelector('#newEvidenceStatus');
-const newEvidenceFlight=document.querySelector('#newEvidenceFlight');
+const newEvidenceHint=document.querySelector('#newEvidenceHint');
 const newEvidencePhotosGroup=document.querySelector('#newEvidencePhotos');
 const newEvidenceNext=document.querySelector('#newEvidenceNext');
 const newEvidenceMagnifier=document.querySelector('#newEvidenceMagnifier');
@@ -2039,13 +2038,15 @@ const newJailNotePrevious=document.querySelector('#newJailNotePrevious');
 const newJailNoteNext=document.querySelector('#newJailNoteNext');
 const newJailNotePage=document.querySelector('#newJailNotePage');
 const newJailBundle=document.querySelector('#newJailBundle');
-const newJailDonut=document.querySelector('#newJailDonut');
+const newInventoryWrappers=[...document.querySelectorAll('.new-inventory')];
 const newJailQuestStatus=document.querySelector('#newJailQuestStatus');
 const newJailObjective=document.querySelector('#newJailObjective');
 const newNoteTutorial=document.querySelector('#newNoteTutorial');
 const newNoteTutorialHighlight=document.querySelector('#newNoteTutorialHighlight');
 const newNoteTutorialText=document.querySelector('#newNoteTutorialText');
 const newNoteTutorialNext=document.querySelector('#newNoteTutorialNext');
+const newSuspectPrompt=document.querySelector('#newSuspectPrompt');
+const newSuspectPromptConfirm=document.querySelector('#newSuspectPromptConfirm');
 const newAccuseDialog=document.querySelector('#newAccuseDialog');
 const newAccuseText=document.querySelector('#newAccuseText');
 const newAccuseActions=document.querySelector('#newAccuseActions');
@@ -2118,7 +2119,8 @@ let newQuestStage='not-started';
 const newSnakeClue='범인은 수감번호 뒷자리가 2000 이상이다.';
 let newEvidenceFlipping=false;
 let newEvidenceMagnifierDrag=null;
-let newJailDonutDrag=null;
+let newInventoryDrag=null;
+let newAcquisition=null;
 const renderNewEvidencePhotos=()=>{
  newEvidencePhotoOrder.forEach((photo,index)=>{
   const active=index===0;
@@ -2133,6 +2135,9 @@ const renderNewEvidencePhotos=()=>{
   turn.tabIndex=active?0:-1;
  });
  newEvidenceFur.hidden=newEvidenceFound||!newEvidencePhotoOrder[0].contains(newEvidenceFur);
+ newEvidenceHint.textContent=!newEvidenceFur.hidden
+  ?'사진 아래쪽에 수상한 털이 있어요. 돋보기로 살펴보세요.'
+  :'사진을 넘기며 돋보기로 단서를 살펴보세요.';
 };
 const getNewEvidenceMagnifierGeometry=()=>{
  const photo=newEvidencePhotoOrder[0];
@@ -2169,16 +2174,17 @@ const finishNewEvidenceFlip=()=>{
 const renderNewQuestObjectives=()=>{
  const objectives={
   'find-donut':'퀘스트: 도넛을 찾아 숭민이에게 가져다주자.',
-  'has-donut':'퀘스트: 도넛을 숭민이에게 끌어다 주자.',
+  'has-donut':'퀘스트: 가방에서 도넛을 꺼내 숭민이에게 끌어다 주자.',
   'donut-delivered':'퀘스트: 숭민이에게 사탕을 받자.',
-  'has-candy':'퀘스트: 사탕을 낼름이에게 가져다주자.'
+  'has-candy':'퀘스트: 가방에서 사탕을 꺼내 낼름이에게 끌어다 주자.',
+  'candy-delivered':'퀘스트: 낼름이의 이야기를 들어보자.'
  };
  const objective=objectives[newQuestStage];
  newJailObjective.hidden=!objective;
- newJailDonut.hidden=newQuestStage!=='has-donut';
  newInterrogationObjective.hidden=newInterrogationMode==='evidence'||newQuestStage!=='find-donut';
  newJailObjective.textContent=objective||'';
  newInterrogationObjective.textContent=objective||'';
+ renderNewInventories();
 };
 const renderNewInterrogation=()=>{
  const isIntro=newInterrogationMode==='intro';
@@ -2189,7 +2195,7 @@ const renderNewInterrogation=()=>{
  newInterrogationDialogue.hidden=newInterrogationMode==='idle'||isEvidence;
  newInterrogationTiger.disabled=!newInterrogationIntroDone;
  newInterrogationActions.hidden=isIntro||isEvidence;
- newInterrogationDonut.hidden=isEvidence||newQuestStage!=='find-donut';
+ newInterrogationDonut.hidden=isEvidence;
  newShowEvidence.hidden=!newEvidenceUnlocked;
  newInterrogationNext.hidden=!isIntro||isLast;
  newInterrogationVisit.hidden=!isLast;
@@ -2261,6 +2267,7 @@ let newJailMarkDrag=null;
 let newNoteTutorialSeen=false;
 let newNoteTutorialStep=0;
 let newNoteTutorialTimer=0;
+let newSuspectSelectionPromptSeen=false;
 let newAccusedIndex=null;
 const renderNewSuspectMarks=()=>{
  newJailSuspects.forEach((button,index)=>{
@@ -2269,7 +2276,7 @@ const renderNewSuspectMarks=()=>{
   image.hidden=!mark;
   if(mark) image.src=newMarkImages[mark];
   button.classList.toggle('is-excluded',mark==='x');
-  button.setAttribute('aria-label',`${newPrisoners[index].name}: ${mark==='x'?'엑스 표시':mark==='triangle'?'세모 표시':'표시 없음'}, 진짜 도둑 선택`);
+  button.setAttribute('aria-label',`${newPrisoners[index].name}: ${mark==='x'?'엑스 표시':mark==='triangle'?'세모 표시':'표시 없음'}${newQuestStage==='clue'?', 진짜 도둑 선택':''}`);
  });
  newJailMarkTools.forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.mark===newSelectedMark)));
 };
@@ -2307,9 +2314,9 @@ const renderNewPrisonerNote=()=>{
  newJailNotePrevious.disabled=newJailNoteInfoIndex===0||!!newJailNotePageAnimation;
  newJailNoteNext.disabled=newJailNoteInfoIndex===newPrisoners.length-1||!!newJailNotePageAnimation;
 };
-const recordNewPrisonerDialogue=(text,originalIndex,shouldRecord)=>{
+const recordNewPrisonerDialogue=(text,originalIndex)=>{
  if(originalIndex!==null) newPrisonerNotes[newPrisonerIndex].add(originalIndex);
- if(shouldRecord&&!newPrisonerDialogueHistory.some(entry=>entry.prisonerIndex===newPrisonerIndex&&entry.text===text)){
+ if(!newPrisonerDialogueHistory.some(entry=>entry.prisonerIndex===newPrisonerIndex&&entry.text===text)){
   newPrisonerDialogueHistory.push({prisonerIndex:newPrisonerIndex,text});
  }
  renderNewPrisonerNote();
@@ -2320,15 +2327,17 @@ const showNewPrisonerDialogueLine=()=>{
  newJailSpeechText.textContent=text;
  newJailSpeechText.classList.toggle('is-clue',text===newSnakeClue);
  const originalIndex=newCurrentDialogueKind==='original'?newPrisonerDialogueIndex:null;
- const shouldRecord=originalIndex!==null||(newCurrentDialogueKind==='snake-clue'&&newPrisonerDialogueIndex===1);
- recordNewPrisonerDialogue(text,originalIndex,shouldRecord);
+ recordNewPrisonerDialogue(text,originalIndex);
  if(newCurrentDialogueKind==='monkey-request'&&newPrisonerDialogueIndex===1&&newQuestStage==='not-started'){
   newQuestStage='find-donut';
  }
  if(newCurrentDialogueKind==='monkey-reward'&&newPrisonerDialogueIndex===1&&newQuestStage==='donut-delivered'){
   newQuestStage='has-candy';
-  newJailQuestStatus.textContent='딸기사탕을 얻었다! 낼름이에게 가져다주자.';
-  newJailQuestStatus.hidden=false;
+  showNewItemAcquisition(newJailScene,newJailedDuck,newJailBundle,'NEW컨셉/딸기사탕.png','딸기사탕을 얻었다!');
+ }
+ if(text===newSnakeClue){
+  newQuestStage='clue';
+  renderNewSuspectMarks();
  }
  renderNewQuestObjectives();
  newJailSpeech.hidden=false;
@@ -2343,15 +2352,14 @@ const startNewPrisonerDialogue=()=>{
   if(newQuestStage==='donut-delivered'){
    newCurrentDialogueKind='monkey-reward';
    newCurrentDialogue=['고마워! 이 사탕을 줄게.','(모자에 숨겨놨던 사탕을 준다.)'];
-  }else if(newQuestStage==='has-candy'||newQuestStage==='clue'){
+  }else if(newQuestStage==='has-candy'||newQuestStage==='candy-delivered'||newQuestStage==='clue'){
    newCurrentDialogueKind='monkey-complete';
    newCurrentDialogue=['고마워! 이 사탕을 줄게.'];
   }else{
    newCurrentDialogueKind='monkey-request';
    newCurrentDialogue=['뭔가 하고싶은 말이 있는 것 같다.','너 뭔가 먹을거 없냐?\n내가 사탕을 가지고있긴 한데 지금 사탕이 땡기지 않아.\n뭔가 가져다 주면 이 사탕 너한테 줄게.'];
   }
- }else if(newEvidenceFound&&prisoner.animal==='뱀'&&(newQuestStage==='has-candy'||newQuestStage==='clue')){
-  newQuestStage='clue';
+ }else if(newEvidenceFound&&prisoner.animal==='뱀'&&(newQuestStage==='candy-delivered'||newQuestStage==='clue')){
   newCurrentDialogueKind='snake-clue';
   newCurrentDialogue=['(낼름이가 뭔가를 끄적인다.)',newSnakeClue];
  }else if(newEvidenceFound&&prisoner.afterEvidence){
@@ -2361,6 +2369,8 @@ const startNewPrisonerDialogue=()=>{
  showNewPrisonerDialogueLine();
 };
 const showNewPrisoner=index=>{
+ cancelNewInventoryDrag();
+ cancelNewAcquisition();
  newPrisonerIndex=(index+newPrisoners.length)%newPrisoners.length;
  newJailNoteInfoIndex=newPrisonerIndex;
  const prisoner=newPrisoners[newPrisonerIndex];
@@ -2474,10 +2484,8 @@ const resetNewExperience=()=>{
  newEvidenceUnlocked=false;
  newEvidenceFound=false;
  newQuestStage='not-started';
- newJailDonutDrag=null;
- newJailDonut.style.removeProperty('left');
- newJailDonut.style.removeProperty('top');
- newJailDonut.style.removeProperty('bottom');
+ cancelNewInventoryDrag();
+ cancelNewAcquisition();
  newInterrogationQuestStatus.hidden=true;
  newJailQuestStatus.hidden=true;
  newEvidenceFlipping=false;
@@ -2488,15 +2496,13 @@ const resetNewExperience=()=>{
  newEvidenceMagnifier.style.removeProperty('left');
  newEvidenceMagnifier.style.removeProperty('top');
  newEvidenceMagnifier.style.removeProperty('right');
- newEvidenceFlight.getAnimations().forEach(animation=>animation.cancel());
- newEvidenceFlight.hidden=true;
- newEvidenceStatus.hidden=true;
- newEvidenceStatus.textContent='';
+ closeNewInventories();
  renderNewInterrogation();
  newJailScene.hidden=true;
  newJailScene.classList.remove('is-entering','has-prisoner-controls','is-note-open');
  if(newJailNotePageAnimation) newJailNotePageAnimation.cancel();
  newJailNoteFlip.getAnimations().forEach(animation=>animation.cancel());
+ newJailNoteCard.getAnimations().forEach(animation=>animation.cancel());
  newJailNoteFlip.hidden=true;
  newJailNotePageAnimation=null;
  newJailNoteInfoIndex=0;
@@ -2509,6 +2515,8 @@ const resetNewExperience=()=>{
  newNoteTutorial.hidden=true;
  newNoteTutorialSeen=false;
  newNoteTutorialStep=0;
+ newSuspectSelectionPromptSeen=false;
+ if(newSuspectPrompt.open) newSuspectPrompt.close();
  if(newAccuseDialog.open) newAccuseDialog.close();
  newAccusedIndex=null;
  newJailSuspects.forEach(button=>button.classList.remove('is-accused'));
@@ -2597,8 +2605,8 @@ newInterrogationAnswer.addEventListener('click',()=>{
  newInterrogationHintNext.focus();
 });
 const showNewEvidence=()=>{
+ cancelNewAcquisition();
  newInterrogationMode='evidence';
- newEvidenceStatus.hidden=true;
  renderNewInterrogation();
  const panel=newEvidencePanel.getBoundingClientRect();
  const lens=newEvidenceMagnifier.getBoundingClientRect();
@@ -2615,14 +2623,20 @@ newShowEvidence.addEventListener('click',()=>{
  showNewEvidence();
 });
 newInterrogationDonut.addEventListener('click',()=>{
- if(newQuestStage!=='find-donut') return;
+ if(newQuestStage!=='find-donut'){
+  newInterrogationQuestStatus.textContent=newQuestStage==='not-started'
+   ?'쓰레기통에 특별한 것은 없어 보인다.'
+   :'쓰레기통은 이제 비어 있다.';
+  newInterrogationQuestStatus.hidden=false;
+  return;
+ }
  newQuestStage='has-donut';
  renderNewInterrogation();
- newInterrogationQuestStatus.textContent='도넛을 얻었다! 숭민이에게 가져다주자.';
- newInterrogationQuestStatus.hidden=false;
- newReturnVisit.focus({preventScroll:true});
+ newInterrogationQuestStatus.hidden=true;
+ showNewItemAcquisition(newInterrogationScene,newInterrogationDonut,newEvidenceBag,'NEW컨셉/도넛.png','도넛을 얻었다!',false,true);
 });
 newEvidenceClose.addEventListener('click',()=>{
+ cancelNewAcquisition();
  finishNewEvidenceFlip();
  newInterrogationMode='idle';
  renderNewInterrogation();
@@ -2729,95 +2743,201 @@ window.addEventListener('resize',()=>{
 });
 const getNewQuestInventory=()=>{
  const items=[];
- if(newEvidenceFound) items.push('누군가의 털');
- if(newQuestStage==='has-donut') items.push('도넛');
- if(newQuestStage==='has-candy') items.push('딸기사탕');
- return items.length?`가방에 ${items.join(', ')}이 들어 있어요.`:'가방이 비어 있어요.';
+ if(newEvidenceFound) items.push({id:'fur',name:'수상한 털',image:'NEW컨셉/멍석이털.png'});
+ if(newQuestStage==='has-donut') items.push({id:'donut',name:'도넛',image:'NEW컨셉/도넛.png'});
+ if(newQuestStage==='has-candy') items.push({id:'candy',name:'딸기사탕',image:'NEW컨셉/딸기사탕.png'});
+ return items;
 };
-newEvidenceBag.addEventListener('click',()=>{
- newEvidenceStatus.textContent=getNewQuestInventory();
- newEvidenceStatus.hidden=false;
+function renderNewInventories(){
+ const items=getNewQuestInventory();
+ newInventoryWrappers.forEach(wrapper=>{
+  const list=wrapper.querySelector('.new-inventory-items');
+  list.replaceChildren(...items.map(item=>{
+   const entry=document.createElement('li');
+   const image=document.createElement('img');
+   image.src=asset(item.image);
+   image.alt='';
+   const name=document.createElement('span');
+   name.textContent=item.name;
+   if(wrapper.classList.contains('new-jail-inventory')&&item.id!=='fur'){
+    const itemButton=document.createElement('button');
+    itemButton.type='button';
+    itemButton.className='new-inventory-item';
+    itemButton.dataset.item=item.id;
+    itemButton.setAttribute('aria-label',`${item.name}을 ${item.id==='donut'?'숭민이':'낼름이'}에게 끌거나 클릭해서 주기`);
+    itemButton.append(image,name);
+    entry.append(itemButton);
+   }else{
+    entry.append(image,name);
+   }
+   return entry;
+  }));
+  wrapper.querySelector('.new-inventory-empty').hidden=items.length>0;
+ });
+}
+function setNewInventoryOpen(wrapper,isOpen){
+ if(!isOpen&&newInventoryDrag?.wrapper===wrapper) cancelNewInventoryDrag();
+ const button=wrapper.querySelector('.new-inventory-toggle');
+ const panel=wrapper.querySelector('.new-inventory-panel');
+ wrapper.classList.toggle('is-open',isOpen);
+ button.setAttribute('aria-expanded',String(isOpen));
+ button.setAttribute('aria-label',isOpen?'가방 닫기':'가방 열기');
+ panel.setAttribute('aria-hidden',String(!isOpen));
+ if(isOpen) renderNewInventories();
+}
+function closeNewInventories(){
+ newInventoryWrappers.forEach(wrapper=>setNewInventoryOpen(wrapper,false));
+}
+newInventoryWrappers.forEach(wrapper=>{
+ const button=wrapper.querySelector('.new-inventory-toggle');
+ button.addEventListener('click',()=>setNewInventoryOpen(wrapper,!wrapper.classList.contains('is-open')));
+ wrapper.addEventListener('keydown',event=>{
+  if(event.key!=='Escape'||!wrapper.classList.contains('is-open')) return;
+  event.preventDefault();
+  event.stopPropagation();
+  setNewInventoryOpen(wrapper,false);
+  button.focus({preventScroll:true});
+ });
 });
-newJailBundle.addEventListener('click',()=>{
- newJailQuestStatus.textContent=getNewQuestInventory();
- newJailQuestStatus.hidden=false;
-});
-const resetNewJailDonutPosition=()=>{
- newJailDonut.style.removeProperty('left');
- newJailDonut.style.removeProperty('top');
- newJailDonut.style.removeProperty('bottom');
-};
-const giveNewJailDonut=()=>{
- if(newQuestStage!=='has-donut'||newPrisoners[newPrisonerIndex].animal!=='숭이') return false;
- newQuestStage='donut-delivered';
- resetNewJailDonutPosition();
+function giveNewJailItem(item){
+ const expected=item==='donut'?'숭이':'뱀';
+ const stage=item==='donut'?'has-donut':'has-candy';
+ if(newQuestStage!==stage) return;
+ if(newPrisoners[newPrisonerIndex].animal!==expected){
+  newJailQuestStatus.textContent=item==='donut'?'도넛을 숭민이에게 가져다주세요.':'딸기사탕을 낼름이에게 가져다주세요.';
+  newJailQuestStatus.hidden=false;
+  return;
+ }
+ newQuestStage=item==='donut'?'donut-delivered':'candy-delivered';
  newJailQuestStatus.hidden=true;
  startNewPrisonerDialogue();
- return true;
-};
-newJailDonut.addEventListener('pointerdown',event=>{
- if(event.button!==0) return;
- const item=newJailDonut.getBoundingClientRect();
- const scene=newJailScene.getBoundingClientRect();
- newJailDonutDrag={id:event.pointerId,startX:event.clientX,startY:event.clientY,left:item.left-scene.left,top:item.top-scene.top,moved:false};
- newJailDonut.setPointerCapture(event.pointerId);
+ newJailedDuck.focus({preventScroll:true});
+}
+function cancelNewInventoryDrag(){
+ if(!newInventoryDrag) return;
+ const {wrapper,id,ghost,button}=newInventoryDrag;
+ newInventoryDrag=null;
+ if(wrapper.hasPointerCapture(id)) wrapper.releasePointerCapture(id);
+ button.classList.remove('is-dragging');
+ ghost.remove();
+}
+const newJailInventory=newJailBundle.closest('.new-inventory');
+newJailInventory.addEventListener('pointerdown',event=>{
+ const button=event.target.closest('.new-inventory-item');
+ if(!button||event.button!==0||newInventoryDrag) return;
+ const ghost=document.createElement('img');
+ ghost.className='new-inventory-drag-ghost';
+ ghost.src=button.querySelector('img').src;
+ ghost.alt='';
+ ghost.hidden=true;
+ newJailScene.append(ghost);
+ newInventoryDrag={id:event.pointerId,wrapper:newJailInventory,button,ghost,item:button.dataset.item,startX:event.clientX,startY:event.clientY,moved:false};
+ newJailInventory.setPointerCapture(event.pointerId);
+ button.focus({preventScroll:true});
  event.preventDefault();
 });
-newJailDonut.addEventListener('pointermove',event=>{
- if(!newJailDonutDrag||newJailDonutDrag.id!==event.pointerId) return;
- const drag=newJailDonutDrag;
- const dx=event.clientX-drag.startX;
- const dy=event.clientY-drag.startY;
- if(Math.hypot(dx,dy)>4) drag.moved=true;
+newJailInventory.addEventListener('pointermove',event=>{
+ if(!newInventoryDrag||newInventoryDrag.id!==event.pointerId) return;
+ const drag=newInventoryDrag;
+ if(Math.hypot(event.clientX-drag.startX,event.clientY-drag.startY)>5) drag.moved=true;
  if(!drag.moved) return;
- newJailDonut.style.left=`${drag.left+dx}px`;
- newJailDonut.style.top=`${drag.top+dy}px`;
- newJailDonut.style.bottom='auto';
+ drag.button.classList.add('is-dragging');
+ const scene=newJailScene.getBoundingClientRect();
+ drag.ghost.hidden=false;
+ drag.ghost.style.left=`${event.clientX-scene.left}px`;
+ drag.ghost.style.top=`${event.clientY-scene.top}px`;
 });
-newJailDonut.addEventListener('pointerup',event=>{
- if(!newJailDonutDrag||newJailDonutDrag.id!==event.pointerId) return;
- const drag=newJailDonutDrag;
- newJailDonutDrag=null;
+newJailInventory.addEventListener('pointerup',event=>{
+ if(!newInventoryDrag||newInventoryDrag.id!==event.pointerId) return;
+ const {item,moved}=newInventoryDrag;
  const target=newJailedDuck.getBoundingClientRect();
  const onPrisoner=event.clientX>=target.left&&event.clientX<=target.right&&event.clientY>=target.top&&event.clientY<=target.bottom;
- if(!drag.moved||!onPrisoner||!giveNewJailDonut()) resetNewJailDonutPosition();
-});
-newJailDonut.addEventListener('pointercancel',()=>{
- newJailDonutDrag=null;
- resetNewJailDonutPosition();
-});
-newJailDonut.addEventListener('click',event=>{
- if(event.detail!==0) return;
- if(!giveNewJailDonut()){
-  newJailQuestStatus.textContent='도넛을 숭민이에게 가져다주세요.';
+ cancelNewInventoryDrag();
+ if(!moved||onPrisoner) giveNewJailItem(item);
+ else{
+  newJailQuestStatus.textContent='물건을 캐릭터 위에 놓아주세요.';
   newJailQuestStatus.hidden=false;
  }
 });
+newJailInventory.addEventListener('pointercancel',cancelNewInventoryDrag);
+newJailInventory.addEventListener('click',event=>{
+ const button=event.target.closest('.new-inventory-item');
+ if(button&&event.detail===0) giveNewJailItem(button.dataset.item);
+});
+function cancelNewAcquisition(){
+ if(!newAcquisition) return;
+ const {element,animation,timer}=newAcquisition;
+ newAcquisition=null;
+ if(animation) animation.cancel();
+ window.clearTimeout(timer);
+ element.remove();
+}
+function showNewItemAcquisition(scene,source,bag,imagePath,message,isClue=false,aboveSource=false){
+ cancelNewAcquisition();
+ const sceneRect=scene.getBoundingClientRect();
+ const sourceRect=source.getBoundingClientRect();
+ const bagRect=bag.getBoundingClientRect();
+ const size=Math.min(sceneRect.width*.7,sceneRect.height*.58,isClue?480:300);
+ const startX=sourceRect.left+sourceRect.width/2-sceneRect.left;
+ const startY=sourceRect.top+sourceRect.height/2-sceneRect.top;
+ const endX=bagRect.left+bagRect.width/2-sceneRect.left;
+ const endY=bagRect.top+bagRect.height/2-sceneRect.top;
+ const middleX=aboveSource?Math.min(sceneRect.width-size/2,Math.max(size/2,startX)):sceneRect.width/2;
+ const middleY=aboveSource?Math.max(size/2,sourceRect.top-sceneRect.top-size*.4):sceneRect.height*.43;
+ const overlay=document.createElement('div');
+ overlay.className='new-item-acquisition';
+ overlay.setAttribute('role','status');
+ overlay.setAttribute('aria-live','polite');
+ const image=document.createElement('img');
+ image.src=asset(imagePath);
+ image.alt='';
+ image.style.width=`${size}px`;
+ const sparkles=document.createElement('span');
+ sparkles.className='new-item-acquisition-sparkles';
+ sparkles.setAttribute('aria-hidden','true');
+ sparkles.style.left=`${middleX}px`;
+ sparkles.style.top=`${middleY}px`;
+ sparkles.textContent='✦　✧　✦';
+ const label=document.createElement('div');
+ label.className='new-item-acquisition-label';
+ if(isClue){
+  const badge=document.createElement('strong');
+  badge.textContent='단서';
+  label.append(badge);
+ }
+ const text=document.createElement('span');
+ text.textContent=message;
+ label.append(text);
+ overlay.append(image,sparkles,label);
+ scene.append(overlay);
+ const transform=(x,y,scale)=>`translate(${x-size/2}px, ${y-size/2}px) scale(${scale})`;
+ const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ let animation=null;
+ let timer=0;
+ if(reduced){
+  image.style.transform=transform(middleX,middleY,1);
+  timer=window.setTimeout(cancelNewAcquisition,1800);
+ }else{
+  animation=image.animate([
+   {transform:transform(startX,startY,.15),opacity:0,offset:0},
+   {transform:transform(middleX,middleY,1),opacity:1,offset:.24},
+   {transform:transform(middleX,middleY,1),opacity:1,offset:.68},
+   {transform:transform(endX,endY,.12),opacity:0,offset:1}
+  ],{duration:2400,easing:'ease-in-out',fill:'forwards'});
+  animation.onfinish=cancelNewAcquisition;
+ }
+ newAcquisition={element:overlay,animation,timer};
+}
 newEvidenceFur.addEventListener('click',()=>{
  if(newEvidenceFound) return;
  const furRect=newEvidenceFur.getBoundingClientRect();
- const bagRect=newEvidenceBag.getBoundingClientRect();
- const panelRect=newEvidencePanel.getBoundingClientRect();
  newEvidenceFound=true;
  newEvidenceFur.hidden=true;
  newEvidenceMagnifiedFur.hidden=true;
- newEvidenceStatus.textContent='누군가의 털을 얻었다!';
- newEvidenceStatus.hidden=false;
+ newEvidenceHint.textContent='사진을 넘기며 돋보기로 단서를 살펴보세요.';
+ renderNewInventories();
+ showNewItemAcquisition(newInterrogationScene,{getBoundingClientRect:()=>furRect},newEvidenceBag,'NEW컨셉/멍석이털.png','수상한 털을 얻었다!',true);
  newEvidenceBag.focus({preventScroll:true});
- if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
- const startX=furRect.left+furRect.width/2;
- const startY=furRect.top+furRect.height/2;
- newEvidenceFlight.style.left=`${startX-panelRect.left-36}px`;
- newEvidenceFlight.style.top=`${startY-panelRect.top-36}px`;
- newEvidenceFlight.hidden=false;
- const flight=newEvidenceFlight.animate([
-  {transform:'translate(0, 0) scale(.7)',opacity:1},
-  {transform:`translate(${bagRect.left+bagRect.width/2-startX}px, ${bagRect.top+bagRect.height*.25-startY}px) scale(.25)`,opacity:.2}
- ],{duration:900,easing:'ease-in',fill:'forwards'});
- flight.onfinish=()=>{
-  newEvidenceFlight.hidden=true;
-  flight.cancel();
- };
 });
 const newNoteTutorialSteps=[
  {tab:'info',text:'죄수 정보를 누르면 죄수들의 정보를 알 수 있습니다.'},
@@ -2838,6 +2958,7 @@ const renderNewNoteTutorial=()=>{
 const finishNewNoteTutorial=()=>{
  newNoteTutorial.hidden=true;
  newJailNoteToggle.focus({preventScroll:true});
+ maybeShowNewSuspectPrompt();
 };
 newNoteTutorialNext.addEventListener('click',()=>{
  if(newNoteTutorialStep===newNoteTutorialSteps.length-1){
@@ -2865,6 +2986,7 @@ const setNewJailNoteOpen=isOpen=>{
  newJailNoteToggle.setAttribute('aria-expanded',String(isOpen));
  newJailNoteToggle.setAttribute('aria-label',isOpen?'노트 접기':'노트 펼치기');
  if(!isOpen){
+  if(newSuspectPrompt.open) newSuspectPrompt.close();
   newJailMarkDrag=null;
   newJailMarkGhost.hidden=true;
   newJailMarkTools.forEach(tool=>tool.classList.remove('is-dragging'));
@@ -2885,11 +3007,24 @@ const setNewJailNoteOpen=isOpen=>{
  if(!isOpen&&newJailNotePageAnimation){
   newJailNotePageAnimation.cancel();
   newJailNoteFlip.getAnimations().forEach(animation=>animation.cancel());
+  newJailNoteCard.getAnimations().forEach(animation=>animation.cancel());
   newJailNoteFlip.hidden=true;
   newJailNotePageAnimation=null;
  }
  renderNewPrisonerNote();
+ if(isOpen) maybeShowNewSuspectPrompt();
 };
+const maybeShowNewSuspectPrompt=()=>{
+ if(newQuestStage!=='clue'||newSuspectSelectionPromptSeen||newJailNoteTab!=='suspects'
+  ||newJailScene.hidden||!newJailScene.classList.contains('is-note-open')
+  ||!newNoteTutorial.hidden||newNoteTutorialTimer||newJailNotePageAnimation) return;
+ newSuspectSelectionPromptSeen=true;
+ newSelectedMark=null;
+ renderNewSuspectMarks();
+ newSuspectPrompt.showModal();
+ newSuspectPromptConfirm.focus();
+};
+newSuspectPromptConfirm.addEventListener('click',()=>newSuspectPrompt.close());
 newJailNoteToggle.addEventListener('click',()=>{
  setNewJailNoteOpen(!newJailScene.classList.contains('is-note-open'));
 });
@@ -2903,6 +3038,7 @@ const animateNewJailNoteChange=(change,direction,focusTarget)=>{
   change();
   renderNewPrisonerNote();
   focusTarget.focus({preventScroll:true});
+  maybeShowNewSuspectPrompt();
   return;
  }
  const startFrames=[
@@ -2912,6 +3048,10 @@ const animateNewJailNoteChange=(change,direction,focusTarget)=>{
  newJailNoteFlip.hidden=false;
  const sheetStart=newJailNoteFlip.animate(startFrames,{duration:220,easing:'ease-in',fill:'forwards'});
  const start=newJailNoteWriting.animate(startFrames,{duration:220,easing:'ease-in',fill:'forwards'});
+ const cardStart=newJailNoteCard.animate([
+  {transform:'translateX(0) rotate(-2deg)',opacity:1},
+  {transform:`translateX(${direction*-18}px) rotate(${direction*-7}deg)`,opacity:.15}
+ ],{duration:220,easing:'ease-in',fill:'forwards'});
  newJailNotePageAnimation=start;
  newJailNotePrevious.disabled=true;
  newJailNoteNext.disabled=true;
@@ -2924,15 +3064,22 @@ const animateNewJailNoteChange=(change,direction,focusTarget)=>{
   ];
   const sheetEnd=newJailNoteFlip.animate(endFrames,{duration:220,easing:'ease-out'});
   const end=newJailNoteWriting.animate(endFrames,{duration:220,easing:'ease-out'});
+  const cardEnd=newJailNoteCard.animate([
+   {transform:`translateX(${direction*18}px) rotate(${direction*7}deg)`,opacity:.15},
+   {transform:'translateX(0) rotate(-2deg)',opacity:1}
+  ],{duration:220,easing:'ease-out'});
   newJailNotePageAnimation=end;
   start.cancel();
   sheetStart.cancel();
+  cardStart.cancel();
   end.onfinish=()=>{
    newJailNotePageAnimation=null;
    newJailNoteFlip.hidden=true;
    sheetEnd.cancel();
+   cardEnd.cancel();
    renderNewPrisonerNote();
    focusTarget.focus({preventScroll:true});
+   maybeShowNewSuspectPrompt();
   };
  };
 };
@@ -3002,6 +3149,10 @@ newJailSuspects.forEach(button=>button.addEventListener('click',()=>{
   applyNewSuspectMark(index,newSelectedMark);
   return;
  }
+ if(newQuestStage!=='clue'){
+  newJailMarkStatus.textContent='아직 단서가 부족해요. 낼름이의 단서를 먼저 확인하세요.';
+  return;
+ }
  newAccusedIndex=index;
  button.classList.add('is-accused');
  newAccuseText.textContent='이 친구를 진짜 도둑으로 선택하시겠습니까?';
@@ -3060,6 +3211,8 @@ newJailScene.addEventListener('keydown',event=>{
  }
 });
 const enterNewInterrogation=()=>{
+ cancelNewAcquisition();
+ closeNewInventories();
  window.clearTimeout(newSequenceTimer);
  newSequenceTimer=0;
  newCaseStage.hidden=true;
@@ -3078,6 +3231,8 @@ newInterrogationButton.addEventListener('click',()=>{
  if(!newInterrogationButton.hidden) enterNewInterrogation();
 });
 const enterNewJail=()=>{
+ cancelNewAcquisition();
+ closeNewInventories();
  const isReturning=newJailScene.classList.contains('has-prisoner-controls');
  newInterrogationScene.hidden=true;
  newCaseStage.hidden=true;

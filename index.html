@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>복작복작</title>
-  <link rel="stylesheet" href="style.css?v=20261127-38" />
+  <link rel="stylesheet" href="style.css?v=20261128-2" />
   <link rel="stylesheet" href="effects.css" />
 </head>
 <body>
@@ -566,12 +566,13 @@
             </div>
             <section class="new-interrogation-scene" id="newInterrogationScene" aria-label="심문실" hidden>
               <button class="new-jail-back" id="newInterrogationHome" type="button">← 홈으로 가기</button>
+              <img class="new-interrogation-background" src="assets/NEW컨셉/복작_취조실%201.png" alt="" />
               <div class="new-interrogation-content" id="newInterrogationContent">
-                <button class="new-interrogation-tiger" id="newInterrogationTiger" type="button" aria-label="형사와 대화하기" disabled>
-                  <img src="assets/동물/호랑이%201.png" alt="" />
+                <button class="new-interrogation-tiger" id="newInterrogationTiger" type="button" aria-label="형사 범식이와 대화하기" disabled>
+                  <img src="assets/NEW컨셉/경찰호랑%201.png" alt="" />
                 </button>
                 <div class="new-interrogation-dialogue" id="newInterrogationDialogue">
-                  <strong>형사 호랑이</strong>
+                  <strong>형사 범식이</strong>
                   <p id="newInterrogationText" aria-live="polite"></p>
                   <button class="new-visit-button" id="newInterrogationNext" type="button">다음 <span aria-hidden="true">→</span></button>
                   <button class="new-visit-button" id="newInterrogationVisit" type="button" hidden>면회하기 <span aria-hidden="true">→</span></button>
@@ -583,10 +584,19 @@
                 <button class="new-jail-interrogation-button" id="newReturnVisit" type="button">← 면회하러 가기</button>
                 <button class="new-jail-interrogation-button" id="newShowEvidence" type="button" hidden>선물 목록 보기</button>
               </div>
-              <button class="new-interrogation-donut" id="newInterrogationDonut" type="button" hidden>
-                <img src="assets/NEW컨셉/도넛.png" alt="" />
-                <span>도넛 줍기</span>
+              <button class="new-interrogation-donut" id="newInterrogationDonut" type="button" aria-label="쓰레기통 살펴보기">
+                <img class="new-interrogation-trash" src="assets/NEW컨셉/복작_취조실쓸기통%201.png" alt="" />
               </button>
+              <div class="new-inventory new-evidence-inventory">
+                <button class="new-inventory-toggle" id="newEvidenceBag" type="button" aria-label="가방 열기" aria-expanded="false" aria-controls="newEvidenceInventory">
+                  <img src="assets/NEW컨셉/복작_꾸러미%201.png" alt="" />
+                </button>
+                <div class="new-inventory-panel" id="newEvidenceInventory" aria-hidden="true">
+                  <strong>가방 속 물건</strong>
+                  <ul class="new-inventory-items" aria-label="가방 속 물건"></ul>
+                  <p class="new-inventory-empty">가방이 비어 있어요.</p>
+                </div>
+              </div>
               <p class="new-quest-status" id="newInterrogationQuestStatus" role="status" hidden></p>
               <p class="new-quest-objective new-interrogation-objective" id="newInterrogationObjective" hidden></p>
               <div class="new-evidence-panel" id="newEvidencePanel" hidden>
@@ -630,11 +640,6 @@
                 <div class="new-evidence-tools">
                   <button class="new-jail-interrogation-button" id="newEvidenceNext" type="button">다음 사진 →</button>
                 </div>
-                <button class="new-evidence-bag" id="newEvidenceBag" type="button" aria-label="가방 확인하기">
-                  <img src="assets/NEW컨셉/복작_꾸러미%201.png" alt="" />
-                </button>
-                <p class="new-evidence-status" id="newEvidenceStatus" role="status" aria-live="polite" hidden></p>
-                <img class="new-evidence-flight" id="newEvidenceFlight" src="assets/NEW컨셉/멍석이털.png" alt="" hidden />
               </div>
             </section>
             <div class="new-jail-scene" id="newJailScene" role="region" aria-label="감옥 면회실" tabindex="-1" hidden>
@@ -695,13 +700,16 @@
                 </div>
               </div>
               <img class="new-jail-bars" src="assets/NEW컨셉/쇠창살%201.png" alt="" />
-              <button class="new-jail-bundle" id="newJailBundle" type="button" aria-label="가방 확인하기">
-                <img src="assets/NEW컨셉/복작_꾸러미%201.png" alt="" />
-              </button>
-              <button class="new-jail-donut" id="newJailDonut" type="button" aria-label="도넛을 숭민이에게 건네기" hidden>
-                <img src="assets/NEW컨셉/도넛.png" alt="" />
-                <span>숭민이에게 끌어주세요</span>
-              </button>
+              <div class="new-inventory new-jail-inventory">
+                <button class="new-inventory-toggle" id="newJailBundle" type="button" aria-label="가방 열기" aria-expanded="false" aria-controls="newJailInventory">
+                  <img src="assets/NEW컨셉/복작_꾸러미%201.png" alt="" />
+                </button>
+                <div class="new-inventory-panel" id="newJailInventory" aria-hidden="true">
+                  <strong>가방 속 물건</strong>
+                  <ul class="new-inventory-items" aria-label="가방 속 물건"></ul>
+                  <p class="new-inventory-empty">가방이 비어 있어요.</p>
+                </div>
+              </div>
               <p class="new-quest-status" id="newJailQuestStatus" role="status" hidden></p>
               <p class="new-quest-objective new-jail-objective" id="newJailObjective" hidden></p>
               <div class="new-jail-character-controls" role="group" aria-label="감옥에 갇힌 캐릭터 바꾸기">
@@ -715,6 +723,10 @@
                   <button id="newNoteTutorialNext" type="button">다음</button>
                 </div>
               </div>
+              <dialog class="new-accuse-dialog" id="newSuspectPrompt" aria-labelledby="newSuspectPromptText">
+                <p id="newSuspectPromptText">이제 진짜 도둑을 선택할 시간입니다! 친구들을 클릭해 맞추어보세요.</p>
+                <button id="newSuspectPromptConfirm" type="button">확인</button>
+              </dialog>
               <dialog class="new-accuse-dialog" id="newAccuseDialog" aria-labelledby="newAccuseText" tabindex="-1">
                 <div class="new-accuse-celebration" id="newAccuseCelebration" hidden>
                   <span aria-hidden="true">✦</span>
@@ -837,6 +849,6 @@
       </div>
     </section>
   </main>
-  <script src="script.js?v=20261127-38"></script>
+  <script src="script.js?v=20261128-2"></script>
 </body>
 </html>
