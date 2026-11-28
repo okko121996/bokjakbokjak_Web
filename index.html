@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>복작복작</title>
-  <link rel="stylesheet" href="style.css?v=20261128-2" />
+  <link rel="stylesheet" href="style.css?v=20261129-19" />
   <link rel="stylesheet" href="effects.css" />
 </head>
 <body>
@@ -497,7 +497,6 @@
               </div>
             </dialog>
             <section class="new-poster-reveal" id="newPosterReveal" role="group" aria-label="현상수배 포스터" hidden>
-              <p class="new-poster-status" id="newPosterStatus" role="status" aria-live="polite">현상수배 포스터가 도착합니다!</p>
               <div class="new-wanted-poster-board">
                 <img class="new-wanted-poster" src="assets/NEW컨셉/현상수배_사우르스%201.png" alt="사우르스 현상수배 포스터" />
                 <img class="new-wanted-poster" src="assets/NEW컨셉/현상수배_쥐랄%201.png" alt="쥐랄 현상수배 포스터" />
@@ -508,7 +507,6 @@
               </div>
             </section>
             <div class="new-case-stage" id="newCaseStage" hidden>
-              <p class="new-case-status" id="newCaseStatus" role="status" aria-live="polite" hidden></p>
               <div class="new-poster-board" id="newPosterBoard" role="group" aria-label="용의자 수배 기록" hidden>
                 <button class="new-case-card is-active" data-case-index="0" type="button" aria-label="사우르스 죄수 기록 넘기기" aria-expanded="false">
                   <img src="assets/NEW컨셉/닥카드%201.png" alt="" />
@@ -558,7 +556,6 @@
                     <span><strong>죄목:</strong> 산타의 요정들을 잘생긴 (?) 얼굴로 납치 함</span>
                   </span>
                 </button>
-                <span class="new-case-card-hint" aria-hidden="true">카드 눌러 넘기기</span>
               </div>
               <div class="new-case-controls">
                 <button class="new-visit-button" id="newVisitButton" type="button" hidden>수사하기 <span aria-hidden="true">→</span></button>
@@ -574,10 +571,10 @@
                 <div class="new-interrogation-dialogue" id="newInterrogationDialogue">
                   <strong>형사 범식이</strong>
                   <p id="newInterrogationText" aria-live="polite"></p>
-                  <button class="new-visit-button" id="newInterrogationNext" type="button">다음 <span aria-hidden="true">→</span></button>
-                  <button class="new-visit-button" id="newInterrogationVisit" type="button" hidden>면회하기 <span aria-hidden="true">→</span></button>
-                  <button class="new-visit-button" id="newInterrogationAnswer" type="button" hidden>아직.</button>
-                  <button class="new-visit-button" id="newInterrogationHintNext" type="button" hidden>다음 <span aria-hidden="true">→</span></button>
+                  <button class="new-visit-button new-compact-dialogue-button" id="newInterrogationNext" type="button">다음</button>
+                  <button class="new-visit-button new-compact-dialogue-button new-compact-dialogue-button--fit" id="newInterrogationVisit" type="button" hidden>면회하기 <span aria-hidden="true">→</span></button>
+                  <button class="new-visit-button new-compact-dialogue-button" id="newInterrogationAnswer" type="button" hidden>아직.</button>
+                  <button class="new-visit-button new-compact-dialogue-button" id="newInterrogationHintNext" type="button" hidden>다음</button>
                 </div>
               </div>
               <div class="new-interrogation-actions" id="newInterrogationActions" hidden>
@@ -587,7 +584,7 @@
               <button class="new-interrogation-donut" id="newInterrogationDonut" type="button" aria-label="쓰레기통 살펴보기">
                 <img class="new-interrogation-trash" src="assets/NEW컨셉/복작_취조실쓸기통%201.png" alt="" />
               </button>
-              <div class="new-inventory new-evidence-inventory">
+              <div class="new-inventory new-evidence-inventory" hidden>
                 <button class="new-inventory-toggle" id="newEvidenceBag" type="button" aria-label="가방 열기" aria-expanded="false" aria-controls="newEvidenceInventory">
                   <img src="assets/NEW컨셉/복작_꾸러미%201.png" alt="" />
                 </button>
@@ -601,33 +598,27 @@
               <p class="new-quest-objective new-interrogation-objective" id="newInterrogationObjective" hidden></p>
               <div class="new-evidence-panel" id="newEvidencePanel" hidden>
                 <p class="new-evidence-intro">이건 아이들에게 가지 못하거나 돌려받지 못한 선물 리스트야. 한번 확인 해 봐.</p>
-                <p class="new-evidence-hint" id="newEvidenceHint">돋보기를 끌어 사진을 살펴보세요</p>
                 <div class="new-evidence-board">
                   <div class="new-evidence-photos" id="newEvidencePhotos" role="group" aria-label="선물 사진">
                     <div class="new-evidence-photo">
                       <img src="assets/NEW컨셉/단서사진1.png" alt="오멍석 스노우볼" />
-                      <button class="new-evidence-turn" type="button" aria-label="오멍석 스노우볼 사진 넘기기"></button>
                     </div>
                     <div class="new-evidence-photo">
                       <img src="assets/NEW컨셉/단서사진2.png" alt="사우르스 니트 머그컵" />
-                      <button class="new-evidence-turn" type="button" aria-label="사우르스 니트 머그컵 사진 넘기기"></button>
                     </div>
                     <div class="new-evidence-photo">
                       <img src="assets/NEW컨셉/단서사진3.png" alt="쥐랄이 크리스마스 인형" />
-                      <button class="new-evidence-turn" type="button" aria-label="쥐랄이 크리스마스 인형 사진 넘기기"></button>
                       <button class="new-evidence-fur" id="newEvidenceFur" type="button" aria-label="수상한 털 살펴보기"><span></span></button>
                     </div>
                     <div class="new-evidence-photo">
                       <img src="assets/NEW컨셉/단서사진4.png" alt="크리스마스 쿠키" />
-                      <button class="new-evidence-turn" type="button" aria-label="크리스마스 쿠키 사진 넘기기"></button>
                     </div>
                     <div class="new-evidence-photo">
                       <img src="assets/NEW컨셉/단서사진5-복원.png" alt="크리스마스 오르골" />
-                      <button class="new-evidence-turn" type="button" aria-label="크리스마스 오르골 사진 넘기기"></button>
                     </div>
                   </div>
                 </div>
-                <button class="new-evidence-magnifier" id="newEvidenceMagnifier" type="button" aria-label="돋보기 이동하기" aria-describedby="newEvidenceHint">
+                <button class="new-evidence-magnifier" id="newEvidenceMagnifier" type="button" aria-label="돋보기 이동하기">
                   <span class="new-evidence-magnifier-glass" id="newEvidenceMagnifierGlass">
                     <span class="new-evidence-magnifier-layer" id="newEvidenceMagnifierLayer">
                       <img id="newEvidenceMagnifierPhoto" alt="" />
@@ -638,6 +629,7 @@
                 </button>
                 <button class="new-jail-interrogation-button new-evidence-close" id="newEvidenceClose" type="button">목록 닫기</button>
                 <div class="new-evidence-tools">
+                  <button class="new-jail-interrogation-button" id="newEvidencePrevious" type="button">← 이전 사진</button>
                   <button class="new-jail-interrogation-button" id="newEvidenceNext" type="button">다음 사진 →</button>
                 </div>
               </div>
@@ -648,13 +640,14 @@
               <div class="new-jail-interrogation">
                 <button class="new-jail-interrogation-button" id="newInterrogationButton" type="button" hidden>심문실로 가기 →</button>
               </div>
-              <div class="new-jail-dialog" id="newJailDialog" role="group" aria-label="면회 안내" hidden>
+              <div class="new-jail-dialog new-interrogation-dialogue" id="newJailDialog" role="group" aria-label="면회 안내" hidden>
                 <p id="newJailDialogText">도둑들과 대화하고 진짜 범인이 누구인지 추론하세요.</p>
-                <button id="newJailConfirm" type="button">확인</button>
+                <button class="new-visit-button new-compact-dialogue-button" id="newJailConfirm" type="button">확인</button>
               </div>
-              <div class="new-jail-speech" id="newJailSpeech" role="status" aria-live="polite" hidden>
+              <div class="new-jail-speech new-interrogation-dialogue" id="newJailSpeech" role="status" aria-live="polite" hidden>
+                <strong id="newJailSpeechName"></strong>
                 <p id="newJailSpeechText"></p>
-                <button id="newJailSpeechNext" type="button" hidden>다음</button>
+                <button class="new-visit-button new-compact-dialogue-button" id="newJailSpeechNext" type="button" hidden>다음</button>
               </div>
               <img class="new-jailed-duck" id="newJailedDuck" src="assets/NEW컨셉/죄수복_닥%201.png" alt="감옥에 갇힌 사우르스" aria-label="사우르스 대화하기" role="button" tabindex="0" />
               <div class="new-jail-note" id="newJailNote">
@@ -849,6 +842,6 @@
       </div>
     </section>
   </main>
-  <script src="script.js?v=20261128-2"></script>
+  <script src="script.js?v=20261129-12"></script>
 </body>
 </html>
