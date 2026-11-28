@@ -4935,6 +4935,10 @@ body.search-open {
   left: calc(50% + 18px);
 }
 
+.home-screen[data-view="new"] .new-jailed-duck.is-dog {
+  top: calc(49% + 4%);
+}
+
 .home-screen[data-view="new"] .new-jail-note {
   position: absolute;
   z-index: 3;
@@ -5805,6 +5809,10 @@ body.search-open {
   .home-screen[data-view="new"] .new-jailed-duck {
     top: 61%;
     width: clamp(190px, 56vw, 300px);
+  }
+
+  .home-screen[data-view="new"] .new-jailed-duck.is-dog {
+    top: calc(61% + 4%);
   }
 
   .home-screen[data-view="new"] .new-jailed-duck.is-snake {

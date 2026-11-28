@@ -2379,6 +2379,7 @@ const showNewPrisoner=index=>{
  newJailedDuck.setAttribute('aria-label',`${prisoner.name} 대화하기`);
  newJailedDuck.classList.toggle('is-snake',prisoner.animal==='뱀');
  newJailedDuck.classList.toggle('is-rat',prisoner.animal==='쥐');
+ newJailedDuck.classList.toggle('is-dog',prisoner.animal==='개');
  newJailedDuck.classList.remove('is-popping');
  newJailSpeech.hidden=true;
  newJailSpeechNext.hidden=true;
